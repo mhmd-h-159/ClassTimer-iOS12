@@ -6,7 +6,11 @@
     <meta name="theme-color" content="#090d16">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="مؤقت الحصة">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
     <title>مؤقت الحصة الدراسية الذكي</title>
 
     <style>
@@ -958,15 +962,40 @@
         }
 
         /* =========================================================
-           وضع التركيز الفائق (Focus Mode):
-           رفع الهدف أعلى دائرة الوقت بالكامل بدون اقتصاص، وإخفاء كافة المشتتات
+           وضع العرض الكبير عن بُعد (الوضع الافتراضي للآيباد - v3):
+           دائرة الساعة + مؤقت المرحلة الكبير في الأعلى + بطاقة الهدف وسير الدرس العملاقة في الأسفل بدون شريط سفلي
            ========================================================= */
+        .focus-only-el,
+        .focus-only-flex,
+        .focus-only-block {
+            display: none !important;
+        }
+
+        body.focus-mode {
+            padding: 12px 16px;
+        }
+
+        body.focus-mode .app-shell {
+            max-width: 980px;
+            min-height: calc(100vh - 24px);
+            display: flex;
+            flex-direction: column;
+        }
+
         body.focus-mode .presets-card,
         body.focus-mode .brand-box,
         body.focus-mode .strategies-quick-bar,
         body.focus-mode .stealth-footer,
         body.focus-mode .stats-grid,
         body.focus-mode .focus-hide-btn,
+        body.focus-mode #fullScreenBtn,
+        body.focus-mode #topPhaseBanner,
+        body.focus-mode .primary-controls,
+        body.focus-mode #phasesContainer,
+        body.focus-mode #currentPhaseTimeLeft,
+        body.focus-mode #liveClockSep,
+        body.focus-mode #liveClockDisplay,
+        body.focus-mode .assistant-top-bar,
         body.focus-mode #assistantSubjectsBar,
         body.focus-mode #assistantMetaStrip,
         body.focus-mode #assistantControlsGroup,
@@ -974,112 +1003,300 @@
             display: none !important;
         }
 
+        body.focus-mode .focus-only-el {
+            display: inline-flex !important;
+        }
+
+        body.focus-mode .focus-only-block {
+            display: block !important;
+        }
+
+        body.focus-mode .focus-only-flex {
+            display: flex !important;
+        }
+
+        /* 1. الشريط العلوي المختصر */
         body.focus-mode .top-header {
-            background: rgba(19, 27, 46, 0.65);
-            border-color: rgba(35, 48, 74, 0.5);
-            padding: 6px 10px;
-            justify-content: flex-end;
+            background-color: #131b2e;
+            border: 1.5px solid #23304a;
+            border-radius: 14px;
+            padding: 8px 14px;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            margin-bottom: 10px;
         }
 
-        body.focus-mode .top-phase-banner {
-            max-width: 100%;
-            padding: 12px 16px;
-            background: linear-gradient(145deg, #0f172a, #16223b);
-            border-width: 2px;
-            border-color: rgba(16, 185, 129, 0.55);
-            border-radius: 16px;
+        .focus-hdr-lesson {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: #7dd3fc;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+            margin-left: 10px;
+            text-align: right;
+            align-items: center;
         }
 
-        body.focus-mode .top-phase-title {
-            font-size: 1.34rem;
-            font-size: clamp(1.08rem, 2.8vw, 1.48rem);
-            font-weight: 900;
-            line-height: 1.5;
-            white-space: normal;
-            overflow: visible;
-            text-overflow: clip;
+        .focus-hdr-clock {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #cbd5e1;
+            background-color: #090d16;
+            border: 1px solid #334155;
+            padding: 5px 11px;
+            border-radius: 10px;
+            white-space: nowrap;
+            align-items: center;
+        }
+
+        .focus-hdr-pause {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #ffffff;
+            background-color: #059669;
+            padding: 5px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+            align-items: center;
+        }
+
+        .focus-hdr-pause.running {
+            background-color: #d97706;
+        }
+
+        .focus-hdr-sync {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #e0f2fe;
+            background-color: #0369a1;
+            border: 1px solid #38bdf8;
+            padding: 5px 12px;
+            border-radius: 10px;
+            white-space: nowrap;
+            align-items: center;
+        }
+
+        .focus-hdr-sync:disabled {
+            opacity: 0.6;
+        }
+
+        body.focus-mode #focusModeBtn {
+            font-size: 0.98rem;
+            padding: 5px 13px;
+            background-color: #2c2415;
+            border: 1.5px solid #b45309;
+            color: #fcd34d;
+        }
+
+        /* 2. التخطيط العمودي الكامل (مطابق للصورة المعتمدة على الآيباد والمتصفح) */
+        body.focus-mode .workspace-grid {
+            flex-direction: column !important;
+            align-items: stretch;
+            flex: 1;
+            gap: 12px;
+        }
+
+        body.focus-mode .timer-column {
+            flex: 0 0 auto;
+            width: 100%;
+            background-color: #131b2e;
+            border: 2px solid #23304a;
+            border-radius: 22px;
+            padding: 14px 20px;
+            align-items: stretch;
+        }
+
+        .timer-hero-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        body.focus-mode .timer-hero-row {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 12px;
         }
 
         body.focus-mode .ring-wrapper {
-            width: 316px;
-            width: clamp(225px, 40vmin, 365px);
-            height: 316px;
-            height: clamp(225px, 40vmin, 365px);
+            width: 256px;
+            height: 256px;
+            flex-shrink: 0;
         }
 
         body.focus-mode .main-digits {
-            font-size: 5.00rem;
-            font-size: clamp(3.5rem, 10vmin, 5.8rem);
+            font-size: 4.1rem;
+            letter-spacing: -1px;
         }
 
-        body.focus-mode .phase-subtimer {
-            font-size: 1.00rem;
-            font-size: clamp(0.85rem, 2.2vmin, 1.08rem);
-            padding: 5px 14px;
+        body.focus-mode .timer-status-label {
+            font-size: 0.96rem;
+            font-weight: 700;
+            margin-top: 2px;
+            margin-bottom: 6px;
+        }
+
+        body.focus-mode .percent-pill {
+            font-size: 0.9rem;
+            padding: 3px 14px;
+            border-radius: 999px;
+        }
+
+        /* عمود مؤقت المرحلة الكبير بجانب دائرة الساعة */
+        .focus-side-panel {
+            flex: 1;
+            padding-right: 20px;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: center;
+            text-align: right;
+        }
+
+        .focus-phase-pill {
+            align-self: flex-start;
+            background-color: #0d2b26;
+            border: 1.5px solid #10b981;
+            color: #6ee7b7;
+            font-size: 1.15rem;
+            font-weight: 800;
+            padding: 4px 16px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .focus-phase-timer-card {
+            background-color: #0b1222;
+            border: 2.5px solid #38bdf8;
+            border-radius: 18px;
+            padding: 12px 18px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .focus-phase-timer-lbl {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #7dd3fc;
+            margin-bottom: 2px;
+        }
+
+        .focus-phase-timer-val {
+            font-size: 4.0rem;
+            font-weight: 900;
+            line-height: 1.05;
+            color: #38bdf8;
+        }
+
+        .focus-schedule-line {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-align: center;
+        }
+
+        /* شريط التقدم الملون في أسفل بطاقة المؤقت */
+        .focus-progress-track {
+            width: 100%;
+            height: 20px;
+            background-color: #090d16;
+            border: 1.5px solid #23304a;
+            border-radius: 999px;
+            overflow: hidden;
+            padding: 3px;
+        }
+
+        /* 3. بطاقة الهدف وسير الدرس العملاقة التي تملأ كامل النصف السفلي */
+        body.focus-mode .details-column {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
         }
 
         body.focus-mode .lesson-assistant-card {
+            display: flex !important;
             flex: 1;
             justify-content: center;
-            padding: 18px 20px;
-            gap: 14px;
-            border-width: 2px;
-            border-color: rgba(56, 189, 248, 0.55);
-            background: linear-gradient(145deg, #131e36, #0b1120);
-        }
-
-        body.focus-mode .assistant-top-bar {
-            border-bottom: 1px solid rgba(56, 189, 248, 0.25);
-            padding-bottom: 10px;
-        }
-
-        body.focus-mode .assistant-lesson-badge {
-            font-size: 1.23rem;
-            font-size: clamp(1.0rem, 2.6vw, 1.35rem);
-            color: #7dd3fc;
+            padding: 20px 22px;
+            border-width: 2.5px;
+            border-color: #10b981;
+            border-radius: 22px;
+            background: #111a2e;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
         }
 
         body.focus-mode .assistant-step-title {
-            font-size: 1.56rem;
-            font-size: clamp(1.22rem, 3.4vw, 1.75rem);
+            font-size: 2.2rem;
             font-weight: 900;
             color: #ffffff;
-            line-height: 1.55;
-            background: rgba(16, 185, 129, 0.12);
-            border-right: 5px solid #10b981;
-            padding: 12px 16px;
-            border-radius: 10px;
+            line-height: 1.38;
+            background-color: #13282b;
+            border-right: 8px solid #10b981;
+            padding: 14px 18px;
+            border-radius: 16px;
             white-space: normal;
             overflow: visible;
+            margin-bottom: 14px;
         }
 
         body.focus-mode .assistant-flow-box {
-            font-size: 1.24rem;
-            font-size: clamp(1.02rem, 2.6vw, 1.36rem);
+            font-size: 1.82rem;
             color: #f1f5f9;
-            font-weight: 600;
-            border-right: 4px solid #38bdf8;
-            padding: 12px 14px;
-            line-height: 1.65;
-            background-color: rgba(15, 23, 42, 0.9);
+            font-weight: 700;
+            border-right: 7px solid #38bdf8;
+            padding: 16px 18px;
+            line-height: 1.48;
+            background-color: #0b1222;
+            border-radius: 16px;
+            margin-bottom: 14px;
         }
 
         body.focus-mode .assistant-eval-box {
-            font-size: 1.18rem;
-            font-size: clamp(0.98rem, 2.4vw, 1.28rem);
-            padding: 10px 14px;
-            border-width: 2px;
-            line-height: 1.55;
+            font-size: 1.55rem;
+            padding: 14px 18px;
+            border: 2.5px dashed #d97706;
+            background-color: #211c14;
+            color: #fde68a;
+            border-radius: 16px;
+            line-height: 1.42;
+            font-weight: 800;
         }
 
-        body.focus-mode .phases-legend {
-            font-size: 0.96rem;
-            font-size: clamp(0.84rem, 2vw, 1.02rem);
-        }
-
-        body.focus-mode .legend-item {
-            padding: 6px 12px;
-            white-space: normal;
+        /* ضبط تلقائي للشاشات الصغيرة (الهواتف) */
+        @media (max-width: 580px) {
+            body.focus-mode .timer-hero-row {
+                flex-direction: column;
+            }
+            body.focus-mode .focus-side-panel {
+                padding-right: 0;
+                margin-top: 10px;
+                width: 100%;
+            }
+            body.focus-mode .ring-wrapper {
+                width: 195px;
+                height: 195px;
+            }
+            body.focus-mode .main-digits {
+                font-size: 3.0rem;
+            }
+            body.focus-mode .focus-phase-timer-val {
+                font-size: 2.6rem;
+            }
+            body.focus-mode .assistant-step-title {
+                font-size: 1.45rem;
+            }
+            body.focus-mode .assistant-flow-box {
+                font-size: 1.2rem;
+            }
+            body.focus-mode .assistant-eval-box {
+                font-size: 1.1rem;
+            }
         }
 
         /* =========================================================
@@ -1201,63 +1418,50 @@
         .alarm-glow {
             animation: screen-glow 1.5s infinite ease-in-out;
         }
-
+    
         /* =========================================================
-           6. توافق iOS 12 (دعم Flexbox spacing و Safe Area للآيباد)
+           6. توافق iOS 12 Safari (بديل Flexbox gap غير المدعوم قبل Safari 14.1)
            ========================================================= */
-        body {
-            padding-top: constant(safe-area-inset-top);
-            padding-top: env(safe-area-inset-top);
-            padding-bottom: constant(safe-area-inset-bottom);
-            padding-bottom: env(safe-area-inset-bottom);
-        }
-
-        .stats-grid {
-            grid-gap: 7px;
-        }
-
-        .prep-tabs-bar {
-            grid-gap: 6px;
-        }
-
-        /* بديل خاصية gap في Flexbox لمتصفح Safari / WKWebView على iOS 12 */
-        body.ios12-compat .app-shell > * { margin-bottom: 8px; }
-        body.ios12-compat .workspace-grid > * { margin-bottom: 10px; }
-        body.ios12-compat .header-actions > *,
-        body.ios12-compat .presets-group > *,
-        body.ios12-compat .phases-legend > *,
-        body.ios12-compat .strategies-chips-scroll > *,
-        body.ios12-compat .subjects-filter-bar > *,
-        body.ios12-compat .assistant-meta-strip > * {
-            margin-left: 6px;
-            margin-bottom: 6px;
-        }
-        body.ios12-compat .primary-controls > * { margin-left: 7px; }
-        body.ios12-compat .primary-controls > *:last-child { margin-left: 0; }
-        body.ios12-compat .details-column > *,
-        body.ios12-compat .timer-column > *,
-        body.ios12-compat .phases-card > *,
-        body.ios12-compat .lesson-assistant-card > *,
-        body.ios12-compat .modal-body > * {
-            margin-bottom: 9px;
-        }
-        body.ios12-compat .phase-edit-row > * { margin-left: 6px; }
-        body.ios12-compat .phase-edit-row > *:last-child { margin-left: 0; }
-        @media (min-width: 768px), (orientation: landscape) and (min-width: 580px) {
-            body.ios12-compat .workspace-grid > .timer-column {
-                margin-left: 16px;
-                margin-bottom: 0;
+        @supports not (inset: 0) {
+            .app-shell > * + * { margin-top: 8px; }
+            .workspace-grid > * + * { margin-top: 10px; }
+            @media (min-width: 768px), (orientation: landscape) and (min-width: 580px) {
+                body:not(.focus-mode) .workspace-grid > * + * { margin-top: 0; margin-right: 16px; }
+                body.focus-mode .workspace-grid > * + * { margin-top: 12px; margin-right: 0; }
             }
-            body.ios12-compat .workspace-grid > .details-column {
-                margin-bottom: 0;
+            .timer-column > * + * { margin-top: 10px; }
+            .details-column > * + * { margin-top: 10px; }
+            .phases-card > * + * { margin-top: 9px; }
+            .lesson-assistant-card > * + * { margin-top: 8px; }
+            .strategies-quick-bar > * + * { margin-top: 6px; }
+            .modal-body > * + * { margin-top: 10px; }
+            .header-actions > *,
+            .primary-controls > *,
+            .phases-legend > *,
+            .presets-group > *,
+            .strategies-chips-scroll > *,
+            .subjects-filter-bar > *,
+            .assistant-meta-strip > *,
+            .modal-footer > *,
+            .phase-edit-row > * {
+                margin: 3px;
             }
+            .brand-box > * + * { margin-right: 8px; }
+            .hdr-btn > * + * { margin-right: 5px; }
+            .ctrl-btn-main > * + * { margin-right: 7px; }
+            .ctrl-btn-reset > * + * { margin-right: 5px; }
+            .legend-item > * + * { margin-right: 5px; }
+            .percent-pill > * + * { margin-right: 5px; }
+            .custom-time-box > * + * { margin-right: 5px; }
+            .phases-bar-track > * + * { margin-right: 3px; }
         }
+
     </style>
 </head>
-<body id="appBody">
+<body id="appBody" class="focus-mode">
 
     <!-- مدخل ملفات JSON المخفي لرفع ملفات دفتر التحضير أو النسخ الاحتياطية -->
-    <input type="file" id="jsonFilePickerInput" accept=".json,.txt,application/json,text/plain" class="hidden" onchange="handleJsonFilePicked(event)">
+    <input type="file" id="jsonFilePickerInput" class="hidden" onchange="handleJsonFilePicked(event)">
 
     <div class="app-shell">
         <!-- الشريط العلوي -->
@@ -1267,7 +1471,16 @@
                 <h1 class="app-title">مؤقت الحصة الذكي</h1>
             </div>
 
+            <!-- عنوان الدرس المختصر في الشريط العلوي أثناء وضع التركيز -->
+            <div id="focusHeaderLessonTitle" class="focus-only-el focus-hdr-lesson">مؤقت الحصة الذكي</div>
+
             <div class="header-actions">
+                <span id="focusHeaderClock" class="focus-only-el focus-hdr-clock tabular-nums">08:00</span>
+                <button id="focusCloudSyncBtn" onclick="forceCloudSyncFromGitHub()" class="focus-only-el focus-hdr-sync" title="تحديث إجباري من GitHub وجلب جميع الدروس">☁️ تحديث</button>
+                <button id="focusHeaderPauseBtn" onclick="toggleTimer()" class="focus-only-el focus-hdr-pause" title="تشغيل أو إيقاف المؤقت">بدء</button>
+                <button id="headerCloudSyncBtn" onclick="forceCloudSyncFromGitHub()" class="hdr-btn btn-sky focus-hide-btn" title="تحديث إجباري من GitHub وسحب الدروس والتحديثات">
+                    <span>☁️ تحديث سحابي إجباري</span>
+                </button>
                 <button id="wakeLockBtn" onclick="toggleWakeLockManual()" class="hdr-btn btn-emerald focus-hide-btn" title="إبقاء الشاشة مضيئة دائماً">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="4"></circle>
@@ -1312,7 +1525,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
                     </svg>
-                    <span id="focusModeText">وضع التركيز</span>
+                    <span id="focusModeText">الإعدادات</span>
                 </button>
 
                 <!-- زر ملء الشاشة الكامل (يبقى ظاهراً دائماً) -->
@@ -1352,43 +1565,58 @@
                     </div>
                 </div>
 
-                <div class="ring-wrapper">
-                    <svg class="ring-svg" viewBox="0 0 320 320">
-                        <circle cx="160" cy="160" r="142" fill="transparent" stroke="#1e293b" stroke-width="15"></circle>
-                        <circle
-                            id="progressRing"
-                            class="progress-ring__circle"
-                            cx="160" cy="160" r="142"
-                            fill="transparent"
-                            stroke="#10b981"
-                            stroke-width="15"
-                            stroke-linecap="round"
-                            stroke-dasharray="892.21"
-                            stroke-dashoffset="0"
-                        ></circle>
-                    </svg>
+                <div class="timer-hero-row">
+                    <div class="ring-wrapper">
+                        <svg class="ring-svg" viewBox="0 0 320 320">
+                            <circle cx="160" cy="160" r="142" fill="transparent" stroke="#1e293b" stroke-width="15"></circle>
+                            <circle
+                                id="progressRing"
+                                class="progress-ring__circle"
+                                cx="160" cy="160" r="142"
+                                fill="transparent"
+                                stroke="#10b981"
+                                stroke-width="15"
+                                stroke-linecap="round"
+                                stroke-dasharray="892.21"
+                                stroke-dashoffset="0"
+                            ></circle>
+                        </svg>
 
-                    <div class="ring-inner-content">
-                        <div id="currentPhaseTimeLeft" class="phase-subtimer tabular-nums">
-                            متبقي للمرحلة: 05:00
-                        </div>
+                        <div class="ring-inner-content">
+                            <div id="currentPhaseTimeLeft" class="phase-subtimer tabular-nums">
+                                متبقي للمرحلة: 05:00
+                            </div>
 
-                        <div id="remainingTimeDisplay" class="main-digits tabular-nums">
-                            40:00
-                        </div>
+                            <div id="remainingTimeDisplay" class="main-digits tabular-nums">
+                                40:00
+                            </div>
 
-                        <div id="statusLabel" class="timer-status-label">
-                            الوقت المتبقي للحصة
-                        </div>
+                            <div id="statusLabel" class="timer-status-label">
+                                الوقت المتبقي للحصة
+                            </div>
 
-                        <div class="percent-pill">
-                            <span style="color:#94a3b8;">المنقضي:</span>
-                            <span id="percentageDisplay" class="tabular-nums" style="font-weight:800; color:#10b981;">0%</span>
-                            <span style="color:#334155;">|</span>
-                            <span id="liveClockDisplay" class="tabular-nums" style="color:#7dd3fc; font-weight:700;">08:00:00</span>
+                            <div class="percent-pill">
+                                <span style="color:#94a3b8;">المنقضي:</span>
+                                <span id="percentageDisplay" class="tabular-nums" style="font-weight:800; color:#10b981;">0%</span>
+                                <span id="liveClockSep" style="color:#334155;">|</span>
+                                <span id="liveClockDisplay" class="tabular-nums" style="color:#7dd3fc; font-weight:700;">08:00:00</span>
+                            </div>
                         </div>
                     </div>
+
+                    <!-- لوحة مؤقت المرحلة الضخمة (تظهر بجانب الدائرة في وضع التركيز فقط) -->
+                    <div class="focus-only-el focus-side-panel">
+                        <div id="focusPhaseCounterPill" class="focus-phase-pill">المرحلة 1 من 4 • 5 دقيقة</div>
+                        <div class="focus-phase-timer-card">
+                            <div class="focus-phase-timer-lbl">متبقي للمرحلة الحالية</div>
+                            <div id="focusPhaseTimeLeft" class="focus-phase-timer-val tabular-nums">05:00</div>
+                        </div>
+                        <div id="focusScheduleStatusLine" class="focus-schedule-line">الوقت المتبقي للحصة</div>
+                    </div>
                 </div>
+
+                <!-- شريط التقدم الملون في أسفل بطاقة المؤقت (لوضع التركيز) -->
+                <div id="focusProgressTrack" class="focus-only-flex focus-progress-track"></div>
 
                 <!-- أزرار التحكم الأساسية -->
                 <div class="primary-controls">
@@ -2006,80 +2234,6 @@
     </div>
 
     <script>
-        /* =========================================================
-           جسر التواصل مع تطبيق iOS 12 الأصلي (WKWebView <-> Swift)
-           ========================================================= */
-        function hasIOSBridge() {
-            return !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.iosBridge);
-        }
-
-        function postToIOSBridge(payload) {
-            if (hasIOSBridge()) {
-                try {
-                    window.webkit.messageHandlers.iosBridge.postMessage(payload);
-                    return true;
-                } catch (e) {}
-            }
-            return false;
-        }
-
-        // الدالة التي يستدعيها كود Swift لحقن ملف JSON المختار من تطبيق الملفات أو Filza
-        window.receiveInjectedJSON = function(jsonString, fileName) {
-            if (!jsonString || !String(jsonString).trim()) {
-                showToast('⚠️ الملف المختار فارغ أو تعذرت قراءته');
-                return;
-            }
-            var inferredSubjName = '';
-            if (fileName) {
-                inferredSubjName = String(fileName)
-                    .replace(/\.[^/.]+$/, '')
-                    .replace(/^نسخة_/, '')
-                    .replace(/_\d{4}-\d{2}-\d{2}.*$/, '')
-                    .replace(/_/g, ' ')
-                    .trim();
-            }
-            var subjInput = document.getElementById('injectSubjectOverrideInput');
-            if (subjInput && !subjInput.value.trim() && inferredSubjName && inferredSubjName.indexOf('SmartTimer') === -1 && inferredSubjName.indexOf('Yearly') === -1) {
-                subjInput.value = inferredSubjName;
-            }
-            var injectBox = document.getElementById('prepJsonTextarea');
-            if (injectBox) injectBox.value = jsonString;
-            processRawJsonStringForInjection(jsonString, 'merge', inferredSubjName);
-        };
-
-        // الدالة التي يستدعيها كود Swift لإرسال نص الحافظة (لأن iOS 12 لا يدعم navigator.clipboard)
-        window.receiveClipboardText = function(clipText, autoInject) {
-            if (!clipText || !String(clipText).trim()) {
-                showToast('⚠️ الحافظة فارغة! انسخ كود JSON أولاً');
-                return;
-            }
-            var injectBox = document.getElementById('prepJsonTextarea');
-            if (injectBox) injectBox.value = String(clipText).trim();
-            if (autoInject) {
-                processRawJsonStringForInjection(String(clipText).trim(), 'merge', '');
-            } else {
-                showToast('📋 تم لصق الكود في الصندوق، اضغط الآن "حقن ودمج المادة"');
-            }
-        };
-
-        // تفعيل التوافق البصري لـ iOS 12 تلقائياً عند عدم دعم clamp()
-        (function detectIOS12Compat() {
-            try {
-                var supportsClamp = (window.CSS && CSS.supports && CSS.supports('width', 'clamp(1px, 2px, 3px)'));
-                if (!supportsClamp && document.body) {
-                    document.body.classList.add('ios12-compat');
-                }
-            } catch (e) {
-                if (document.body) document.body.classList.add('ios12-compat');
-            }
-        })();
-
-        // فتح محرك الصوت على iOS 12 عند أول لمسة للشاشة
-        document.addEventListener('touchstart', function unlockIOSAudioOnce() {
-            try { initAudioContext(); } catch (e) {}
-            document.removeEventListener('touchstart', unlockIOSAudioOnce);
-        }, false);
-
         /* =========================================================
            0. التهيئة الأساسية والمتغيرات العامة (نسخة نظيفة تماماً 0 درس)
            ========================================================= */
@@ -2734,9 +2888,6 @@
            استيراد ملفات JSON (من مدير الملفات أو اللصق المباشر للـ APK)
            ========================================================= */
         function triggerJsonFilePicker() {
-            if (postToIOSBridge({ action: 'import' })) {
-                return;
-            }
             var fileInput = document.getElementById('jsonFilePickerInput');
             if (fileInput) {
                 fileInput.value = '';
@@ -2769,9 +2920,6 @@
         }
 
         function pasteAndInjectImmediately() {
-            if (postToIOSBridge({ action: 'paste', autoInject: true })) {
-                return;
-            }
             if (navigator.clipboard && navigator.clipboard.readText) {
                 navigator.clipboard.readText().then(function(clipText) {
                     if (clipText && clipText.trim()) {
@@ -2802,10 +2950,6 @@
         }
 
         function copyTextRobustForAPK(textStr, onSuccess, onFallback) {
-            if (postToIOSBridge({ action: 'copy', data: textStr })) {
-                if (onSuccess) onSuccess();
-                return;
-            }
             var ta = document.createElement('textarea');
             ta.value = textStr;
             ta.style.position = 'fixed';
@@ -3003,11 +3147,6 @@
         function exportFullYearlyBackup() {
             var snapshot = buildFullAppSnapshotObject();
             var dataStr = JSON.stringify(snapshot, null, 2);
-            var exportFileName = 'SmartTimer_FullBackup_' + getTodayISODate() + '.json';
-            if (postToIOSBridge({ action: 'export', filename: exportFileName, data: dataStr })) {
-                showToast('💾 جارٍ فتح نافذة حفظ/مشاركة النسخة الاحتياطية على الآيباد...');
-                return;
-            }
             var blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
             var url = URL.createObjectURL(blob);
             var a = document.createElement('a');
@@ -3220,10 +3359,12 @@
 
         function updateLessonAssistantCard(activePhaseIdx) {
             var card = document.getElementById('lessonAssistantCard');
-            if (!card || activePrepLessonIndex < 0 || !lessonPhases[activePhaseIdx]) return;
+            if (!card || !lessonPhases[activePhaseIdx]) return;
 
+            var isFocusNow = document.getElementById('appBody').classList.contains('focus-mode');
             var phase = lessonPhases[activePhaseIdx];
-            if (!phase.fullGoal && !phase.flow && !phase.eval) {
+
+            if (!isFocusNow && (activePrepLessonIndex < 0 || (!phase.fullGoal && !phase.flow && !phase.eval))) {
                 card.classList.add('hidden');
                 return;
             }
@@ -3234,11 +3375,18 @@
             var evalEl = document.getElementById('assistantCurrentEval');
 
             if (goalEl) {
-                goalEl.textContent = '🎯 ' + (phase.fullGoal || phase.title) + ' (' + phase.minutes + ' د)';
+                goalEl.textContent = (isFocusNow ? '' : '🎯 ') + (phase.fullGoal || phase.title) + ' (' + phase.minutes + ' د)';
             }
             if (flowEl) {
                 if (phase.flow) {
-                    flowEl.textContent = '🛠️ سير الدرس والأنشطة: ' + phase.flow;
+                    if (isFocusNow) {
+                        flowEl.innerHTML = '<div style="font-size:1.15rem; font-weight:800; color:#7dd3fc; margin-bottom:4px;">سير الدرس والأنشطة:</div><div>' + phase.flow + '</div>';
+                    } else {
+                        flowEl.textContent = '🛠️ سير الدرس والأنشطة: ' + phase.flow;
+                    }
+                    flowEl.classList.remove('hidden');
+                } else if (isFocusNow) {
+                    flowEl.innerHTML = '<div style="font-size:1.15rem; font-weight:800; color:#7dd3fc; margin-bottom:4px;">سير الدرس والأنشطة:</div><div>اضغط زر «الإعدادات» في الأعلى لحقن ملف JSON من دفتر التحضير، أو اضغط «بدء» لتشغيل المؤقت مباشرة.</div>';
                     flowEl.classList.remove('hidden');
                 } else {
                     flowEl.classList.add('hidden');
@@ -3246,7 +3394,7 @@
             }
             if (evalEl) {
                 if (phase.eval) {
-                    evalEl.textContent = '❓ التقويم المرحلي: ' + phase.eval;
+                    evalEl.textContent = (isFocusNow ? 'التقويم المرحلي: ' : '❓ التقويم المرحلي: ') + phase.eval;
                     evalEl.classList.remove('hidden');
                 } else {
                     evalEl.classList.add('hidden');
@@ -3535,9 +3683,6 @@
         }
 
         function pasteFromClipboardToPrep() {
-            if (postToIOSBridge({ action: 'paste', autoInject: false })) {
-                return;
-            }
             if (navigator.clipboard && navigator.clipboard.readText) {
                 navigator.clipboard.readText().then(function(text) {
                     if (text) {
@@ -3845,6 +3990,8 @@
             document.getElementById('playIcon').classList.add('hidden');
             document.getElementById('pauseIcon').classList.remove('hidden');
             document.getElementById('startPauseText').textContent = 'إيقاف مؤقت';
+            var fpBtn1 = document.getElementById('focusHeaderPauseBtn');
+            if (fpBtn1) { fpBtn1.classList.add('running'); fpBtn1.textContent = 'إيقاف'; }
             document.getElementById('statusLabel').textContent = 'الحصة جارية الآن...';
 
             if (timerInterval) clearInterval(timerInterval);
@@ -3863,6 +4010,8 @@
             document.getElementById('playIcon').classList.remove('hidden');
             document.getElementById('pauseIcon').classList.add('hidden');
             document.getElementById('startPauseText').textContent = 'استئناف الحصة';
+            var fpBtn2 = document.getElementById('focusHeaderPauseBtn');
+            if (fpBtn2) { fpBtn2.classList.remove('running'); fpBtn2.textContent = 'بدء'; }
             document.getElementById('statusLabel').textContent = 'المؤقت متوقف مؤقتاً';
         }
 
@@ -4020,6 +4169,8 @@
             var clockStr = formatClockTimeNow();
             var liveClockEl = document.getElementById('liveClockDisplay');
             if (liveClockEl) liveClockEl.textContent = clockStr;
+            var focusClockEl = document.getElementById('focusHeaderClock');
+            if (focusClockEl) focusClockEl.textContent = clockStr.substring(0, 5);
             var modalClockEl = document.getElementById('modalLiveClock');
             if (modalClockEl) modalClockEl.textContent = clockStr;
 
@@ -4552,7 +4703,6 @@
 
         function enableKeepAwakeSystem() {
             isKeepAwakeActive = true;
-            postToIOSBridge({ action: 'keepAwake', enabled: true });
             requestNativeWakeLock();
             if (keepAwakeInterval) clearInterval(keepAwakeInterval);
             keepAwakeInterval = setInterval(function() {
@@ -4574,7 +4724,6 @@
 
         function disableKeepAwakeSystem() {
             isKeepAwakeActive = false;
-            postToIOSBridge({ action: 'keepAwake', enabled: false });
             if (keepAwakeInterval) {
                 clearInterval(keepAwakeInterval);
                 keepAwakeInterval = null;
@@ -4644,7 +4793,7 @@
             body.classList.toggle('focus-mode');
             var isFocus = body.classList.contains('focus-mode');
             if (btn) btn.className = isFocus ? 'hdr-btn btn-amber' : 'hdr-btn btn-sky';
-            if (txt) txt.textContent = isFocus ? 'إنهاء التركيز' : 'وضع التركيز';
+            if (txt) txt.textContent = isFocus ? 'الإعدادات' : 'وضع التركيز';
             updateUI();
         }
 
@@ -4907,6 +5056,26 @@
                     '<span>' + fullText + ' (' + ph.minutes + ' د)</span>';
                 labelsEl.appendChild(lbl);
             }
+
+            var focusTrack = document.getElementById('focusProgressTrack');
+            if (focusTrack) {
+                focusTrack.innerHTML = '';
+                for (var f = 0; f < lessonPhases.length; f++) {
+                    var fPh = lessonPhases[f];
+                    var fPal = PHASE_PALETTE[f % PHASE_PALETTE.length];
+                    var fPct = ((fPh.minutes / sumMins) * 100).toFixed(2);
+                    var fSeg = document.createElement('div');
+                    fSeg.className = 'phase-segment';
+                    fSeg.style.width = fPct + '%';
+                    fSeg.style.marginLeft = (f < lessonPhases.length - 1) ? '4px' : '0';
+                    var fFill = document.createElement('div');
+                    fFill.id = 'focusPhaseSegFill_' + f;
+                    fFill.className = 'phase-segment-fill';
+                    fFill.style.backgroundColor = fPal.hex;
+                    fSeg.appendChild(fFill);
+                    focusTrack.appendChild(fSeg);
+                }
+            }
         }
 
         var lastNotifiedPhaseIdx = 0;
@@ -4961,19 +5130,23 @@
                     var endS = accSec + phDurSec;
 
                     var fillBar = document.getElementById('phaseSegFill_' + k);
+                    var focusFillBar = document.getElementById('focusPhaseSegFill_' + k);
                     var legItem = document.getElementById('phaseLegendItem_' + k);
 
                     if (elapsedSeconds >= endS) {
                         if (fillBar) fillBar.style.width = '100%';
+                        if (focusFillBar) focusFillBar.style.width = '100%';
                         if (legItem) legItem.classList.remove('active-phase-item');
                     } else if (elapsedSeconds >= startS && elapsedSeconds < endS) {
                         activeIdx = k;
                         phaseLeftSec = Math.max(0, endS - elapsedSeconds);
                         var segPct = phDurSec > 0 ? Math.min(100, ((elapsedSeconds - startS) / phDurSec) * 100) : 0;
                         if (fillBar) fillBar.style.width = segPct + '%';
+                        if (focusFillBar) focusFillBar.style.width = segPct + '%';
                         if (legItem) legItem.classList.add('active-phase-item');
                     } else {
                         if (fillBar) fillBar.style.width = '0%';
+                        if (focusFillBar) focusFillBar.style.width = '0%';
                         if (legItem) legItem.classList.remove('active-phase-item');
                     }
 
@@ -5005,6 +5178,46 @@
                     subTimerEl.textContent = 'متبقي للمرحلة: ' + formatMMSS(phaseLeftSec);
                 }
 
+                var focusPhaseTimeEl = document.getElementById('focusPhaseTimeLeft');
+                if (focusPhaseTimeEl) {
+                    focusPhaseTimeEl.textContent = formatMMSS(phaseLeftSec);
+                }
+
+                var focusCounterEl = document.getElementById('focusPhaseCounterPill');
+                if (focusCounterEl && lessonPhases[activeIdx]) {
+                    focusCounterEl.textContent = 'المرحلة ' + (activeIdx + 1) + ' من ' + lessonPhases.length + ' • ' + lessonPhases[activeIdx].minutes + ' دقيقة';
+                }
+
+                var focusStatusLine = document.getElementById('focusScheduleStatusLine');
+                var statusLblEl = document.getElementById('statusLabel');
+                if (focusStatusLine && statusLblEl) {
+                    focusStatusLine.textContent = statusLblEl.textContent;
+                }
+
+                var focusHdrTitle = document.getElementById('focusHeaderLessonTitle');
+                if (focusHdrTitle) {
+                    if (activePrepLessonIndex >= 0 && importedPrepLessons && importedPrepLessons[activePrepLessonIndex]) {
+                        var cp = importedPrepLessons[activePrepLessonIndex];
+                        var sT = getVal(cp.subject, '');
+                        var tT = getVal(cp.title, '');
+                        var pN = cp.periodNum || getVal(cp.period, '');
+                        focusHdrTitle.textContent = (sT ? sT + ' • ' : '') + tT + (pN ? ' (ح' + pN + ')' : '');
+                    } else {
+                        focusHdrTitle.textContent = 'مؤقت الحصة الدراسية الذكي';
+                    }
+                }
+
+                var focusPauseBtn = document.getElementById('focusHeaderPauseBtn');
+                if (focusPauseBtn) {
+                    if (isRunning) {
+                        focusPauseBtn.classList.add('running');
+                        focusPauseBtn.textContent = 'إيقاف';
+                    } else {
+                        focusPauseBtn.classList.remove('running');
+                        focusPauseBtn.textContent = 'بدء';
+                    }
+                }
+
                 updateLessonAssistantCard(activeIdx);
             }
         }
@@ -5026,10 +5239,6 @@
         var activePrepLessonIndex = loadSavedActivePrepIndex();
 
         window.onload = function() {
-            if (hasIOSBridge()) {
-                var fsBtn = document.getElementById('fullScreenBtn');
-                if (fsBtn) fsBtn.classList.add('hidden');
-            }
             closeApkModal();
             closePhasesModal();
             closeSoundModal();
@@ -5071,6 +5280,314 @@
             if (autoWatcherInterval) clearInterval(autoWatcherInterval);
             autoWatcherInterval = setInterval(checkRealTimeScheduleTick, 1000);
         };
+    
+
+        /* =========================================================
+           التحديث السحابي الإجباري الآمن من GitHub (v5 - حماية كاملة ضد الضغط بالخطأ أو انقطاع الإنترنت)
+           - لا يمسح الكاش أبداً قبل التحقق من وجود إنترنت فعلي وتنزيل نسخة سليمة 100%
+           - لا يمسح ذاكرة الدروس (localStorage + IndexedDB) في أي حالة
+           ========================================================= */
+        function setCloudSyncButtonsState(isBusy, labelText) {
+            var b1 = document.getElementById('focusCloudSyncBtn');
+            var b2 = document.getElementById('headerCloudSyncBtn');
+            if (b1) {
+                b1.disabled = isBusy;
+                b1.textContent = isBusy ? '⏳ جاري...' : (labelText || '☁️ تحديث');
+            }
+            if (b2) {
+                b2.disabled = isBusy;
+                b2.innerHTML = '<span>' + (isBusy ? '⏳ جاري التحديث السحابي...' : '☁️ تحديث سحابي إجباري') + '</span>';
+            }
+        }
+
+        function detectGitHubRepoInfo() {
+            var host = window.location.hostname || '';
+            var path = window.location.pathname || '/';
+            if (host.indexOf('.github.io') === -1) {
+                return null;
+            }
+            var owner = host.split('.github.io')[0];
+            var segments = path.split('/').filter(function(s) { return s && s.indexOf('.html') === -1; });
+            var repo = segments.length > 0 ? segments[0] : (owner + '.github.io');
+            return { owner: owner, repo: repo };
+        }
+
+        function mergeCloudJsonSilently(rawStr, fileNameHint) {
+            var result = { ok: false, added: 0, updated: 0, isSnapshot: false };
+            if (!rawStr || !rawStr.trim()) return result;
+
+            var raw = rawStr.trim();
+            var firstBrace = raw.indexOf('{');
+            var firstBracket = raw.indexOf('[');
+            var cleanJson = raw;
+
+            if (firstBrace !== -1 && (firstBracket === -1 || firstBrace < firstBracket)) {
+                var lastBrace = raw.lastIndexOf('}');
+                if (lastBrace > firstBrace) cleanJson = raw.substring(firstBrace, lastBrace + 1);
+            } else if (firstBracket !== -1) {
+                var lastBracket = raw.lastIndexOf(']');
+                if (lastBracket > firstBracket) cleanJson = raw.substring(firstBracket, lastBracket + 1);
+            }
+
+            try {
+                var parsed = JSON.parse(cleanJson);
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && parsed.importedPrepLessons_v1) {
+                    if (applyFullSnapshotToApp(parsed, false)) {
+                        result.ok = true;
+                        result.isSnapshot = true;
+                        result.added = importedPrepLessons.length;
+                        return result;
+                    }
+                }
+
+                var incomingList = [];
+                var fileLevelSubject = '';
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                    fileLevelSubject = getVal(parsed.sourceFileName, '') || getVal(parsed.notebookTitle, '') || getVal(parsed.subject, '');
+                    if (Array.isArray(parsed.lessons)) incomingList = parsed.lessons;
+                    else if (Array.isArray(parsed.sheets)) incomingList = parsed.sheets;
+                    else if (Array.isArray(parsed.data)) incomingList = parsed.data;
+                    else incomingList = [parsed];
+                } else if (Array.isArray(parsed)) {
+                    incomingList = parsed;
+                }
+
+                if (incomingList.length === 0 || (!incomingList[0].goals && !incomingList[0].title && !incomingList[0].w_detail)) {
+                    return result;
+                }
+
+                var inferredSubj = '';
+                if (fileNameHint) {
+                    inferredSubj = fileNameHint.replace(/\.[^/.]+$/, '').replace(/^نسخة_/, '').replace(/_\d{4}-\d{2}-\d{2}.*$/, '').replace(/_/g, ' ').trim();
+                    if (inferredSubj.toLowerCase() === 'lessons') inferredSubj = '';
+                }
+
+                incomingList = enrichPrepMetadata(incomingList, null, '', activeTermId, fileLevelSubject || inferredSubj || '');
+
+                for (var i = 0; i < incomingList.length; i++) {
+                    var newLesson = incomingList[i];
+                    var newSubj = getVal(newLesson.subject, '');
+                    var newTitle = getVal(newLesson.title, '');
+                    var newISO = newLesson.isoDate || '';
+                    var duplicateIdx = -1;
+
+                    for (var j = 0; j < importedPrepLessons.length; j++) {
+                        var ex = importedPrepLessons[j];
+                        var sameTerm = (ex.termId || 'term1') === (newLesson.termId || 'term1');
+                        var samePeriod = (ex.periodNum || 1) === (newLesson.periodNum || 1);
+                        var exISO = ex.isoDate || '';
+
+                        if (sameTerm && samePeriod) {
+                            if (newISO && exISO && newISO === exISO && getVal(ex.subject, '') === newSubj && getVal(ex.title, '') === newTitle) {
+                                duplicateIdx = j;
+                                break;
+                            } else if (!newISO && !exISO && ex.dayIndex === newLesson.dayIndex && getVal(ex.title, '') === newTitle && getVal(ex.subject, '') === newSubj) {
+                                duplicateIdx = j;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (duplicateIdx !== -1) {
+                        importedPrepLessons[duplicateIdx] = newLesson;
+                        result.updated++;
+                    } else {
+                        importedPrepLessons.push(newLesson);
+                        result.added++;
+                    }
+                }
+
+                result.ok = true;
+                return result;
+            } catch (e) {
+                return result;
+            }
+        }
+
+        function fetchTextNoCache(url) {
+            return fetch(url, { cache: 'no-store' }).then(function(resp) {
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                return resp.text();
+            });
+        }
+
+        function forceCloudSyncFromGitHub() {
+            /* 1. فحص فوري لحالة الاتصال قبل أي شيء */
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+                showToast('🛡️ أنت غير متصل بالإنترنت؛ لم يتم مسح الكاش أو التحضير.');
+                return;
+            }
+
+            /* 2. رسالة تأكيد سريعة لمنع التحديث بالخطأ أثناء الحصة */
+            if (!confirm('هل تريد سحب الدروس والتحديثات من GitHub الآن؟\n(دروسك المحفوظة آمنة ولن تُمسح في أي حالة)')) {
+                return;
+            }
+
+            setCloudSyncButtonsState(true);
+            showToast('☁️ جاري التحقق من الاتصال الفعلي بـ GitHub...');
+
+            var ts = Date.now();
+            var gh = detectGitHubRepoInfo();
+            var filesSynced = 0;
+            var totalAdded = 0;
+            var totalUpdated = 0;
+            var verifiedFreshHtmlResponse = null;
+
+            /* 3. فحص إنترنت فعلي قبل لمس أي كاش: تنزيل index.html والتحقق من سلامته */
+            function verifyRealInternetConnection() {
+                return fetch('./index.html?t=' + ts, { cache: 'no-store' }).then(function(resp) {
+                    if (!resp || resp.status !== 200) {
+                        throw new Error('NO_REAL_INTERNET');
+                    }
+                    verifiedFreshHtmlResponse = resp.clone();
+                    return resp.text();
+                }).then(function(htmlText) {
+                    if (!htmlText || htmlText.indexOf('</html>') === -1) {
+                        throw new Error('INVALID_HTML');
+                    }
+                    return true;
+                });
+            }
+
+            function syncSingleRootFile() {
+                var urlsToTry = ['./lessons.json?t=' + ts];
+                if (gh) {
+                    urlsToTry.unshift('https://raw.githubusercontent.com/' + gh.owner + '/' + gh.repo + '/main/lessons.json?t=' + ts);
+                }
+
+                function tryNext(idx) {
+                    if (idx >= urlsToTry.length) return Promise.resolve();
+                    return fetchTextNoCache(urlsToTry[idx]).then(function(txt) {
+                        var res = mergeCloudJsonSilently(txt, 'lessons.json');
+                        if (res.ok) {
+                            filesSynced++;
+                            totalAdded += res.added;
+                            totalUpdated += res.updated;
+                        }
+                    }).catch(function() {
+                        return tryNext(idx + 1);
+                    });
+                }
+                return tryNext(0);
+            }
+
+            function syncLessonsFolderViaApi() {
+                if (!gh) return Promise.resolve();
+                var apiUrl = 'https://api.github.com/repos/' + gh.owner + '/' + gh.repo + '/contents/lessons?t=' + ts;
+                return fetch(apiUrl, { cache: 'no-store' }).then(function(resp) {
+                    if (!resp.ok) return [];
+                    return resp.json();
+                }).then(function(items) {
+                    if (!Array.isArray(items)) return;
+                    var jsonFiles = items.filter(function(it) {
+                        return it && it.type === 'file' && it.name && it.name.toLowerCase().indexOf('.json') !== -1;
+                    });
+                    var chain = Promise.resolve();
+                    jsonFiles.forEach(function(fileObj) {
+                        chain = chain.then(function() {
+                            var rawUrl = fileObj.download_url ? (fileObj.download_url + '?t=' + ts) : ('./lessons/' + encodeURIComponent(fileObj.name) + '?t=' + ts);
+                            return fetchTextNoCache(rawUrl).then(function(txt) {
+                                var res = mergeCloudJsonSilently(txt, fileObj.name);
+                                if (res.ok) {
+                                    filesSynced++;
+                                    totalAdded += res.added;
+                                    totalUpdated += res.updated;
+                                }
+                            }).catch(function() {});
+                        });
+                    });
+                    return chain;
+                }).catch(function() {});
+            }
+
+            /* 4. تحديث الكاش بأمان دون مسح النسخة الأوفلاين (استبدال ذري بالنسخة السليمة فقط) */
+            function safelyUpdateCacheWithoutWiping() {
+                var tasks = [];
+                if ('caches' in window && verifiedFreshHtmlResponse) {
+                    tasks.push(
+                        caches.keys().then(function(names) {
+                            var targetCache = (names && names.length > 0) ? names[0] : 'smart-class-timer-ios12-v7-2';
+                            return caches.open(targetCache).then(function(cache) {
+                                return Promise.all([
+                                    cache.put('./index.html', verifiedFreshHtmlResponse.clone()),
+                                    cache.put('./', verifiedFreshHtmlResponse.clone())
+                                ]);
+                            });
+                        }).catch(function() {})
+                    );
+                }
+                if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+                    tasks.push(
+                        navigator.serviceWorker.getRegistrations().then(function(regs) {
+                            return Promise.all(regs.map(function(r) { return r.update(); }));
+                        }).catch(function() {})
+                    );
+                }
+                return Promise.all(tasks);
+            }
+
+            verifyRealInternetConnection().then(function() {
+                showToast('☁️ الاتصال سليم! جاري سحب الدروس من GitHub...');
+                return syncLessonsFolderViaApi();
+            }).then(function() {
+                return syncSingleRootFile();
+            }).then(function() {
+                if (filesSynced > 0) {
+                    activeSubjectFilter = 'ALL';
+                    if (activePrepLessonIndex < 0 && importedPrepLessons.length > 0) {
+                        activePrepLessonIndex = 0;
+                    }
+                    savePrepStateToStorage();
+                    renderSubjectFilterBars();
+                    syncAssistantDropdownUI();
+                    renderWeekMatrixAndRepoList();
+                    matchAndActivateCurrentSlotLesson(true);
+                    updateUI();
+                }
+                return safelyUpdateCacheWithoutWiping();
+            }).then(function() {
+                setCloudSyncButtonsState(false);
+                if (filesSynced > 0) {
+                    showToast('✅ تم التحديث السحابي بأمان! (' + filesSynced + ' ملف: +' + totalAdded + ' جديد، ' + totalUpdated + ' محدّث)');
+                } else {
+                    showToast('✅ التطبيق محدّث بأمان (لم يُعثر على ملفات جديدة في lessons أو lessons.json)');
+                }
+                setTimeout(function() {
+                    window.location.reload();
+                }, 1600);
+            }).catch(function() {
+                /* فشل الاتصال الفعلي: لا يتم مسح الكاش ولا إعادة التحميل إطلاقاً */
+                setCloudSyncButtonsState(false);
+                showToast('🛡️ تعذّر الاتصال بالإنترنت؛ تم إلغاء التحديث وحفظ الكاش وتحاضيرك بأمان.');
+            });
+        }
+
+        /* =========================================================
+           توافق iOS 12 Safari: فتح الصوت بأول لمسة + تسجيل Service Worker للعمل أوفلاين
+           ========================================================= */
+        (function initIos12OfflineSupport() {
+            var audioUnlocked = false;
+            function unlockIosAudioOnce() {
+                if (audioUnlocked) return;
+                audioUnlocked = true;
+                initAudioContext();
+                document.removeEventListener('touchstart', unlockIosAudioOnce, false);
+                document.removeEventListener('click', unlockIosAudioOnce, false);
+            }
+            document.addEventListener('touchstart', unlockIosAudioOnce, false);
+            document.addEventListener('click', unlockIosAudioOnce, false);
+
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function() {
+                    navigator.serviceWorker.register('./sw.js').then(function() {
+                        updateDualProtectionBadge('جاهز للعمل أوفلاين (iOS 12 PWA) ✓');
+                    }).catch(function() {
+                        // يعمل محلياً حتى بدون Service Worker
+                    });
+                });
+            }
+        })();
+
     </script>
 </body>
 </html>
