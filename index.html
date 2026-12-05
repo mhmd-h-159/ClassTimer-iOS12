@@ -1082,6 +1082,31 @@
             opacity: 0.6;
         }
 
+        .app-ver-pill {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #6ee7b7;
+            background-color: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            padding: 3px 8px;
+            border-radius: 8px;
+            white-space: nowrap;
+            align-items: center;
+        }
+
+        .focus-last-sync-pill {
+            margin-top: 6px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #7dd3fc;
+            background-color: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 999px;
+            padding: 3px 12px;
+            text-align: center;
+            align-self: center;
+        }
+
         body.focus-mode #focusModeBtn {
             font-size: 0.98rem;
             padding: 5px 13px;
@@ -1469,12 +1494,14 @@
             <div class="brand-box">
                 <div class="status-dot" id="statusDot"></div>
                 <h1 class="app-title">مؤقت الحصة الذكي</h1>
+                <span class="app-ver-pill tabular-nums" style="display:inline-flex;">v7.4</span>
             </div>
 
             <!-- عنوان الدرس المختصر في الشريط العلوي أثناء وضع التركيز -->
             <div id="focusHeaderLessonTitle" class="focus-only-el focus-hdr-lesson">مؤقت الحصة الذكي</div>
 
             <div class="header-actions">
+                <span id="focusHeaderVerBadge" class="focus-only-el app-ver-pill tabular-nums">v7.4</span>
                 <span id="focusHeaderClock" class="focus-only-el focus-hdr-clock tabular-nums">08:00</span>
                 <button id="focusCloudSyncBtn" onclick="forceCloudSyncFromGitHub()" class="focus-only-el focus-hdr-sync" title="تحديث إجباري من GitHub وجلب جميع الدروس">☁️ تحديث</button>
                 <button id="focusHeaderPauseBtn" onclick="toggleTimer()" class="focus-only-el focus-hdr-pause" title="تشغيل أو إيقاف المؤقت">بدء</button>
@@ -1612,6 +1639,7 @@
                             <div id="focusPhaseTimeLeft" class="focus-phase-timer-val tabular-nums">05:00</div>
                         </div>
                         <div id="focusScheduleStatusLine" class="focus-schedule-line">الوقت المتبقي للحصة</div>
+                        <div id="focusLastLessonsSyncBadge" class="focus-last-sync-pill tabular-nums">📅 تحديث الدروس: لم يُسحب بعد</div>
                     </div>
                 </div>
 
@@ -3781,7 +3809,10 @@
                     savePrepStateToStorage();
                     renderSubjectFilterBars();
                     syncAssistantDropdownUI();
-                    showToast('✅ تم تحديث الحصص القادمة لمادة (' + injectedSubjName + '): +' + recInject.added + ' جديد، ' + recInject.updated + ' محدّث (الأرشيف الماضي محفوظ ✓)');
+                    if (recInject.added > 0 || recInject.updated > 0) {
+                        saveLastLessonsSyncDate(formatCurrentSyncDateTimeAR());
+                    }
+                    showToast('✅ تم تحديث الحصص القادمة لمادة (' + injectedSubjName + '): +' + recInject.added + ' جديد، ' + recInject.updated + ' محدّث (تاريخ التحديث: ' + getSavedLastLessonsSyncDate() + ')');
                 }
 
                 var boxEl = document.getElementById('prepJsonTextarea');
@@ -5239,6 +5270,7 @@
 
             syncSoundModalUI();
             syncAutoScheduleHeaderUI();
+            renderLastLessonsSyncDateUI();
             enableKeepAwakeSystem();
             verifyAndHealDualStorageOnBoot();
 
@@ -5428,6 +5460,48 @@
             });
         }
 
+        var APP_VERSION_LABEL = 'v7.4';
+        var LAST_LESSONS_SYNC_KEY = 'lastLessonsUpdatedAt_v1';
+
+        function formatCurrentSyncDateTimeAR() {
+            var d = new Date();
+            var yyyy = d.getFullYear();
+            var mm = pad2(d.getMonth() + 1);
+            var dd = pad2(d.getDate());
+            var hh = pad2(d.getHours());
+            var min = pad2(d.getMinutes());
+            return yyyy + '-' + mm + '-' + dd + ' (' + hh + ':' + min + ')';
+        }
+
+        function getSavedLastLessonsSyncDate() {
+            try {
+                return localStorage.getItem(LAST_LESSONS_SYNC_KEY) || '';
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function saveLastLessonsSyncDate(dtStr) {
+            try {
+                localStorage.setItem(LAST_LESSONS_SYNC_KEY, dtStr);
+            } catch (e) {}
+            renderLastLessonsSyncDateUI();
+        }
+
+        function renderLastLessonsSyncDateUI() {
+            var savedDt = getSavedLastLessonsSyncDate();
+            var badgeEl = document.getElementById('focusLastLessonsSyncBadge');
+            if (badgeEl) {
+                badgeEl.textContent = savedDt
+                    ? ('📅 آخر تحديث للدروس: ' + savedDt)
+                    : '📅 آخر تحديث للدروس: لم يُسحب بعد';
+            }
+            var dualBadge = document.getElementById('dualProtectionStatusBadge');
+            if (dualBadge && savedDt) {
+                dualBadge.textContent = 'محفوظ (' + (importedPrepLessons ? importedPrepLessons.length : 0) + ' درس) | آخر تحديث: ' + savedDt;
+            }
+        }
+
         function forceCloudSyncFromGitHub() {
             /* 1. فحص فوري لحالة الاتصال قبل أي شيء */
             if (typeof navigator !== 'undefined' && navigator.onLine === false) {
@@ -5523,7 +5597,7 @@
                 if ('caches' in window && verifiedFreshHtmlResponse) {
                     tasks.push(
                         caches.keys().then(function(names) {
-                            var targetCache = (names && names.length > 0) ? names[0] : 'smart-class-timer-ios12-v7-2';
+                            var targetCache = (names && names.length > 0) ? names[0] : 'smart-class-timer-ios12-v7-4';
                             return caches.open(targetCache).then(function(cache) {
                                 return Promise.all([
                                     cache.put('./index.html', verifiedFreshHtmlResponse.clone()),
@@ -5564,14 +5638,23 @@
                 return safelyUpdateCacheWithoutWiping();
             }).then(function() {
                 setCloudSyncButtonsState(false);
-                if (filesSynced > 0) {
-                    showToast('✅ تم التحديث السحابي بأمان! (' + filesSynced + ' ملف: +' + totalAdded + ' جديد، ' + totalUpdated + ' محدّث)');
+                var hasNewLessons = (filesSynced > 0 && (totalAdded > 0 || totalUpdated > 0));
+                if (hasNewLessons) {
+                    var newSyncDate = formatCurrentSyncDateTimeAR();
+                    saveLastLessonsSyncDate(newSyncDate);
+                    showToast('✅ تم تحديث الدروس بتاريخ: ' + newSyncDate + ' (+' + totalAdded + ' جديد، ' + totalUpdated + ' محدّث)');
                 } else {
-                    showToast('✅ التطبيق محدّث بأمان (لم يُعثر على ملفات جديدة في lessons أو lessons.json)');
+                    var oldSyncDate = getSavedLastLessonsSyncDate();
+                    renderLastLessonsSyncDateUI();
+                    if (oldSyncDate) {
+                        showToast('ℹ️ التطبيق محدّث (' + APP_VERSION_LABEL + ') • لا توجد دروس جديدة، وبقي تاريخ التحديث: ' + oldSyncDate);
+                    } else {
+                        showToast('ℹ️ التطبيق محدّث (' + APP_VERSION_LABEL + ') • لا توجد ملفات دروس جديدة في GitHub');
+                    }
                 }
                 setTimeout(function() {
                     window.location.reload();
-                }, 1600);
+                }, 2200);
             }).catch(function() {
                 /* فشل الاتصال الفعلي: لا يتم مسح الكاش ولا إعادة التحميل إطلاقاً */
                 setCloudSyncButtonsState(false);
