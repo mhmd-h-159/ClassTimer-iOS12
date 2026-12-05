@@ -3771,42 +3771,8 @@
                         applyImportedLessonByIndex(importedPrepLessons.length - incomingList.length, false, false);
                     }
                 } else {
-                    var addedCount = 0;
-                    var updatedCount = 0;
-                    for (var i = 0; i < incomingList.length; i++) {
-                        var newLesson = incomingList[i];
-                        var newSubj = getVal(newLesson.subject, '');
-                        var newTitle = getVal(newLesson.title, '');
-                        var newISO = newLesson.isoDate || '';
-                        var duplicateIdx = -1;
-
-                        for (var j = 0; j < importedPrepLessons.length; j++) {
-                            var ex = importedPrepLessons[j];
-                            var sameTerm = (ex.termId || 'term1') === (newLesson.termId || 'term1');
-                            var samePeriod = (ex.periodNum || 1) === (newLesson.periodNum || 1);
-                            var exISO = ex.isoDate || '';
-
-                            if (sameTerm && samePeriod) {
-                                if (newISO && exISO && newISO === exISO && getVal(ex.subject, '') === newSubj && getVal(ex.title, '') === newTitle) {
-                                    duplicateIdx = j;
-                                    break;
-                                } else if (!newISO && !exISO && ex.dayIndex === newLesson.dayIndex && getVal(ex.title, '') === newTitle && getVal(ex.subject, '') === newSubj) {
-                                    duplicateIdx = j;
-                                    break;
-                                }
-                            }
-                        }
-
-                        if (duplicateIdx !== -1) {
-                            importedPrepLessons[duplicateIdx] = newLesson;
-                            updatedCount++;
-                        } else {
-                            importedPrepLessons.push(newLesson);
-                            addedCount++;
-                        }
-                    }
-
                     var injectedSubjName = incomingList.length > 0 ? getVal(incomingList[0].subject, 'المادة') : 'المادة';
+                    var recInject = reconcileFutureLessonsForSubject(incomingList, activeTermId, subjOverride || injectedSubjName);
                     activeSubjectFilter = 'ALL';
                     if (activePrepLessonIndex < 0 && importedPrepLessons.length > 0) {
                         activePrepLessonIndex = 0;
@@ -3815,7 +3781,7 @@
                     savePrepStateToStorage();
                     renderSubjectFilterBars();
                     syncAssistantDropdownUI();
-                    showToast('✅ تم حقن مادة (' + injectedSubjName + '): أُضيف ' + addedCount + ' درس، وحُدّث ' + updatedCount);
+                    showToast('✅ تم تحديث الحصص القادمة لمادة (' + injectedSubjName + '): +' + recInject.added + ' جديد، ' + recInject.updated + ' محدّث (الأرشيف الماضي محفوظ ✓)');
                 }
 
                 var boxEl = document.getElementById('prepJsonTextarea');
@@ -5312,6 +5278,85 @@
             return { owner: owner, repo: repo };
         }
 
+        
+        /* =========================================================
+           حماية الأرشيف (v6): تحديد ما إذا كان الدرس ماضياً (مضى تاريخه قبل اليوم)
+           بحيث تبقى الحصص الماضية كما هي في الأرشيف ولا تُعدّل أو تُحذف أبداً،
+           بينما يُطبّق التعديل والنقل فقط على حصص اليوم والقادمة
+           ========================================================= */
+        function isPastArchiveLesson(lessonObj, todayISO) {
+            if (!lessonObj) return false;
+            var refToday = todayISO || getTodayISODate();
+            var dtStr = lessonObj.isoDate || extractISODateString(getVal(lessonObj.date, ''));
+            if (dtStr && dtStr < refToday) {
+                return true;
+            }
+            return false;
+        }
+
+        function reconcileFutureLessonsForSubject(incomingList, targetTermId, subjectName) {
+            var todayISO = getTodayISODate();
+            var term = targetTermId || activeTermId || 'term1';
+            var subj = subjectName || '';
+            var added = 0;
+            var updated = 0;
+            var skippedPast = 0;
+
+            var cleanIncoming = [];
+            for (var a = 0; a < incomingList.length; a++) {
+                var inc = incomingList[a];
+                var incISO = inc.isoDate || extractISODateString(getVal(inc.date, ''));
+                if (incISO && incISO < todayISO) {
+                    skippedPast++;
+                    continue;
+                }
+                cleanIncoming.push(inc);
+            }
+
+            // إزالة الحصص غير الماضية التابعة لنفس المادة والفصل والتي لم تعد موجودة في النسخة المحدّثة
+            var remaining = [];
+            for (var r = 0; r < importedPrepLessons.length; r++) {
+                var existing = importedPrepLessons[r];
+                var exTerm = existing.termId || 'term1';
+                var exSubj = getVal(existing.subject, '');
+                if (exTerm === term && subj && exSubj === subj && !isPastArchiveLesson(existing, todayISO)) {
+                    // هذا درس حالي/قادم لنفس المادة وسيتم استبداله أو تحديثه من النسخة الجديدة
+                    continue;
+                }
+                remaining.push(existing);
+            }
+
+            // دمج الدروس الجديدة/القادمة من الدفتر ومطابقة المكررات إن وُجدت
+            for (var i = 0; i < cleanIncoming.length; i++) {
+                var newLesson = cleanIncoming[i];
+                var newSubj = getVal(newLesson.subject, '');
+                var newTitle = getVal(newLesson.title, '');
+                var newISO = newLesson.isoDate || '';
+                var matchedIdx = -1;
+
+                for (var j = 0; j < remaining.length; j++) {
+                    var exItem = remaining[j];
+                    if ((exItem.termId || 'term1') !== (newLesson.termId || 'term1')) continue;
+                    if (isPastArchiveLesson(exItem, todayISO)) continue;
+                    if (getVal(exItem.subject, '') === newSubj && getVal(exItem.title, '') === newTitle) {
+                        matchedIdx = j;
+                        break;
+                    }
+                }
+
+                if (matchedIdx !== -1) {
+                    remaining[matchedIdx] = newLesson;
+                    updated++;
+                } else {
+                    remaining.push(newLesson);
+                    added++;
+                }
+            }
+
+            importedPrepLessons = remaining;
+            return { added: added, updated: updated, skippedPast: skippedPast };
+        }
+
         function mergeCloudJsonSilently(rawStr, fileNameHint) {
             var result = { ok: false, added: 0, updated: 0, isSnapshot: false };
             if (!rawStr || !rawStr.trim()) return result;
@@ -5364,38 +5409,10 @@
 
                 incomingList = enrichPrepMetadata(incomingList, null, '', activeTermId, fileLevelSubject || inferredSubj || '');
 
-                for (var i = 0; i < incomingList.length; i++) {
-                    var newLesson = incomingList[i];
-                    var newSubj = getVal(newLesson.subject, '');
-                    var newTitle = getVal(newLesson.title, '');
-                    var newISO = newLesson.isoDate || '';
-                    var duplicateIdx = -1;
-
-                    for (var j = 0; j < importedPrepLessons.length; j++) {
-                        var ex = importedPrepLessons[j];
-                        var sameTerm = (ex.termId || 'term1') === (newLesson.termId || 'term1');
-                        var samePeriod = (ex.periodNum || 1) === (newLesson.periodNum || 1);
-                        var exISO = ex.isoDate || '';
-
-                        if (sameTerm && samePeriod) {
-                            if (newISO && exISO && newISO === exISO && getVal(ex.subject, '') === newSubj && getVal(ex.title, '') === newTitle) {
-                                duplicateIdx = j;
-                                break;
-                            } else if (!newISO && !exISO && ex.dayIndex === newLesson.dayIndex && getVal(ex.title, '') === newTitle && getVal(ex.subject, '') === newSubj) {
-                                duplicateIdx = j;
-                                break;
-                            }
-                        }
-                    }
-
-                    if (duplicateIdx !== -1) {
-                        importedPrepLessons[duplicateIdx] = newLesson;
-                        result.updated++;
-                    } else {
-                        importedPrepLessons.push(newLesson);
-                        result.added++;
-                    }
-                }
+                var subjForSync = fileLevelSubject || inferredSubj || (incomingList[0] ? getVal(incomingList[0].subject, '') : '');
+                var recRes = reconcileFutureLessonsForSubject(incomingList, activeTermId, subjForSync);
+                result.added = recRes.added;
+                result.updated = recRes.updated;
 
                 result.ok = true;
                 return result;
