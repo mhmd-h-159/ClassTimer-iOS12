@@ -2051,6 +2051,379 @@
             border: 1px solid rgba(71, 85, 105, 0.26) !important;
         }
 
+    
+        /* =========================================================
+           10. تحسينات الإصدار v8.5 (قائمة الأدوات الإضافية المطوية في الإعدادات
+               وإزالة تصدير APK غير المستخدم على الآيباد)
+           ========================================================= */
+        .advanced-tools-card {
+            background-color: #131b2e;
+            border: 1px solid #23304a;
+            border-radius: 14px;
+            padding: 8px 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .advanced-tools-toggle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #94a3b8;
+            padding: 5px 2px;
+        }
+        .advanced-tools-body {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            border-top: 1px solid #1e293b;
+            padding-top: 9px;
+        }
+        body.day-theme .advanced-tools-card {
+            background-color: #ffffff !important;
+            border-color: #cbd5e1 !important;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+        }
+        body.day-theme .advanced-tools-toggle {
+            color: #334155 !important;
+        }
+        body.day-theme .advanced-tools-body {
+            border-top-color: #e2e8f0 !important;
+        }
+        body.focus-mode .advanced-tools-card {
+            display: none !important;
+        }
+        @supports not (inset: 0) {
+            .advanced-tools-card > * + *,
+            .advanced-tools-body > * + * { margin-top: 9px; }
+        }
+
+    
+        /* =========================================================
+           11. تحسينات الإصدار v8.6 (تبويبات الإعدادات الثلاثة، إزالة التكرار،
+               توازن العمودين، وإصلاح كامل لتباين الوضع النهاري)
+           ========================================================= */
+
+        /* تثبيت العمود الأيسر من الأعلى حتى لا تقفز التبويبات عند التنقل بينها */
+        @media (orientation: landscape) and (min-width: 680px), (min-width: 960px) {
+            body:not(.focus-mode) .details-column {
+                justify-content: flex-start !important;
+            }
+            body:not(.focus-mode) .timer-column {
+                justify-content: center;
+                gap: 14px;
+            }
+        }
+
+        /* شريط التبويبات الثلاثة لشاشة الإعدادات */
+        .settings-tabs-nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background-color: #131b2e;
+            border: 1px solid #23304a;
+            border-radius: 14px;
+            padding: 5px;
+        }
+        .settings-tab-btn {
+            padding: 9px 8px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #94a3b8;
+            background: transparent;
+            border: 1px solid transparent;
+            text-align: center;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .settings-tab-btn.active {
+            background-color: rgba(56, 189, 248, 0.16);
+            border-color: rgba(56, 189, 248, 0.45);
+            color: #7dd3fc;
+        }
+        .settings-tab-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        /* بطاقات المجموعات المعنونة داخل تبويب العرض وتبويب المستودع */
+        .settings-group-card {
+            background-color: #131b2e;
+            border: 1px solid #23304a;
+            border-radius: 16px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .settings-group-title {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #1e293b;
+        }
+        .settings-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .settings-actions-grid .hdr-btn {
+            width: 100%;
+            padding: 9px 10px;
+            justify-content: center;
+            font-size: 0.82rem;
+        }
+        @media (max-width: 480px) {
+            .settings-actions-grid {
+                grid-template-columns: 1fr;
+            }
+            .settings-tab-btn {
+                font-size: 0.76rem;
+                padding: 8px 4px;
+            }
+        }
+
+        /* سطر الإحصاء المصغّر أسفل أزرار المؤقت في العمود الأيمن */
+        .timer-mini-stats-strip {
+            width: 100%;
+            max-width: 440px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background-color: #0f1626;
+            border: 1px solid #23304a;
+            border-radius: 12px;
+            padding: 8px 6px;
+        }
+        .mini-stat-cell {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+        .mini-stat-lbl {
+            font-size: 0.72rem;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+        .mini-stat-val {
+            font-size: 1.12rem;
+            font-weight: 800;
+        }
+        .mini-stat-val.stat-elapsed { color: #38bdf8; }
+        .mini-stat-val.stat-total { color: #e2e8f0; }
+        .mini-stat-val.stat-rem { color: #10b981; }
+
+        /* شارات معلومات الدرس بألوان متناسقة للوضعين الليلي والنهاري */
+        .meta-pill-amber {
+            color: #fcd34d;
+            border-color: rgba(245, 158, 11, 0.4);
+        }
+        .meta-pill-sky {
+            color: #7dd3fc;
+            border-color: rgba(56, 189, 248, 0.35);
+        }
+        .meta-pill-emerald {
+            color: #6ee7b7;
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+
+        /* حماية وضع التركيز: إخفاء شريط التبويبات وتبويبي 2 و 3 وإظهار بطاقة الدرس دائماً */
+        body.focus-mode .settings-tabs-nav,
+        body.focus-mode #settingsTabPanel_display,
+        body.focus-mode #settingsTabPanel_vault,
+        body.focus-mode .timer-mini-stats-strip {
+            display: none !important;
+        }
+        body.focus-mode #settingsTabPanel_lesson {
+            display: flex !important;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        /* =========================================================
+           إصلاح كامل للتباين في الوضع النهاري (Daylight Polish v8.6)
+           ========================================================= */
+        body.day-theme .settings-tabs-nav {
+            background-color: #e2e8f0 !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.day-theme .settings-tab-btn {
+            color: #334155 !important;
+        }
+        body.day-theme .settings-tab-btn.active {
+            background-color: #ffffff !important;
+            border-color: #0284c7 !important;
+            color: #0369a1 !important;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+        }
+        body.day-theme .settings-group-card {
+            background-color: #ffffff !important;
+            border-color: #cbd5e1 !important;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+        }
+        body.day-theme .settings-group-title {
+            color: #0f172a !important;
+            border-bottom-color: #e2e8f0 !important;
+        }
+        body.day-theme .timer-mini-stats-strip {
+            background-color: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.day-theme .mini-stat-lbl {
+            color: #475569 !important;
+        }
+        body.day-theme .mini-stat-val.stat-elapsed {
+            color: #0369a1 !important;
+        }
+        body.day-theme .mini-stat-val.stat-total {
+            color: #0f172a !important;
+        }
+        body.day-theme .mini-stat-val.stat-rem {
+            color: #047857 !important;
+        }
+        /* إصلاح تباين شارة متبقي للمرحلة والساعة الحية داخل الدائرة */
+        body.day-theme .phase-subtimer {
+            background-color: #e0f2fe !important;
+            border-color: #7dd3fc !important;
+            color: #0369a1 !important;
+        }
+        body.day-theme #liveClockDisplay {
+            color: #0369a1 !important;
+        }
+        body.day-theme #liveClockSep {
+            color: #94a3b8 !important;
+        }
+        /* إصلاح تباين شريط توفير الطاقة في الوضع النهاري */
+        body.day-theme .ios-autolock-tip {
+            background-color: #e0f2fe !important;
+            border-color: #7dd3fc !important;
+            color: #0c4a6e !important;
+            font-weight: 700;
+        }
+        /* إصلاح تباين شارات بطاقة الدرس وأزرارها في الوضع النهاري */
+        body.day-theme .assistant-lesson-badge {
+            color: #0c4a6e !important;
+        }
+        body.day-theme .assistant-top-bar {
+            border-bottom-color: #e2e8f0 !important;
+        }
+        body.day-theme .meta-mini-pill {
+            background-color: #f1f5f9 !important;
+            border-color: #cbd5e1 !important;
+            color: #1e293b !important;
+        }
+        body.day-theme .meta-mini-pill.meta-pill-amber {
+            background-color: #fef3c7 !important;
+            border-color: #f59e0b !important;
+            color: #92400e !important;
+        }
+        body.day-theme .meta-mini-pill.meta-pill-sky {
+            background-color: #e0f2fe !important;
+            border-color: #38bdf8 !important;
+            color: #075985 !important;
+        }
+        body.day-theme .meta-mini-pill.meta-pill-emerald {
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+            color: #065f46 !important;
+        }
+        body.day-theme .legend-item.active-phase-item {
+            background-color: #e0f2fe !important;
+            border-color: #0284c7 !important;
+            color: #0c4a6e !important;
+        }
+        body.day-theme .btn-note-action {
+            background-color: #fef3c7 !important;
+            border: 1px solid #f59e0b !important;
+            color: #92400e !important;
+        }
+        body.day-theme .btn-close-action {
+            background-color: #ffe4e6 !important;
+            border: 1px solid #fda4af !important;
+            color: #be123c !important;
+        }
+
+        /* توافق iOS 12 Safari للعناصر الجديدة */
+        @supports not (inset: 0) {
+            .settings-tab-panel > * + * { margin-top: 10px; }
+            .settings-group-card > * + * { margin-top: 10px; }
+            .settings-group-title > * + * { margin-right: 6px; }
+        }
+
+    
+        /* =========================================================
+           12. تحسينات الإصدار v8.7 (الساعة الحالية 24 ساعة في وضع التركيز بدون ثوانٍ،
+               وزر الجدول الأسبوعي البارز في الشريط العلوي)
+           ========================================================= */
+        .focus-live-clock-bar {
+            margin-top: 10px;
+            padding: 8px 18px;
+            border-radius: 14px;
+            background-color: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(148, 163, 184, 0.26);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .focus-live-clock-lbl {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #94a3b8;
+            white-space: nowrap;
+        }
+        .focus-live-clock-val {
+            font-size: 1.95rem;
+            font-weight: 800;
+            color: #cbd5e1;
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+            direction: ltr;
+        }
+
+        body.day-theme .focus-live-clock-bar {
+            background-color: #f1f5f9 !important;
+            border: 1.5px solid #cbd5e1 !important;
+        }
+        body.day-theme .focus-live-clock-lbl {
+            color: #475569 !important;
+        }
+        body.day-theme .focus-live-clock-val {
+            color: #1e293b !important;
+        }
+
+        @media (max-width: 580px) {
+            .focus-live-clock-bar {
+                padding: 7px 14px;
+            }
+            .focus-live-clock-lbl {
+                font-size: 0.92rem;
+            }
+            .focus-live-clock-val {
+                font-size: 1.5rem;
+            }
+        }
+
+        .settings-btn-full {
+            grid-column: 1 / -1;
+        }
+
+        @supports not (inset: 0) {
+            .focus-live-clock-bar > * + * { margin-right: 12px; }
+        }
+
     </style>
 </head>
 <body id="appBody" class="focus-mode">
@@ -2064,26 +2437,30 @@
             <div class="brand-box">
                 <div class="status-dot" id="statusDot"></div>
                 <h1 class="app-title">مؤقت الحصة الذكي</h1>
-                <span class="app-ver-pill tabular-nums" style="display:inline-flex;">v8.4</span>
+                <span class="app-ver-pill tabular-nums" style="display:inline-flex;">v8.7</span>
             </div>
 
             <!-- عنوان الدرس المختصر في الشريط العلوي أثناء وضع التركيز -->
             <div id="focusHeaderLessonTitle" class="focus-only-el focus-hdr-lesson"><span id="focusHeaderLessonText" class="focus-hdr-lesson-text">مؤقت الحصة الذكي</span></div>
 
             <div class="header-actions">
-                <span id="focusHeaderVerBadge" class="focus-only-el app-ver-pill tabular-nums">v8.4</span>
+                <span id="focusHeaderVerBadge" class="focus-only-el app-ver-pill tabular-nums">v8.7</span>
                 <span id="focusHeaderClock" class="focus-only-el focus-hdr-clock tabular-nums">08:00</span>
                 <button id="focusCloudSyncBtn" onclick="forceCloudSyncFromGitHub()" class="focus-only-el focus-hdr-sync" title="تحديث إجباري من GitHub وجلب جميع الدروس">☁️ تحديث</button>
                 <button id="focusMiniTimerBtn" onclick="toggleMiniTimerPopover()" class="focus-only-el focus-hdr-mini-btn" title="مؤقت نشاط فرعي سريع (1-5 د)">⏱️</button>
                 <button id="focusHeaderPauseBtn" onclick="toggleTimer()" class="focus-only-el focus-hdr-pause" title="تشغيل أو إيقاف المؤقت">بدء</button>
 
-                <!-- أزرار شاشة الإعدادات المبسطة والمجمّعة بوضوح -->
-                <button id="headerCloudSyncBtn" onclick="forceCloudSyncFromGitHub()" class="hdr-btn btn-sky focus-hide-btn" title="تحديث إجباري من GitHub وسحب الدروس والتحديثات">
-                    <span>☁️ تحديث سحابي</span>
+                <!-- أزرار شاشة الإعدادات المختصرة والنظيفة (v8.7) -->
+                <button id="auditWarningBtn" onclick="openAuditModal()" class="hdr-btn btn-amber focus-hide-btn hidden" title="فحص تعارضات المواعيد وعدم تطابق الدقائق">
+                    <span id="auditWarningText">⚠️ تنبيهات الجدول (0)</span>
                 </button>
 
-                <button onclick="openPrepImportModal('matrix')" class="hdr-btn btn-emerald focus-hide-btn" title="إدارة الدروس، حقن JSON، وجدول الأسبوع">
-                    <span id="headerTermBadge">📚 الدروس والجدول (ف1)</span>
+                <button onclick="openPrepImportModal('matrix')" class="hdr-btn btn-emerald focus-hide-btn" title="برنامج الدوام الأسبوعي والمستودع الكامل">
+                    <span id="headerTermBadge">🗓️ الجدول الأسبوعي (ف1)</span>
+                </button>
+
+                <button id="headerCloudSyncBtn" onclick="forceCloudSyncFromGitHub()" class="hdr-btn btn-sky focus-hide-btn" title="تحديث إجباري من GitHub وسحب الدروس والتحديثات">
+                    <span>☁️ تحديث سحابي</span>
                 </button>
 
                 <button id="focusModeBtn" onclick="toggleFocusMode()" class="hdr-btn btn-amber" title="العودة إلى وضع التركيز للعرض على السبورة">
@@ -2105,15 +2482,8 @@
         <!-- منطقة العمل المتجاوبة -->
         <main class="workspace-grid">
 
-            <!-- العمود الأول: لافتة الهدف العلوية الكاملة + المؤقت الدائري + أزرار التحكم المباشرة -->
+            <!-- العمود الأول: المؤقت الدائري + أزرار التحكم + شريط الإحصاء المصغّر -->
             <section class="timer-column">
-                <!-- لافتة الهدف/المرحلة مرفوعة أعلى دائرة الوقت لتظهر كاملة بدون نقاط (...) وبدون أن تغطي الساعة -->
-                <div id="topPhaseBanner" onclick="openPhasesModal()" class="top-phase-banner" title="اضغط لتعديل المراحل">
-                    <div id="currentPhaseBadge" class="top-phase-title">
-                        المرحلة 1: التمهيد والمراجعة
-                    </div>
-                </div>
-
                 <div class="timer-hero-row">
                     <div class="ring-wrapper">
                         <svg class="ring-svg" viewBox="0 0 320 320">
@@ -2166,6 +2536,10 @@
                             <div id="focusPhaseTimerLbl" class="focus-phase-timer-lbl">متبقي للمرحلة الحالية</div>
                             <div id="focusPhaseTimeLeft" class="focus-phase-timer-val tabular-nums">05:00</div>
                         </div>
+                        <div id="focusLiveClockBar" class="focus-live-clock-bar" aria-label="الساعة الحالية">
+                            <span class="focus-live-clock-lbl">الساعة الآن</span>
+                            <span id="focusSideClockVal" class="focus-live-clock-val tabular-nums">08:00</span>
+                        </div>
                         <div id="focusScheduleStatusLine" class="focus-schedule-line">الوقت المتبقي للحصة</div>
                         <div id="focusLastLessonsSyncBadge" class="focus-last-sync-pill tabular-nums">📅 تحديث الدروس: لم يُسحب بعد</div>
                     </div>
@@ -2197,185 +2571,240 @@
                         <span class="hdr-text-hide-xs">إعادة</span>
                     </button>
                 </div>
+
+                <!-- سطر الإحصاء المصغّر أسفل أزرار المؤقت (في وضع الإعدادات فقط) -->
+                <div class="timer-mini-stats-strip">
+                    <div class="mini-stat-cell">
+                        <span class="mini-stat-lbl">مضى</span>
+                        <span id="elapsedTimeDisplay" class="mini-stat-val stat-elapsed tabular-nums">00:00</span>
+                    </div>
+                    <div class="mini-stat-cell">
+                        <span class="mini-stat-lbl">زمن الحصة</span>
+                        <span id="totalTimeCardDisplay" class="mini-stat-val stat-total tabular-nums">40:00</span>
+                    </div>
+                    <div class="mini-stat-cell">
+                        <span class="mini-stat-lbl">بقي</span>
+                        <span id="remainingSmallDisplay" class="mini-stat-val stat-rem tabular-nums">40:00</span>
+                    </div>
+                </div>
             </section>
 
-            <!-- العمود الثاني: الإحصائيات + المساعد الذكي لدفتر التحضير + مراحل الحصة -->
+            <!-- العمود الثاني: شاشة الإعدادات المرتبة في 3 تبويبات واضحة -->
             <section class="details-column">
-                <!-- لوحة تحكم سريعة ومرتبة في مكان واحد (للإعدادات فقط) -->
-                <div class="settings-quick-panel focus-hide-btn">
-                    <button id="wakeLockBtn" onclick="toggleWakeLockManual()" class="hdr-btn btn-sky" title="منع قفل الشاشة تلقائياً أثناء جريان الحصة فقط لتوفير الطاقة">
-                        <span id="wakeLockText">الشاشة: ذكي (أثناء الحصة)</span>
+                <!-- شريط التبويبات الثلاثة -->
+                <nav class="settings-tabs-nav" aria-label="تبويبات الإعدادات">
+                    <button id="settingsTabBtn_lesson" onclick="switchSettingsTab('lesson')" class="settings-tab-btn active">
+                        📖 الدرس والمراحل
                     </button>
-
-                    <button id="autoScheduleHeaderBtn" onclick="openScheduleModal()" class="hdr-btn btn-sky" title="مواقيت الحصص والفرص والبدء التلقائي">
-                        <span id="autoScheduleBtnText">تلقائي: مفعّل</span>
+                    <button id="settingsTabBtn_display" onclick="switchSettingsTab('display')" class="settings-tab-btn">
+                        🎛️ العرض والتنبيه
                     </button>
-
-                    <button onclick="openPhasesModal()" class="hdr-btn" title="تخصيص وتوزيع مراحل الحصة">
-                        <span>⏱️ المراحل</span>
+                    <button id="settingsTabBtn_vault" onclick="switchSettingsTab('vault')" class="settings-tab-btn">
+                        🗂️ المستودع والأدوات
                     </button>
+                </nav>
 
-                    <button id="soundBtn" onclick="openSoundModal()" class="hdr-btn btn-emerald" title="إعدادات ونغمات التنبيه الصوتي">
-                        <span id="soundOnIcon" style="display:inline-flex;align-items:center;">🔊</span>
-                        <span id="soundOffIcon" class="hidden" style="display:inline-flex;align-items:center;color:#f43f5e;">🔇</span>
-                        <span id="soundBtnLabel">جرس واضح</span>
-                    </button>
+                <!-- =========================================
+                     التبويب 1: الدرس والمراحل (الافتراضي)
+                     ========================================= -->
+                <div id="settingsTabPanel_lesson" class="settings-tab-panel">
+                    <!-- بطاقة الدرس النشط وتبديل الدروس بسرعة -->
+                    <div id="lessonAssistantCard" class="lesson-assistant-card hidden">
+                        <div id="assistantSubjectsBar" class="subjects-filter-bar"></div>
 
-                    <button id="themeToggleBtn" onclick="toggleThemeMode()" class="hdr-btn" title="التبديل بين الوضع الليلي والنهاري عالي التباين">
-                        <span id="themeToggleLabel">☀️ نهاري</span>
-                    </button>
-
-                    <button id="focusFontBtn" onclick="cycleFocusFontScale()" class="hdr-btn btn-sky" title="تغيير حجم خط الهدف وسير الدرس في وضع التركيز">
-                        <span id="focusFontLabel">🔤 الخط: كبير</span>
-                    </button>
-
-                    <button onclick="toggleMiniTimerPopover()" class="hdr-btn" title="مؤقت نشاط فرعي سريع (1-5 دقائق)">
-                        <span>⏱️ نشاط فرعي</span>
-                    </button>
-
-                    <button id="fullScreenBtn" onclick="toggleFullScreen()" class="hdr-btn" title="ملء الشاشة بالكامل">
-                        <span id="fullScreenBtnText">ملء الشاشة</span>
-                    </button>
-
-                    <button id="auditWarningBtn" onclick="openAuditModal()" class="hdr-btn btn-amber hidden" title="فحص تعارضات المواعيد وعدم تطابق الدقائق">
-                        <span id="auditWarningText">⚠️ تنبيهات الجدول (0)</span>
-                    </button>
-                </div>
-
-                <!-- تلميح لمرة واحدة لضبط القفل التلقائي في آيباد iOS 12 -->
-                <div id="iosAutoLockTipBanner" class="ios-autolock-tip focus-hide-btn hidden">
-                    <span>🔋 وضع توفير الطاقة مفعّل: اترك «القفل التلقائي» للآيباد على 2–5 دقائق؛ ستبقى الشاشة مضيئة أثناء جريان الحصة فقط (بأول لمسة أو زر بدء) وتقفل تلقائياً فور انتهاء الحصة أو إيقافها.</span>
-                    <button onclick="dismissIosAutoLockTip()" class="icon-sm-btn" style="white-space:nowrap;">حسناً ✕</button>
-                </div>
-
-                <!-- ملخص الوقت السريع -->
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-label">مضى من الوقت</div>
-                        <div id="elapsedTimeDisplay" class="stat-value tabular-nums" style="color:#38bdf8;">00:00</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">زمن الحصة الكلي</div>
-                        <div id="totalTimeCardDisplay" class="stat-value tabular-nums" style="color:#e2e8f0;">40:00</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">بقي من الوقت</div>
-                        <div id="remainingSmallDisplay" class="stat-value tabular-nums" style="color:#10b981;">40:00</div>
-                    </div>
-                </div>
-
-                <!-- بطاقة الدرس النشط وتبديل الدروس بسرعة -->
-                <div id="lessonAssistantCard" class="lesson-assistant-card hidden">
-                    <div id="assistantSubjectsBar" class="subjects-filter-bar"></div>
-
-                    <div class="assistant-top-bar">
-                        <div class="assistant-lesson-badge">
-                            <span>📖</span>
-                            <span id="assistantLessonTitle">لا يوجد درس مفعّل</span>
+                        <div class="assistant-top-bar">
+                            <div class="assistant-lesson-badge">
+                                <span>📖</span>
+                                <span id="assistantLessonTitle">لا يوجد درس مفعّل</span>
+                            </div>
+                            <div id="assistantControlsGroup" style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                                <select id="assistantLessonSwitcher" onchange="switchImportedLesson(this.value)" class="assistant-Period-select" title="التبديل السريع بين دروس المادة أو الأسبوع">
+                                </select>
+                                <button onclick="openCurrentLessonNoteModal()" class="icon-sm-btn btn-note-action" style="color:#fde68a;" title="توثيق أين توقفنا وملاحظة الحصة">📝 توثيق</button>
+                                <button onclick="clearImportedLessonMode()" class="icon-sm-btn btn-close-action" style="color:#fda4af;" title="إخفاء بطاقة التحضير">✕</button>
+                            </div>
                         </div>
-                        <div id="assistantControlsGroup" style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-                            <select id="assistantLessonSwitcher" onchange="switchImportedLesson(this.value)" class="assistant-Period-select" title="التبديل السريع بين دروس المادة أو الأسبوع">
-                            </select>
-                            <button onclick="openCurrentLessonNoteModal()" class="icon-sm-btn" style="color:#fde68a;" title="توثيق أين توقفنا وملاحظة الحصة">📝 توثيق</button>
-                            <button onclick="openPrepImportModal('today_tomorrow')" class="icon-sm-btn" style="color:#7dd3fc;" title="استعراض حصص اليوم والغد">📅 اليوم والغد</button>
-                            <button onclick="openPrepImportModal('matrix')" class="icon-sm-btn" style="color:#6ee7b7;" title="فتح خريطة الأسبوع التفاعلية">🗓️ الجدول</button>
-                            <button onclick="openPrepImportModal('inject')" class="icon-sm-btn" style="color:#fcd34d;" title="حقن ملف JSON أو كود تحضير لمادة جديدة">+ حقن JSON</button>
-                            <button onclick="clearImportedLessonMode()" class="icon-sm-btn" style="color:#fda4af;" title="إخفاء بطاقة التحضير">✕</button>
+
+                        <div id="assistantMetaStrip" class="assistant-meta-strip hidden"></div>
+
+                        <div id="assistantCurrentGoal" class="assistant-step-title">
+                            المرحلة الحالية: التمهيد والتهيئة
                         </div>
+
+                        <div id="assistantCurrentFlow" class="assistant-flow-box">
+                            يرجى حقن درس من دفتر التحضير لعرض خطوات السير والأنشطة...
+                        </div>
+
+                        <div id="assistantCurrentEval" class="assistant-eval-box hidden"></div>
+                        <div id="focusNextPhaseBar" class="focus-only-block focus-next-phase-bar hidden"></div>
                     </div>
 
-                    <div id="assistantMetaStrip" class="assistant-meta-strip hidden"></div>
+                    <!-- مراحل الحصة والأهداف -->
+                    <div id="phasesContainer" class="phases-card">
+                        <div class="phases-header">
+                            <div class="phases-title">
+                                <span style="width:9px; height:9px; border-radius:50%; background:#38bdf8; display:inline-block;"></span>
+                                <span>مراحل الحصة والأهداف (اضغط على أي هدف لمعاينته):</span>
+                            </div>
+                            <div id="phasesActionBtnsGroup" style="display:flex; gap:5px; flex-wrap:wrap;">
+                                <button onclick="openPhasesModal()" class="hdr-btn btn-sky" style="padding:4px 10px; font-size:0.75rem;">
+                                    <span>⚙️ تخصيص</span>
+                                </button>
+                            </div>
+                        </div>
 
-                    <div id="assistantCurrentGoal" class="assistant-step-title">
-                        المرحلة الحالية: التمهيد والتهيئة
+                        <div id="dynamicPhasesBar" class="phases-bar-track"></div>
+                        <div id="dynamicPhasesLabels" class="phases-legend"></div>
                     </div>
-
-                    <div id="assistantCurrentFlow" class="assistant-flow-box">
-                        يرجى حقن درس من دفتر التحضير لعرض خطوات السير والأنشطة...
-                    </div>
-
-                    <div id="assistantCurrentEval" class="assistant-eval-box hidden"></div>
-                    <div id="focusNextPhaseBar" class="focus-only-block focus-next-phase-bar hidden"></div>
                 </div>
 
-                <!-- مراحل الحصة والاستراتيجيات -->
-                <div id="phasesContainer" class="phases-card">
-                    <div class="phases-header">
-                        <div class="phases-title">
-                            <span style="width:9px; height:9px; border-radius:50%; background:#38bdf8; display:inline-block;"></span>
-                            <span>مراحل الحصة والأهداف (اضغط على أي هدف لمعاينته):</span>
-                        </div>
-                        <div id="phasesActionBtnsGroup" style="display:flex; gap:5px; flex-wrap:wrap;">
-                            <button onclick="triggerJsonFilePicker()" class="hdr-btn btn-emerald" style="padding:4px 9px; font-size:0.73rem;" title="استيراد ملف JSON مباشر من دفتر التحضير">
-                                <span>📂 ملف JSON</span>
+                <!-- =========================================
+                     التبويب 2: العرض والتنبيه (مقسّم لمجموعتين واضحتين)
+                     ========================================= -->
+                <div id="settingsTabPanel_display" class="settings-tab-panel hidden">
+                    <div class="settings-group-card">
+                        <div class="settings-group-title">🎨 المظهر والعرض</div>
+                        <div class="settings-actions-grid">
+                            <button id="themeToggleBtn" onclick="toggleThemeMode()" class="hdr-btn" title="التبديل بين الوضع الليلي والنهاري عالي التباين">
+                                <span id="themeToggleLabel">☀️ نهاري</span>
                             </button>
-                            <button onclick="openPrepImportModal('inject')" class="hdr-btn btn-amber" style="padding:4px 9px; font-size:0.73rem;">
-                                <span>📋 لصق تحضير</span>
+
+                            <button id="focusFontBtn" onclick="cycleFocusFontScale()" class="hdr-btn btn-sky" title="تغيير حجم خط الهدف وسير الدرس في وضع التركيز">
+                                <span id="focusFontLabel">🔤 الخط: كبير</span>
                             </button>
-                            <button onclick="openPhasesModal()" class="hdr-btn btn-sky" style="padding:4px 9px; font-size:0.73rem;">
-                                <span>⚙️ تخصيص</span>
+
+                            <button id="fullScreenBtn" onclick="toggleFullScreen()" class="hdr-btn" title="ملء الشاشة بالكامل">
+                                <span id="fullScreenBtnText">ملء الشاشة</span>
                             </button>
                         </div>
                     </div>
 
-                    <div class="strategies-quick-bar">
-                        <div class="strategies-header-row">
-                            <span class="strategies-label">⚡ الاستراتيجية / نمط التوزيع:</span>
-                            <select id="quickStrategySelect" onchange="selectQuickStrategy(this.value)" class="strategy-select">
-                                <option value="standard">الحصة القياسية (تلقين متفاعل)</option>
-                                <option value="cooperative">التعلم التعاوني (المجموعات)</option>
-                                <option value="brainstorm">العصف الذهني وحل المشكلات</option>
-                                <option value="think_pair">فكّر - زاوج - شارك</option>
-                                <option value="flipped">الصف المقلوب (Flipped)</option>
-                                <option value="inquiry">التعلم بالاكتشاف / الاستقصاء</option>
-                                <option value="practice">حصة حل تدريبات ومراجعة</option>
-                                <option value="quiz">حصة اختبار قصير وتغذية راجعة</option>
-                                <option value="custom">-- توزيع دفتر التحضير المحقون --</option>
-                            </select>
-                        </div>
+                    <div class="settings-group-card">
+                        <div class="settings-group-title">🔔 الصوت والشاشة وجدول الجرس</div>
+                        <div class="settings-actions-grid">
+                            <button id="soundBtn" onclick="openSoundModal()" class="hdr-btn btn-emerald" title="إعدادات ونغمات التنبيه الصوتي">
+                                <span id="soundOnIcon" style="display:inline-flex;align-items:center;">🔊</span>
+                                <span id="soundOffIcon" class="hidden" style="display:inline-flex;align-items:center;color:#f43f5e;">🔇</span>
+                                <span id="soundBtnLabel">جرس واضح</span>
+                            </button>
 
-                        <div id="quickStrategyChips" class="strategies-chips-scroll">
-                            <button onclick="selectQuickStrategy('standard')" class="strategy-chip active" data-strat="standard">قياسية متفاعلة</button>
-                            <button onclick="selectQuickStrategy('cooperative')" class="strategy-chip" data-strat="cooperative">تعلم تعاوني</button>
-                            <button onclick="selectQuickStrategy('brainstorm')" class="strategy-chip" data-strat="brainstorm">عصف ذهني</button>
-                            <button onclick="selectQuickStrategy('think_pair')" class="strategy-chip" data-strat="think_pair">فكّر-زاوج-شارك</button>
-                            <button onclick="selectQuickStrategy('flipped')" class="strategy-chip" data-strat="flipped">الصف المقلوب</button>
-                            <button onclick="selectQuickStrategy('inquiry')" class="strategy-chip" data-strat="inquiry">اكتشاف واستقصاء</button>
-                            <button onclick="selectQuickStrategy('practice')" class="strategy-chip" data-strat="practice">تدريبات ومراجعة</button>
-                            <button onclick="selectQuickStrategy('quiz')" class="strategy-chip" data-strat="quiz">اختبار قصير</button>
+                            <button id="wakeLockBtn" onclick="toggleWakeLockManual()" class="hdr-btn btn-sky" title="منع قفل الشاشة تلقائياً أثناء جريان الحصة فقط لتوفير الطاقة">
+                                <span id="wakeLockText">الشاشة: ذكي (أثناء الحصة)</span>
+                            </button>
+
+                            <button id="autoScheduleHeaderBtn" onclick="openScheduleModal()" class="hdr-btn btn-sky" title="مواقيت الحصص والفرص والبدء التلقائي">
+                                <span id="autoScheduleBtnText">تلقائي: مفعّل</span>
+                            </button>
+
+                            <button onclick="toggleMiniTimerPopover()" class="hdr-btn" title="مؤقت نشاط فرعي سريع (1-5 دقائق)">
+                                <span>⏱️ نشاط فرعي (1–5 د)</span>
+                            </button>
                         </div>
                     </div>
 
-                    <div id="dynamicPhasesBar" class="phases-bar-track"></div>
-                    <div id="dynamicPhasesLabels" class="phases-legend"></div>
+                    <!-- تلميح لمرة واحدة لوضع توفير الطاقة في آيباد iOS 12 -->
+                    <div id="iosAutoLockTipBanner" class="ios-autolock-tip focus-hide-btn hidden">
+                        <span>🔋 وضع توفير الطاقة مفعّل: اترك «القفل التلقائي» للآيباد على 2–5 دقائق؛ ستبقى الشاشة مضيئة أثناء جريان الحصة فقط (بأول لمسة أو زر بدء) وتقفل تلقائياً فور انتهاء الحصة أو إيقافها.</span>
+                        <button onclick="dismissIosAutoLockTip()" class="icon-sm-btn" style="white-space:nowrap;">حسناً ✕</button>
+                    </div>
                 </div>
 
-                <!-- الأوقات السريعة والزمن المخصص -->
-                <div class="presets-card">
-                    <div class="presets-group">
-                        <span style="font-size:0.76rem; color:#94a3b8; margin-left:4px;">الزمن:</span>
-                        <button onclick="setPresetMinutes(30)" class="preset-chip" data-min="30">30 د</button>
-                        <button onclick="setPresetMinutes(35)" class="preset-chip" data-min="35">35 د</button>
-                        <button onclick="setPresetMinutes(40)" class="preset-chip active" data-min="40">40 د</button>
-                        <button onclick="setPresetMinutes(45)" class="preset-chip" data-min="45">45 د</button>
-                        <button onclick="setPresetMinutes(50)" class="preset-chip" data-min="50">50 د</button>
+                <!-- =========================================
+                     التبويب 3: المستودع والأدوات
+                     ========================================= -->
+                <div id="settingsTabPanel_vault" class="settings-tab-panel hidden">
+                    <div class="settings-group-card">
+                        <div class="settings-group-title">📚 إدارة الدروس والجدول</div>
+                        <div class="settings-actions-grid">
+                            <button onclick="openPrepImportModal('today_tomorrow')" class="hdr-btn btn-sky settings-btn-full" title="استعراض سريع لحصص اليوم والغد">
+                                <span>📅 استعراض حصص اليوم والغد</span>
+                            </button>
+
+                            <button onclick="triggerJsonFilePicker()" class="hdr-btn" title="استيراد ملف JSON مباشر من دفتر التحضير">
+                                <span>📂 استيراد ملف JSON</span>
+                            </button>
+
+                            <button onclick="openPrepImportModal('inject')" class="hdr-btn btn-amber" title="لصق كود تحضير JSON من الحافظة">
+                                <span>📋 لصق وحقن تحضير</span>
+                            </button>
+
+                            <button onclick="openCurrentLessonNoteModal()" class="hdr-btn" title="توثيق أين توقفنا وملاحظة الحصة الحالية">
+                                <span>📝 توثيق الحصة الحالية</span>
+                            </button>
+
+                            <button onclick="openAuditModal()" class="hdr-btn" title="فحص تعارضات المواعيد ومجموع الدقائق">
+                                <span>⚠️ فحص سلامة الجدول</span>
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="custom-time-box">
-                        <label for="customMinutesInput" style="color:#94a3b8;">مخصص:</label>
-                        <input id="customMinutesInput" type="number" min="1" max="180" value="40" class="custom-input">
-                        <button onclick="applyCustomMinutes()" class="preset-chip" style="color:#6ee7b7; border-color:#059669;">تعيين</button>
+                    <!-- أدوات إضافية مطوية افتراضياً (الزمن المخصص، الاستراتيجيات، والنسخ الاحتياطي) -->
+                    <div class="advanced-tools-card focus-hide-btn">
+                        <button id="advancedToolsToggleBtn" onclick="toggleAdvancedToolsPanel()" class="advanced-tools-toggle">
+                            <span>🛠️ أدوات إضافية (الزمن المخصص، الاستراتيجيات، والنسخ الاحتياطي)</span>
+                            <span id="advancedToolsArrow">▾</span>
+                        </button>
+
+                        <div id="advancedToolsBody" class="advanced-tools-body hidden">
+                            <div class="strategies-quick-bar">
+                                <div class="strategies-header-row">
+                                    <span class="strategies-label">⚡ الاستراتيجية / نمط التوزيع:</span>
+                                    <select id="quickStrategySelect" onchange="selectQuickStrategy(this.value)" class="strategy-select">
+                                        <option value="standard">الحصة القياسية (تلقين متفاعل)</option>
+                                        <option value="cooperative">التعلم التعاوني (المجموعات)</option>
+                                        <option value="brainstorm">العصف الذهني وحل المشكلات</option>
+                                        <option value="think_pair">فكّر - زاوج - شارك</option>
+                                        <option value="flipped">الصف المقلوب (Flipped)</option>
+                                        <option value="inquiry">التعلم بالاكتشاف / الاستقصاء</option>
+                                        <option value="practice">حصة حل تدريبات ومراجعة</option>
+                                        <option value="quiz">حصة اختبار قصير وتغذية راجعة</option>
+                                        <option value="custom">-- توزيع دفتر التحضير المحقون --</option>
+                                    </select>
+                                </div>
+
+                                <div id="quickStrategyChips" class="strategies-chips-scroll">
+                                    <button onclick="selectQuickStrategy('standard')" class="strategy-chip active" data-strat="standard">قياسية متفاعلة</button>
+                                    <button onclick="selectQuickStrategy('cooperative')" class="strategy-chip" data-strat="cooperative">تعلم تعاوني</button>
+                                    <button onclick="selectQuickStrategy('brainstorm')" class="strategy-chip" data-strat="brainstorm">عصف ذهني</button>
+                                    <button onclick="selectQuickStrategy('think_pair')" class="strategy-chip" data-strat="think_pair">فكّر-زاوج-شارك</button>
+                                    <button onclick="selectQuickStrategy('flipped')" class="strategy-chip" data-strat="flipped">الصف المقلوب</button>
+                                    <button onclick="selectQuickStrategy('inquiry')" class="strategy-chip" data-strat="inquiry">اكتشاف واستقصاء</button>
+                                    <button onclick="selectQuickStrategy('practice')" class="strategy-chip" data-strat="practice">تدريبات ومراجعة</button>
+                                    <button onclick="selectQuickStrategy('quiz')" class="strategy-chip" data-strat="quiz">اختبار قصير</button>
+                                </div>
+                            </div>
+
+                            <div class="presets-card" style="padding:8px 10px;">
+                                <div class="presets-group">
+                                    <span style="font-size:0.76rem; color:#94a3b8; margin-left:4px;">الزمن:</span>
+                                    <button onclick="setPresetMinutes(30)" class="preset-chip" data-min="30">30 د</button>
+                                    <button onclick="setPresetMinutes(35)" class="preset-chip" data-min="35">35 د</button>
+                                    <button onclick="setPresetMinutes(40)" class="preset-chip active" data-min="40">40 د</button>
+                                    <button onclick="setPresetMinutes(45)" class="preset-chip" data-min="45">45 د</button>
+                                    <button onclick="setPresetMinutes(50)" class="preset-chip" data-min="50">50 د</button>
+                                </div>
+
+                                <div class="custom-time-box">
+                                    <label for="customMinutesInput" style="color:#94a3b8;">مخصص:</label>
+                                    <input id="customMinutesInput" type="number" min="1" max="180" value="40" class="custom-input">
+                                    <button onclick="applyCustomMinutes()" class="preset-chip" style="color:#6ee7b7; border-color:#059669;">تعيين</button>
+                                </div>
+                            </div>
+
+                            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-start; align-items:center;">
+                                <button onclick="copyWhatsAppBackupSnapshot()" class="hdr-btn btn-emerald" style="font-size:0.74rem;">
+                                    📲 نسخة احتياطية شاملة للواتساب
+                                </button>
+                                <button onclick="exportFullYearlyBackup()" class="hdr-btn btn-sky" style="font-size:0.74rem;">
+                                    💾 تنزيل ملف JSON شامل
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
 
         </main>
-
-        <footer class="stealth-footer">
-            <button onclick="openApkModal()" class="stealth-apk-trigger" title="إعدادات تحويل WebIntoApp APK وتصدير HTML المدمج">
-                ⚙️ دليل تحويل WebIntoApp APK وتصدير النسخة المدمجة
-            </button>
-        </footer>
     </div>
 
     <!-- =========================================================
@@ -2762,48 +3191,6 @@
                 <button onclick="closeSoundModal()" class="ctrl-btn-main" style="flex:0; padding:8px 20px; font-size:0.86rem;">
                     اعتماد وإغلاق
                 </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- =========================================================
-         نافذة تحويل التطبيق إلى APK عبر WebIntoApp وتصدير HTML المدمج بالبيانات
-         ========================================================= -->
-    <div id="apkModal" class="modal-backdrop hidden">
-        <div class="modal-box">
-            <div class="modal-header">
-                <div class="modal-title">📱 تجهيز وتحويل المؤقت الذكي إلى APK عبر WebIntoApp</div>
-                <button onclick="closeApkModal()" class="icon-sm-btn">✕ إغلاق</button>
-            </div>
-
-            <div class="modal-body" style="font-size:0.82rem; color:#cbd5e1; line-height:1.65;">
-                <div style="background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); border-radius:12px; padding:12px;">
-                    <div style="font-weight:800; color:#6ee7b7; margin-bottom:6px; font-size:0.9rem;">
-                        🚀 ميزة خاصة لـ WebIntoApp: تصدير الكود شاملاً جميع الدروس المحقونة!
-                    </div>
-                    <p style="font-size:0.76rem; margin-bottom:10px;">
-                        يمكنك حقن جميع ملفات الـ JSON لموادك الآن، ثم الضغط على الزر أدناه لتحميل ملف <code>index.html</code> وبداخله جميع دروسك وجدولك مدمجة مسبقاً بحيث تعمل داخل الـ APK فور تثبيته، كما يمكنك الحقن لاحقاً داخل الـ APK في أي وقت عبر الحافظة أو اختيار ملف JSON!
-                    </p>
-                    <button onclick="downloadStandaloneAppWithBakedData()" class="ctrl-btn-main" style="width:100%; padding:10px; font-size:0.85rem;">
-                        ⬇ تحميل ملف (index.html) شاملاً الدروس المحقونة لرفعه إلى WebIntoApp
-                    </button>
-                </div>
-
-                <div style="background:#0f1626; border:1px solid #23304a; border-radius:12px; padding:12px;">
-                    <div style="font-weight:800; color:#38bdf8; margin-bottom:5px;">
-                        خطوات التحويل على موقع www.webintoapp.com:
-                    </div>
-                    <ol style="padding-right:18px; font-size:0.78rem;">
-                        <li>اضغط الزر الأخضر أعلاه لتحميل ملف <code>index.html</code>.</li>
-                        <li>ادخل إلى موقع <b>www.webintoapp.com</b> واختر <b>HTML / Offline App</b>.</li>
-                        <li>ارفع ملف <code>index.html</code>، وتأكد من تسمية التطبيق واختيار أيقونته، ثم اضغط <b>Make App</b>.</li>
-                        <li>بعد تثبيت الـ APK على هاتفك، يمكنك دائماً إضافة أو تحديث أي مادة من دفتر التحضير عبر زر <b>"📋 لصق وحقن فوري من الحافظة"</b> أو <b>"📂 استيراد ملف JSON"</b>.</li>
-                    </ol>
-                </div>
-            </div>
-
-            <div class="modal-footer" style="justify-content:flex-end;">
-                <button onclick="closeApkModal()" class="hdr-btn">إغلاق</button>
             </div>
         </div>
     </div>
@@ -3828,7 +4215,7 @@
         function syncHeaderTermBadge() {
             var badge = document.getElementById('headerTermBadge');
             if (badge) {
-                badge.textContent = '📥 حقن تحضير (' + (TERM_SHORT_LABELS[activeTermId] || 'ف1') + ')';
+                badge.textContent = '🗓️ الجدول الأسبوعي (' + (TERM_SHORT_LABELS[activeTermId] || 'ف1') + ')';
             }
             var selectEl = document.getElementById('activeTermSelect');
             if (selectEl) {
@@ -4028,17 +4415,17 @@
                     var pillsHtml = '';
                     var srcTag = getVal(currentPrep.sourceFileName, '') || getVal(currentPrep.notebookTitle, '');
                     if (srcTag) {
-                        pillsHtml += '<span class="meta-mini-pill" style="color:#fcd34d; border-color:rgba(245,158,11,0.4);">📁 الملف: ' + srcTag + '</span>';
+                        pillsHtml += '<span class="meta-mini-pill meta-pill-amber">الملف: ' + srcTag + '</span>';
                     }
                     if (metaInfo.strategiesText) {
-                        pillsHtml += '<span class="meta-mini-pill" style="color:#7dd3fc;">💡 الاستراتيجيات: ' + metaInfo.strategiesText + '</span>';
+                        pillsHtml += '<span class="meta-mini-pill meta-pill-sky">الاستراتيجيات: ' + metaInfo.strategiesText + '</span>';
                     }
                     if (metaInfo.resourcesText) {
-                        pillsHtml += '<span class="meta-mini-pill" style="color:#6ee7b7;">🛠️ الوسائل: ' + metaInfo.resourcesText + '</span>';
+                        pillsHtml += '<span class="meta-mini-pill meta-pill-emerald">الوسائل: ' + metaInfo.resourcesText + '</span>';
                     }
                     var teacherName = getVal(currentPrep.teacher_sig, '');
                     if (teacherName) {
-                        pillsHtml += '<span class="meta-mini-pill" style="color:#fcd34d;">👨‍🏫 ' + teacherName + '</span>';
+                        pillsHtml += '<span class="meta-mini-pill meta-pill-amber">' + teacherName + '</span>';
                     }
                     if (pillsHtml) {
                         metaStrip.innerHTML = pillsHtml;
@@ -4698,38 +5085,31 @@
             }
         }
 
-        function openApkModal() {
-            var el = document.getElementById('apkModal');
-            if (el) el.classList.remove('hidden');
+        function switchSettingsTab(tabKey) {
+            var keys = ['lesson', 'display', 'vault'];
+            for (var i = 0; i < keys.length; i++) {
+                var k = keys[i];
+                var btn = document.getElementById('settingsTabBtn_' + k);
+                var panel = document.getElementById('settingsTabPanel_' + k);
+                if (btn) {
+                    if (k === tabKey) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                }
+                if (panel) {
+                    if (k === tabKey) panel.classList.remove('hidden');
+                    else panel.classList.add('hidden');
+                }
+            }
         }
 
-        function closeApkModal() {
-            var el = document.getElementById('apkModal');
-            if (el) el.classList.add('hidden');
-        }
-
-        function downloadStandaloneAppWithBakedData() {
-            closeApkModal();
-            var currentSnapshot = buildFullAppSnapshotObject();
-            var rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-
-            var bakedBlock =
-                '/*__BAKED_SNAPSHOT_START__*/\n' +
-                '        var BAKED_INITIAL_SNAPSHOT = ' + JSON.stringify(currentSnapshot) + ';\n' +
-                '        /*__BAKED_SNAPSHOT_END__*/';
-
-            var updatedHtml = rawHtml.replace(/\/\*__BAKED_SNAPSHOT_START__\*\/[\s\S]*?\/\*__BAKED_SNAPSHOT_END__\*\//, bakedBlock);
-
-            var blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement('a');
-            a.href = url;
-            a.download = 'index.html';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('📦 تم تحميل (index.html) شاملاً كافة دروسك المحقونة لرفعه إلى WebIntoApp!');
+        function toggleAdvancedToolsPanel() {
+            var body = document.getElementById('advancedToolsBody');
+            var arrow = document.getElementById('advancedToolsArrow');
+            if (!body) return;
+            body.classList.toggle('hidden');
+            if (arrow) {
+                arrow.textContent = body.classList.contains('hidden') ? '▾' : '▴';
+            }
         }
 
         /* =========================================================
@@ -4948,8 +5328,11 @@
             var clockStr = formatClockTimeNow();
             var liveClockEl = document.getElementById('liveClockDisplay');
             if (liveClockEl) liveClockEl.textContent = clockStr;
+            var hhmm24 = clockStr.substring(0, 5);
             var focusClockEl = document.getElementById('focusHeaderClock');
-            if (focusClockEl) focusClockEl.textContent = clockStr.substring(0, 5);
+            if (focusClockEl && focusClockEl.textContent !== hhmm24) focusClockEl.textContent = hhmm24;
+            var focusSideClockEl = document.getElementById('focusSideClockVal');
+            if (focusSideClockEl && focusSideClockEl.textContent !== hhmm24) focusSideClockEl.textContent = hhmm24;
             var modalClockEl = document.getElementById('modalLiveClock');
             if (modalClockEl) modalClockEl.textContent = clockStr;
 
@@ -6172,7 +6555,6 @@
         var activePrepLessonIndex = loadSavedActivePrepIndex();
 
         window.onload = function() {
-            closeApkModal();
             closePhasesModal();
             closeSoundModal();
             closePrepImportModal();
@@ -6263,7 +6645,7 @@
            11. توثيق أين توقفنا   12. الوضع النهاري وحجم الخط
            ========================================================= */
 
-        var APP_VERSION_LABEL = 'v8.4';
+        var APP_VERSION_LABEL = 'v8.7';
         var LAST_LESSONS_SYNC_KEY = 'lastLessonsUpdatedAt_v1';
         var GITHUB_SHA_MAP_KEY = 'githubLessonsShaMap_v1';
         var THEME_MODE_KEY = 'timerThemeMode_v1';
@@ -6685,7 +7067,7 @@
                 if ('caches' in window && verifiedFreshHtmlResponse) {
                     tasks.push(
                         caches.keys().then(function(names) {
-                            var targetCache = (names && names.length > 0) ? names[0] : 'smart-class-timer-ios12-v8-4';
+                            var targetCache = (names && names.length > 0) ? names[0] : 'smart-class-timer-ios12-v8-7';
                             return caches.open(targetCache).then(function(cache) {
                                 return Promise.all([
                                     cache.put('./index.html', verifiedFreshHtmlResponse.clone()),
