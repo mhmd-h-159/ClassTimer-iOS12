@@ -2424,6 +2424,482 @@
             .focus-live-clock-bar > * + * { margin-right: 12px; }
         }
 
+    
+        /* =========================================================
+           13. تحسينات الإصدار v8.8 (فصل جدول الأسبوع عن إدارة الدروس،
+               منع قص الجدول وتداخل النصوص في iOS 12 Safari، وتوحيد ألوان الوضع النهاري للنافذة)
+           ========================================================= */
+
+        /* حماية التمرير ومنع الانكماش العمودي في Safari iOS 12 داخل النوافذ المنبثقة */
+        .modal-body {
+            -webkit-overflow-scrolling: touch;
+        }
+        .modal-body > * {
+            flex-shrink: 0;
+        }
+        .prep-tab-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .prep-tab-panel > * {
+            flex-shrink: 0;
+        }
+
+        /* السطر العلوي الرفيع لحالة الحفظ وآخر تحديث داخل النافذة */
+        .modal-status-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 10px;
+            background-color: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            font-size: 0.74rem;
+            font-weight: 700;
+        }
+        .modal-sync-badge {
+            color: #7dd3fc;
+            font-weight: 800;
+        }
+        .modal-vault-badge {
+            color: #6ee7b7;
+            font-weight: 700;
+        }
+
+        /* 4 تبويبات رئيسية واضحة للنافذة */
+        .prep-tabs-bar {
+            display: grid !important;
+            grid-template-columns: repeat(4, 1fr) !important;
+            gap: 6px;
+        }
+        @media (max-width: 560px) {
+            .prep-tabs-bar {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+
+        /* شريط نطاق الأسبوع وعدد الحصص */
+        .week-info-banner {
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.32);
+            border-radius: 10px;
+            padding: 8px 11px;
+            font-size: 0.78rem;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .week-range-text {
+            color: #6ee7b7;
+            font-weight: 800;
+        }
+        .repo-count-pill {
+            background-color: #059669;
+            color: #ffffff;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.74rem;
+            white-space: nowrap;
+        }
+
+        /* ضمان ظهور جدول الأسبوع كاملاً دون قص في iOS 12 */
+        .week-matrix-wrapper {
+            flex-shrink: 0;
+            overflow-x: auto;
+            overflow-y: visible;
+            -webkit-overflow-scrolling: touch;
+        }
+        .matrix-th-time {
+            font-size: 0.66rem;
+            color: #6ee7b7;
+            font-weight: 700;
+        }
+        .matrix-day-date {
+            font-size: 0.62rem;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+        .matrix-today-tag {
+            font-size: 0.62rem;
+            color: #10b981;
+            font-weight: 800;
+        }
+        .slot-date-tag {
+            font-size: 0.60rem;
+            color: #fcd34d;
+            font-weight: 700;
+        }
+
+        /* تبويب إدارة الدروس: شريط البحث والفلاتر */
+        .lessons-toolbar-box {
+            background-color: #0f1626;
+            border: 1px solid #23304a;
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .lessons-toolbar-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+        .repo-search-input {
+            flex: 1;
+            min-width: 150px;
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 6px 10px;
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .repo-filter-select {
+            background-color: #1e293b;
+            color: #6ee7b7;
+            border: 1px solid #10b981;
+            border-radius: 8px;
+            padding: 6px 8px;
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+        .repo-term-select {
+            background-color: #1e293b;
+            color: #fcd34d;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 6px 8px;
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+
+        /* قائمة بطاقات الدروس بسطرين واضحين بدون تداخل أو انكماش (iOS 12 Safe) */
+        .repo-cards-list {
+            display: block;
+            width: 100%;
+        }
+        .repo-lesson-card {
+            background-color: #0f1626;
+            border: 1px solid #23304a;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            display: block;
+            width: 100%;
+        }
+        .repo-lesson-card:last-child {
+            margin-bottom: 0;
+        }
+        .repo-card-top {
+            font-size: 0.84rem;
+            font-weight: 800;
+            line-height: 1.5;
+            color: #f8fafc;
+            margin-bottom: 8px;
+            word-wrap: break-word;
+        }
+        .repo-date-badge {
+            display: inline-block;
+            font-size: 0.70rem;
+            font-weight: 800;
+            background-color: #1e293b;
+            color: #fcd34d;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            padding: 1px 7px;
+            border-radius: 6px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .repo-subj-lbl {
+            color: #38bdf8;
+            font-weight: 900;
+        }
+        .repo-title-lbl {
+            color: #f8fafc;
+            font-weight: 700;
+        }
+        .repo-note-sub {
+            font-size: 0.74rem;
+            color: #fbbf24;
+            margin-top: 4px;
+            font-weight: 700;
+        }
+        .repo-card-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding-top: 8px;
+            border-top: 1px solid #1e293b;
+        }
+        .repo-card-inputs,
+        .repo-card-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .repo-inline-input,
+        .repo-inline-select {
+            background-color: #1e293b;
+            color: #f8fafc;
+            border: 1px solid #334155;
+            border-radius: 7px;
+            padding: 4px 7px;
+            font-size: 0.74rem;
+            font-weight: 700;
+        }
+        .repo-inline-select.day-sel { color: #6ee7b7; }
+        .repo-inline-select.period-sel { color: #fcd34d; }
+
+        .repo-btn-activate {
+            background-color: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            color: #6ee7b7;
+        }
+        .repo-btn-delete {
+            background-color: rgba(244, 63, 94, 0.14);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            color: #fda4af;
+        }
+
+        /* شريط الصيانة والنسخ الاحتياطي وتصفير الكل أسفل تبويب إدارة الدروس */
+        .repo-maintenance-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background-color: #0f1626;
+            border: 1px solid #23304a;
+        }
+
+        /* التبويب الفرعي داخل «حقن وإضافة» + صناديق متوافقة مع الوضع النهاري */
+        .inject-subtabs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            background-color: #090d16;
+            border: 1px solid #23304a;
+            border-radius: 10px;
+            padding: 4px;
+        }
+        .inject-subtab-btn {
+            padding: 7px 8px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #94a3b8;
+            text-align: center;
+        }
+        .inject-subtab-btn.active {
+            background-color: #1e293b;
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+        }
+        .modal-info-box {
+            background-color: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 10px;
+            padding: 8px 11px;
+            font-size: 0.76rem;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+        .modal-subpanel-box {
+            background-color: #0f1626;
+            border: 1px solid #23304a;
+            border-radius: 10px;
+            padding: 8px 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .modal-code-textarea {
+            width: 100%;
+            background-color: #090d16;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 8px 10px;
+            color: #6ee7b7;
+            font-family: monospace;
+            font-size: 0.76rem;
+            resize: vertical;
+        }
+        .modal-guide-toggle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 11px;
+            border-radius: 10px;
+            background-color: #0f1626;
+            border: 1px solid #23304a;
+            color: #94a3b8;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        /* =========================================================
+           توحيد ألوان الوضع النهاري داخل نافذة الجدول والمستودع (v8.8)
+           ========================================================= */
+        body.day-theme .modal-status-strip {
+            background-color: #ecfdf5 !important;
+            border-color: #10b981 !important;
+        }
+        body.day-theme .modal-sync-badge {
+            color: #0369a1 !important;
+        }
+        body.day-theme .modal-vault-badge {
+            color: #065f46 !important;
+        }
+        body.day-theme .prep-tabs-bar {
+            background-color: #e2e8f0 !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.day-theme .prep-tab-btn {
+            color: #334155 !important;
+        }
+        body.day-theme .prep-tab-btn.active {
+            background-color: #ffffff !important;
+            color: #0369a1 !important;
+            border: 1.5px solid #0284c7 !important;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
+        }
+        body.day-theme .week-info-banner {
+            background-color: #ecfdf5 !important;
+            border-color: #10b981 !important;
+            color: #0f172a !important;
+        }
+        body.day-theme .week-range-text {
+            color: #065f46 !important;
+        }
+        body.day-theme .matrix-th-time {
+            color: #047857 !important;
+        }
+        body.day-theme .matrix-day-date {
+            color: #475569 !important;
+        }
+        body.day-theme .matrix-today-tag {
+            color: #047857 !important;
+        }
+        body.day-theme .slot-date-tag {
+            color: #92400e !important;
+        }
+        body.day-theme .matrix-day-cell.today-highlight {
+            background-color: #d1fae5 !important;
+            color: #065f46 !important;
+        }
+        body.day-theme .lessons-toolbar-box,
+        body.day-theme .repo-maintenance-strip,
+        body.day-theme .modal-subpanel-box,
+        body.day-theme .modal-guide-toggle {
+            background-color: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        body.day-theme .repo-lesson-card {
+            background-color: #ffffff !important;
+            border: 1.5px solid #cbd5e1 !important;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+        }
+        body.day-theme .repo-card-top,
+        body.day-theme .repo-title-lbl {
+            color: #0f172a !important;
+        }
+        body.day-theme .repo-subj-lbl {
+            color: #0369a1 !important;
+        }
+        body.day-theme .repo-date-badge {
+            background-color: #fef3c7 !important;
+            border-color: #f59e0b !important;
+            color: #92400e !important;
+        }
+        body.day-theme .repo-note-sub {
+            color: #b45309 !important;
+        }
+        body.day-theme .repo-card-controls {
+            border-top-color: #e2e8f0 !important;
+        }
+        body.day-theme .repo-search-input,
+        body.day-theme .repo-inline-input,
+        body.day-theme .repo-inline-select,
+        body.day-theme .modal-code-textarea {
+            background-color: #ffffff !important;
+            border-color: #94a3b8 !important;
+            color: #0f172a !important;
+        }
+        body.day-theme .repo-filter-select {
+            background-color: #ecfdf5 !important;
+            border-color: #059669 !important;
+            color: #065f46 !important;
+        }
+        body.day-theme .repo-term-select {
+            background-color: #fffbeb !important;
+            border-color: #d97706 !important;
+            color: #92400e !important;
+        }
+        body.day-theme .repo-inline-select.day-sel {
+            color: #065f46 !important;
+        }
+        body.day-theme .repo-inline-select.period-sel {
+            color: #92400e !important;
+        }
+        body.day-theme .repo-btn-activate {
+            background-color: #d1fae5 !important;
+            border-color: #059669 !important;
+            color: #065f46 !important;
+        }
+        body.day-theme .repo-btn-delete {
+            background-color: #ffe4e6 !important;
+            border-color: #e11d48 !important;
+            color: #be123c !important;
+        }
+        body.day-theme .inject-subtabs {
+            background-color: #e2e8f0 !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.day-theme .inject-subtab-btn {
+            color: #334155 !important;
+        }
+        body.day-theme .inject-subtab-btn.active {
+            background-color: #ffffff !important;
+            color: #0369a1 !important;
+            border-color: #0284c7 !important;
+        }
+        body.day-theme .modal-info-box {
+            background-color: #e0f2fe !important;
+            border-color: #7dd3fc !important;
+            color: #0c4a6e !important;
+        }
+
+        /* توافق iOS 12 Safari للعناصر الجديدة */
+        @supports not (inset: 0) {
+            .prep-tab-panel > * + * { margin-top: 10px; }
+            .lessons-toolbar-box > * + * { margin-top: 8px; }
+            .lessons-toolbar-row > *,
+            .repo-card-inputs > *,
+            .repo-card-actions > *,
+            .modal-subpanel-box > * {
+                margin: 3px;
+            }
+        }
+
     </style>
 </head>
 <body id="appBody" class="focus-mode">
@@ -2437,14 +2913,14 @@
             <div class="brand-box">
                 <div class="status-dot" id="statusDot"></div>
                 <h1 class="app-title">مؤقت الحصة الذكي</h1>
-                <span class="app-ver-pill tabular-nums" style="display:inline-flex;">v8.7</span>
+                <span class="app-ver-pill tabular-nums" style="display:inline-flex;">v8.8</span>
             </div>
 
             <!-- عنوان الدرس المختصر في الشريط العلوي أثناء وضع التركيز -->
             <div id="focusHeaderLessonTitle" class="focus-only-el focus-hdr-lesson"><span id="focusHeaderLessonText" class="focus-hdr-lesson-text">مؤقت الحصة الذكي</span></div>
 
             <div class="header-actions">
-                <span id="focusHeaderVerBadge" class="focus-only-el app-ver-pill tabular-nums">v8.7</span>
+                <span id="focusHeaderVerBadge" class="focus-only-el app-ver-pill tabular-nums">v8.8</span>
                 <span id="focusHeaderClock" class="focus-only-el focus-hdr-clock tabular-nums">08:00</span>
                 <button id="focusCloudSyncBtn" onclick="forceCloudSyncFromGitHub()" class="focus-only-el focus-hdr-sync" title="تحديث إجباري من GitHub وجلب جميع الدروس">☁️ تحديث</button>
                 <button id="focusMiniTimerBtn" onclick="toggleMiniTimerPopover()" class="focus-only-el focus-hdr-mini-btn" title="مؤقت نشاط فرعي سريع (1-5 د)">⏱️</button>
@@ -2808,138 +3284,57 @@
     </div>
 
     <!-- =========================================================
-         نافذة المستودع وحقن JSON من دفتر التحضير الإلكتروني (متوافقة 100% مع WebIntoApp APK)
+         نافذة الجدول الأسبوعي وإدارة الدروس (v8.8 — 4 تبويبات واضحة ومتوافقة مع iOS 12 والوضع النهاري)
          ========================================================= -->
     <div id="prepImportModal" class="modal-backdrop hidden">
-        <div class="modal-box" style="max-width: 780px;">
+        <div class="modal-box" style="max-width: 820px;">
             <div class="modal-header">
-                <div class="modal-title">🗂️ مستودع المواد وحقن JSON التلقائي من دفتر التحضير</div>
+                <div class="modal-title">🗓️ الجدول الأسبوعي وإدارة الدروس</div>
                 <button onclick="closePrepImportModal()" class="icon-sm-btn">✕ إغلاق</button>
             </div>
 
             <div class="modal-body" style="gap:10px;">
-                <!-- شريط البرنامج / الفصل النشط + أدوات الحفظ والنسخ الاحتياطي للـ APK -->
-                <div style="background:linear-gradient(135deg, #0f172a, #172554); border:1px solid rgba(56,189,248,0.4); border-radius:12px; padding:9px 12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                        <span style="font-size:0.76rem; font-weight:800; color:#7dd3fc;">🎓 البرنامج النشط:</span>
-                        <select id="activeTermSelect" onchange="handleTermProgramChange(this.value)" class="strategy-select" style="min-width:155px; background:#090d16; color:#fcd34d; border-color:#f59e0b; padding:4px 8px;">
-                            <option value="term1">الفصل الدراسي الأول (ف1)</option>
-                            <option value="term2">الفصل الدراسي الثاني (ف2)</option>
-                            <option value="summer">البرنامج الصيفي / المكثف</option>
-                            <option value="archive_next">السنة القادمة / أرشيف ممتد</option>
-                        </select>
-                    </div>
-                    <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-                        <button onclick="triggerJsonFilePicker()" class="hdr-btn btn-amber" style="padding:5px 10px; font-size:0.73rem;" title="اختيار ملف JSON مصدّر من دفتر التحضير">
-                            📂 استيراد ملف JSON
-                        </button>
-                        <button onclick="copyWhatsAppBackupSnapshot()" class="hdr-btn btn-emerald" style="padding:5px 10px; font-size:0.73rem;" title="نسخ كل المواد والجدول كنص للواتساب أو الحافظة (مضمون 100% في APK)">
-                            📲 نسخ للواتساب
-                        </button>
-                        <button onclick="exportFullYearlyBackup()" class="icon-sm-btn" style="color:#6ee7b7; border:1px solid rgba(16,185,129,0.35);" title="تنزيل ملف JSON شامل لجميع المواد">
-                            💾 تنزيل JSON
-                        </button>
-                        <button onclick="wipeAllRepositoryLessons()" class="icon-sm-btn" style="color:#fda4af; border:1px solid rgba(244,63,94,0.4);" title="مسح وتصفير كافة الدروس من الذاكرة بالكامل">
-                            🗑️ تصفير الكل
-                        </button>
-                    </div>
+                <!-- سطر حالة واحد رفيع لعرض تاريخ آخر تحديث وعدد الدروس المحفوظة -->
+                <div class="modal-status-strip">
+                    <span id="modalLastLessonsSyncBadge" class="modal-sync-badge">📅 آخر تحديث للدروس: لم يُسحب بعد</span>
+                    <span id="dualProtectionStatusBadge" class="modal-vault-badge">محفوظ في الذاكرة المحلية ✓</span>
                 </div>
 
-                <!-- شريط حالة الحماية المزدوجة (localStorage + IndexedDB) -->
-                <div style="background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.28); border-radius:10px; padding:6px 11px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:0.72rem;">
-                    <span style="color:#6ee7b7; font-weight:700;">🛡️ ذاكرة APK المزدوجة نشطة: (localStorage + IndexedDB)</span>
-                    <span id="dualProtectionStatusBadge" style="color:#cbd5e1; font-weight:700;">جاهز للحقن والحفظ التلقائي (0 درس)...</span>
-                    <span id="modalLastLessonsSyncBadge" style="color:#7dd3fc; font-weight:800;">📅 آخر تحديث للدروس: لم يُسحب بعد</span>
-                </div>
-
-                <!-- شريط التبويبات الأربعة -->
+                <!-- شريط التبويبات الأربعة العملية -->
                 <div class="prep-tabs-bar">
                     <button id="prepTabBtn_today_tomorrow" onclick="switchPrepModalTab('today_tomorrow')" class="prep-tab-btn">
                         📅 اليوم والغد
                     </button>
-                    <button id="prepTabBtn_matrix" onclick="switchPrepModalTab('matrix')" class="prep-tab-btn">
+                    <button id="prepTabBtn_matrix" onclick="switchPrepModalTab('matrix')" class="prep-tab-btn active">
                         🗓️ جدول الأسبوع
                     </button>
-                    <button id="prepTabBtn_inject" onclick="switchPrepModalTab('inject')" class="prep-tab-btn active">
-                        📥 حقن JSON
+                    <button id="prepTabBtn_lessons" onclick="switchPrepModalTab('lessons')" class="prep-tab-btn">
+                        📚 إدارة الدروس
                     </button>
-                    <button id="prepTabBtn_quick" onclick="switchPrepModalTab('quick')" class="prep-tab-btn">
-                        ⚡ إضافة سريعة
-                    </button>
-                    <button id="prepTabBtn_notebook" onclick="switchPrepModalTab('notebook')" class="prep-tab-btn">
-                        🔗 الربط بالدفتر
+                    <button id="prepTabBtn_inject" onclick="switchPrepModalTab('inject')" class="prep-tab-btn">
+                        📥 حقن وإضافة
                     </button>
                 </div>
 
-                <!-- التبويب الجديد: 📅 اليوم والغد للمراجعة السريعة بدون تغيير الدرس النشط -->
-                <div id="prepTabContent_today_tomorrow" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
-                    <div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); border-radius:10px; padding:7px 11px; font-size:0.74rem; color:#cbd5e1;">
-                        📖 استعراض سريع للقراءة فقط (اضغط على أي حصة لتوسيع أهدافها وسير الدرس دون تغيير الدرس النشط حالياً).
+                <!-- التبويب 1: 📅 اليوم والغد (قراءة سريعة مع توسيع التفاصيل) -->
+                <div id="prepTabContent_today_tomorrow" class="prep-tab-panel hidden">
+                    <div class="modal-info-box">
+                        📖 استعراض سريع للقراءة فقط — اضغط على أي حصة لتوسيع أهدافها وسير الدرس دون تغيير الدرس النشط حالياً.
                     </div>
                     <div id="todayTomorrowContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
                 </div>
 
-                <!-- التبويب 1: حقن ملف أو نص JSON من دفتر التحضير الإلكتروني -->
-                <div id="prepTabContent_inject" style="display:flex; flex-direction:column; gap:10px;">
-                    <div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); border-radius:12px; padding:9px 12px; font-size:0.75rem; color:#e2e8f0; line-height:1.55;">
-                        <strong style="color:#7dd3fc;">✨ نسخة نظيفة جاهزة لاستقبال ملفاتك:</strong><br>
-                        ارفع ملف الـ <code>.json</code> المستخرج من دفتر التحضير أو الصق الكود هنا؛ سيقوم المؤقت تلقائياً بفرز اسم المادة والصف، الأهداف الكاملة، توزيع الدقائق، وترتيب جدول الأسبوع الحالي!
+                <!-- التبويب 2: 🗓️ جدول الأسبوع (مستقل تماماً بمساحة كاملة واضحة من الأحد إلى الخميس) -->
+                <div id="prepTabContent_matrix" class="prep-tab-panel">
+                    <div class="week-info-banner">
+                        <span id="currentWeekRangeBanner" class="week-range-text">🗓️ برنامج هذا الأسبوع فقط</span>
+                        <span id="repoCountBadge" class="repo-count-pill">0 دروس</span>
                     </div>
 
-                    <!-- أزرار الحقن السريع المتوافقة مع WebIntoApp APK -->
-                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap:8px;">
-                        <button onclick="pasteAndInjectImmediately()" class="ctrl-btn-main" style="padding:10px; font-size:0.8rem; background:#0284c7;">
-                            📋 لصق وحقن فوري من الحافظة (للـ APK)
-                        </button>
-                        <button onclick="triggerJsonFilePicker()" class="ctrl-btn-main" style="padding:10px; font-size:0.8rem; background:#059669;">
-                            📂 اختيار ملف (.json) من الجهاز
-                        </button>
-                        <button onclick="pasteFromClipboardToPrep()" class="hdr-btn btn-amber" style="padding:10px; font-size:0.78rem; justify-content:center;">
-                            📝 لصق في الصندوق للمعاينة أولاً
-                        </button>
-                    </div>
-
-                    <!-- خيارات تحديد اسم المادة أو تاريخ البدء الاحتياطي -->
-                    <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:#0f1626; padding:8px 10px; border-radius:10px; border:1px solid #23304a;">
-                        <input id="injectSubjectOverrideInput" type="text" placeholder="اسم المادة (اتركه فارغاً ليُقرأ تلقائياً من الملف)" class="phase-input-title" style="min-width:190px; padding:5px 8px; font-size:0.75rem;">
-                        <span style="font-size:0.73rem; color:#94a3b8; font-weight:700;">تاريخ بدء (إن خلا الملف):</span>
-                        <input id="injectStartDateInput" type="date" style="background:#1e293b; color:#6ee7b7; border:1px solid #334155; border-radius:8px; padding:4px 8px; font-size:0.74rem; font-weight:700;">
-                        <select id="injectDefaultDaySelect" class="strategy-select" style="min-width:125px; flex:0; font-size:0.74rem; padding:4px 6px;">
-                            <option value="auto">اليوم: من الملف تلقائياً</option>
-                            <option value="0">تثبيت: الأحد</option>
-                            <option value="1">تثبيت: الاثنين</option>
-                            <option value="2">تثبيت: الثلاثاء</option>
-                            <option value="3">تثبيت: الأربعاء</option>
-                            <option value="4">تثبيت: الخميس</option>
-                        </select>
-                    </div>
-
-                    <textarea id="prepJsonTextarea" rows="6" dir="ltr" placeholder='الصق هنا كود JSON المنسوخ من دفتر التحضير (أو اضغط زر "اختيار ملف .json" بالأعلى)...' style="width:100%; background:#090d16; border:1px solid #334155; border-radius:10px; padding:8px 10px; color:#6ee7b7; font-family:monospace; font-size:0.75rem; resize:vertical;"></textarea>
-
-                    <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                        <button onclick="parseAndApplyPrepJson('merge')" class="ctrl-btn-main" style="flex:2; padding:10px 14px; font-size:0.84rem;">
-                            ➕ حقن ودمج المادة في المستودع (مع الحفاظ على المواد السابقة)
-                        </button>
-                        <button onclick="restoreFromTextareaSnapshot()" class="hdr-btn btn-sky" style="flex:1; padding:10px 10px; font-size:0.75rem;">
-                            🔄 استرجاع نسخة كاملة
-                        </button>
-                        <button onclick="parseAndApplyPrepJson('replace_term')" class="hdr-btn" style="padding:10px 10px; font-size:0.74rem; color:#fda4af; border-color:rgba(244,63,94,0.35);">
-                            🗑️ استبدال هذا الفصل
-                        </button>
-                    </div>
-                </div>
-
-                <!-- التبويب 2: خريطة الأسبوع التفاعلية (7 حصص) + فلتر المواد والأسبوع الحالي -->
-                <div id="prepTabContent_matrix" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
-                    <div style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); border-radius:10px; padding:8px 11px; font-size:0.74rem; color:#cbd5e1; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
-                        <span id="currentWeekRangeBanner" style="color:#6ee7b7; font-weight:800;">🗓️ جدول الأسبوع الحالي فقط</span>
-                        <span id="repoCountBadge" style="background:#059669; color:#fff; padding:2px 9px; border-radius:99px; font-weight:800; font-size:0.72rem;">0 دروس</span>
-                    </div>
-
-                    <!-- شريط فلترة المواد داخل نافذة الجدول -->
+                    <!-- شريط فلترة المواد لجدول الأسبوع -->
                     <div id="matrixSubjectsFilterBar" class="subjects-filter-bar"></div>
 
-                    <!-- جدول خريطة الأسبوع (الأحد -> الخميس × الحصص 1 -> 7) يعرض تواريخ وحصص هذا الأسبوع فقط -->
+                    <!-- جدول خريطة الأسبوع الكامل (الأحد -> الخميس × الحصص 1 -> 7) -->
                     <div class="week-matrix-wrapper">
                         <table class="week-matrix-table">
                             <thead>
@@ -2957,84 +3352,167 @@
                             <tbody id="weekMatrixTableBody"></tbody>
                         </table>
                     </div>
+                </div>
 
-                    <!-- قائمة الدروس المحفوظة في المستودع مع فلتر الأسبوع الحالي -->
-                    <div style="background:#0f1626; border:1px solid #23304a; border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:8px;">
-                        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
-                            <span style="font-size:0.78rem; font-weight:800; color:#fcd34d;">📚 الدروس المحقونة (مرتبة حسب التاريخ والحصة):</span>
-                            <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
-                                <input id="repoSearchInput" type="text" oninput="renderWeekMatrixAndRepoList()" placeholder="🔍 بحث بمادة أو درس أو صف..." class="phase-input-title" style="padding:4px 8px; font-size:0.72rem; max-width:165px;">
-                                <select id="repoFilterScope" onchange="renderWeekMatrixAndRepoList()" style="background:#1e293b; color:#6ee7b7; border:1px solid #10b981; border-radius:6px; padding:4px 6px; font-size:0.72rem; font-weight:800;">
-                                    <option value="current_week" selected>📅 دروس هذا الأسبوع فقط</option>
-                                    <option value="upcoming_and_week">⏳ هذا الأسبوع والدروس القادمة</option>
-                                    <option value="current_term">📚 كل دروس الفصل (قديم وجديد)</option>
-                                    <option value="all_year">🗂️ الأرشيف السنوي الكامل</option>
-                                </select>
-                            </div>
+                <!-- التبويب 3: 📚 إدارة الدروس (قائمة الدروس ببطاقات واضحة من سطرين + البحث والبرنامج والنسخ الاحتياطي) -->
+                <div id="prepTabContent_lessons" class="prep-tab-panel hidden">
+                    <div class="lessons-toolbar-box">
+                        <div class="lessons-toolbar-row">
+                            <input id="repoSearchInput" type="text" oninput="renderWeekMatrixAndRepoList()" placeholder="🔍 بحث بمادة أو درس أو صف..." class="repo-search-input">
+                            <select id="repoFilterScope" onchange="renderWeekMatrixAndRepoList()" class="repo-filter-select">
+                                <option value="current_week" selected>📅 دروس هذا الأسبوع فقط</option>
+                                <option value="upcoming_and_week">⏳ هذا الأسبوع والدروس القادمة</option>
+                                <option value="current_term">📚 كل دروس الفصل</option>
+                                <option value="all_year">🗂️ الأرشيف السنوي الكامل</option>
+                            </select>
+                            <select id="activeTermSelect" onchange="handleTermProgramChange(this.value)" class="repo-term-select" title="البرنامج أو الفصل الدراسي النشط">
+                                <option value="term1">الفصل الأول (ف1)</option>
+                                <option value="term2">الفصل الثاني (ف2)</option>
+                                <option value="summer">البرنامج الصيفي</option>
+                                <option value="archive_next">السنة القادمة</option>
+                            </select>
                         </div>
-                        <div id="repoLessonsDetailedList" style="display:flex; flex-direction:column; gap:6px; max-height:185px; overflow-y:auto;"></div>
+
+                        <!-- شريط فلترة المواد داخل إدارة الدروس -->
+                        <div id="lessonsSubjectsFilterBar" class="subjects-filter-bar"></div>
+                    </div>
+
+                    <!-- قائمة بطاقات الدروس بدون حصر ارتفاع وبدون تداخل نصوص -->
+                    <div id="repoLessonsDetailedList" class="repo-cards-list"></div>
+
+                    <!-- شريط النسخ الاحتياطي وتصفير الكل المحمي بتأكيد مزدوج -->
+                    <div class="repo-maintenance-strip">
+                        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                            <button onclick="copyWhatsAppBackupSnapshot()" class="hdr-btn btn-emerald" style="padding:6px 10px; font-size:0.74rem;">
+                                📲 نسخ للواتساب
+                            </button>
+                            <button onclick="exportFullYearlyBackup()" class="hdr-btn btn-sky" style="padding:6px 10px; font-size:0.74rem;">
+                                💾 تنزيل JSON شامل
+                            </button>
+                        </div>
+                        <button onclick="wipeAllRepositoryLessons()" class="icon-sm-btn repo-btn-delete" style="padding:6px 10px; font-size:0.74rem;" title="مسح وتصفير كافة الدروس من الذاكرة (يتطلب تأكيداً مزدوجاً)">
+                            🗑️ تصفير الكل
+                        </button>
                     </div>
                 </div>
 
-                <!-- التبويب 3: الإدخال السريع بالسطور -->
-                <div id="prepTabContent_quick" class="hidden" style="display:flex; flex-direction:column; gap:9px;">
-                    <div style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.3); border-radius:10px; padding:8px 11px; font-size:0.75rem; color:#fde68a;">
-                        ⚡ أضف أهداف أي درس يدوياً في ثوانٍ مع تحديد اليوم والحصة:
+                <!-- التبويب 4: 📥 حقن وإضافة (يدمج حقن JSON + الإضافة السريعة + دليل الربط المطوي) -->
+                <div id="prepTabContent_inject" class="prep-tab-panel hidden">
+                    <div class="inject-subtabs">
+                        <button id="injectSubBtn_json" onclick="switchInjectSubPanel('json')" class="inject-subtab-btn active">
+                            📥 استيراد وحقن JSON
+                        </button>
+                        <button id="injectSubBtn_quick" onclick="switchInjectSubPanel('quick')" class="inject-subtab-btn">
+                            ⚡ إضافة درس يدوياً
+                        </button>
                     </div>
 
-                    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;">
-                        <input id="quickSubjInput" type="text" placeholder="المادة (مثلاً: 9فقه تاسع)" class="phase-input-title" style="padding:7px 9px;">
-                        <input id="quickTitleInput" type="text" placeholder="عنوان الدرس" class="phase-input-title" style="padding:7px 9px;">
-                        <input id="quickClassInput" type="text" placeholder="الصف والشعبة (التاسع / 1)" class="phase-input-title" style="padding:7px 9px;">
+                    <!-- القسم الفرعي أ: حقن ملف أو نص JSON -->
+                    <div id="injectSubPanel_json" class="prep-tab-panel">
+                        <div class="modal-info-box">
+                            ارفع ملف <code>.json</code> المستخرج من دفتر التحضير أو الصق الكود هنا؛ سيقوم المؤقت تلقائياً بفرز المادة والصف والأهداف وتوزيع الدقائق وترتيب جدول الأسبوع.
+                        </div>
+
+                        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap:8px;">
+                            <button onclick="triggerJsonFilePicker()" class="ctrl-btn-main" style="padding:10px; font-size:0.8rem; background:#059669;">
+                                📂 اختيار ملف (.json) من الجهاز
+                            </button>
+                            <button onclick="pasteAndInjectImmediately()" class="ctrl-btn-main" style="padding:10px; font-size:0.8rem; background:#0284c7;">
+                                📋 لصق وحقن فوري من الحافظة
+                            </button>
+                            <button onclick="pasteFromClipboardToPrep()" class="hdr-btn btn-amber" style="padding:10px; font-size:0.78rem; justify-content:center;">
+                                📝 لصق للمعاينة أولاً
+                            </button>
+                        </div>
+
+                        <div class="modal-subpanel-box">
+                            <input id="injectSubjectOverrideInput" type="text" placeholder="اسم المادة (اتركه فارغاً ليُقرأ من الملف)" class="phase-input-title" style="min-width:190px; padding:6px 8px; font-size:0.76rem;">
+                            <span style="font-size:0.74rem; font-weight:700;">تاريخ بدء (إن خلا الملف):</span>
+                            <input id="injectStartDateInput" type="date" class="repo-inline-input">
+                            <select id="injectDefaultDaySelect" class="strategy-select" style="min-width:130px; flex:0; font-size:0.75rem; padding:5px 6px;">
+                                <option value="auto">اليوم: من الملف تلقائياً</option>
+                                <option value="0">تثبيت: الأحد</option>
+                                <option value="1">تثبيت: الاثنين</option>
+                                <option value="2">تثبيت: الثلاثاء</option>
+                                <option value="3">تثبيت: الأربعاء</option>
+                                <option value="4">تثبيت: الخميس</option>
+                            </select>
+                        </div>
+
+                        <textarea id="prepJsonTextarea" rows="5" dir="ltr" placeholder='الصق هنا كود JSON المنسوخ من دفتر التحضير أو اختر ملفاً من الأعلى...' class="modal-code-textarea"></textarea>
+
+                        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                            <button onclick="parseAndApplyPrepJson('merge')" class="ctrl-btn-main" style="flex:2; padding:10px 14px; font-size:0.84rem;">
+                                ➕ حقن ودمج المادة في المستودع
+                            </button>
+                            <button onclick="restoreFromTextareaSnapshot()" class="hdr-btn btn-sky" style="flex:1; padding:10px 10px; font-size:0.76rem;">
+                                🔄 استرجاع نسخة كاملة
+                            </button>
+                            <button onclick="parseAndApplyPrepJson('replace_term')" class="icon-sm-btn repo-btn-delete" style="padding:10px 10px; font-size:0.74rem;">
+                                🗑️ استبدال الفصل
+                            </button>
+                        </div>
                     </div>
 
-                    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;">
-                        <select id="quickDaySelect" class="strategy-select" style="min-width:0;">
-                            <option value="0">الأحد</option>
-                            <option value="1">الاثنين</option>
-                            <option value="2">الثلاثاء</option>
-                            <option value="3">الأربعاء</option>
-                            <option value="4">الخميس</option>
-                        </select>
-                        <select id="quickPeriodSelect" class="strategy-select" style="min-width:0;">
-                            <option value="الأولى">الحصة الأولى (08:00)</option>
-                            <option value="الثانية">الحصة الثانية (08:40)</option>
-                            <option value="الثالثة">الحصة الثالثة (09:20)</option>
-                            <option value="الرابعة">الحصة الرابعة (10:10)</option>
-                            <option value="الخامسة">الحصة الخامسة (10:50)</option>
-                            <option value="السادسة">الحصة السادسة (11:40)</option>
-                            <option value="السابعة">الحصة السابعة (12:20)</option>
-                        </select>
-                        <input id="quickDateInput" type="date" class="phase-input-title" title="تاريخ الحصة">
+                    <!-- القسم الفرعي ب: الإضافة السريعة بالسطور -->
+                    <div id="injectSubPanel_quick" class="prep-tab-panel hidden">
+                        <div class="modal-info-box">
+                            ⚡ أضف أهداف أي درس يدوياً في ثوانٍ مع تحديد اليوم والحصة وتوزيع الدقائق.
+                        </div>
+
+                        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;">
+                            <input id="quickSubjInput" type="text" placeholder="المادة (مثلاً: 9فقه تاسع)" class="phase-input-title" style="padding:7px 9px;">
+                            <input id="quickTitleInput" type="text" placeholder="عنوان الدرس" class="phase-input-title" style="padding:7px 9px;">
+                            <input id="quickClassInput" type="text" placeholder="الصف والشعبة" class="phase-input-title" style="padding:7px 9px;">
+                        </div>
+
+                        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;">
+                            <select id="quickDaySelect" class="strategy-select" style="min-width:0;">
+                                <option value="0">الأحد</option>
+                                <option value="1">الاثنين</option>
+                                <option value="2">الثلاثاء</option>
+                                <option value="3">الأربعاء</option>
+                                <option value="4">الخميس</option>
+                            </select>
+                            <select id="quickPeriodSelect" class="strategy-select" style="min-width:0;">
+                                <option value="الأولى">الحصة الأولى (08:00)</option>
+                                <option value="الثانية">الحصة الثانية (08:40)</option>
+                                <option value="الثالثة">الحصة الثالثة (09:20)</option>
+                                <option value="الرابعة">الحصة الرابعة (10:10)</option>
+                                <option value="الخامسة">الحصة الخامسة (10:50)</option>
+                                <option value="السادسة">الحصة السادسة (11:40)</option>
+                                <option value="السابعة">الحصة السابعة (12:20)</option>
+                            </select>
+                            <input id="quickDateInput" type="date" class="phase-input-title" title="تاريخ الحصة">
+                        </div>
+
+                        <textarea id="quickGoalsLines" rows="4" placeholder="اكتب كل هدف في سطر (مع الدقائق):&#10;بيان تعريف الحج والعمرة لغة واصطلاحاً - 15&#10;تحديد زمن مشروعية الحج وحكمه وأدلته - 16" class="modal-code-textarea" dir="rtl" style="font-family:inherit; font-size:0.82rem;"></textarea>
+
+                        <button onclick="saveQuickLinesLesson()" class="ctrl-btn-main" style="padding:10px; font-size:0.86rem;">
+                            ✓ حفظ الدرس في المستودع وتوزيع وقته تلقائياً
+                        </button>
                     </div>
 
-                    <textarea id="quickGoalsLines" rows="4" placeholder="اكتب كل هدف في سطر (مع الدقائق):&#10;بيان تعريف الحج والعمرة لغة واصطلاحاً - 15&#10;تحديد زمن مشروعية الحج وحكمه وأدلته - 16" style="width:100%; background:#090d16; border:1px solid #334155; border-radius:10px; padding:8px 10px; color:#f8fafc; font-size:0.8rem; resize:vertical;"></textarea>
-
-                    <button onclick="saveQuickLinesLesson()" class="ctrl-btn-main" style="padding:10px; font-size:0.86rem;">
-                        ✓ حفظ الدرس في المستودع وتوزيع وقته تلقائياً
-                    </button>
-                </div>
-
-                <!-- التبويب 4: طريقة الحقن السريع من دفتر التحضير الإلكتروني المرفق -->
-                <div id="prepTabContent_notebook" class="hidden" style="display:flex; flex-direction:column; gap:9px;">
-                    <div style="background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); border-radius:10px; padding:10px 12px; font-size:0.77rem; color:#e2e8f0; line-height:1.65;">
-                        <strong style="color:#6ee7b7;">📌 خطوات الحقن من ملف (دفتر التحضير الإلكتروني) إلى تطبيق المؤقت (APK):</strong>
-                        <ol style="padding-right:18px; margin-top:4px;">
-                            <li>افتح ملف دفتر التحضير لأي مادة (مثل <code>9فقه تاسع.html</code>) واضغط زر <b>(📅 جدول الحصص)</b> لتوليد التواريخ وأرقام الحصص لجميع دروس المادة.</li>
-                            <li>اضغط زر <b>(📥 ملف JSON للمؤقت)</b> أو <b>(⏱️ نسخ للمؤقت الذكي)</b> في أعلى دفتر التحضير.</li>
-                            <li>افتح هذا المؤقت الذكي واضغط زر <b>(📋 لصق وحقن فوري من الحافظة)</b> أو ارفع ملف الـ JSON، وستجد جميع دروس المادة وأهدافها وتوزيع دقائقها قد انتظمت في جدول الأسبوع تلقائياً!</li>
-                        </ol>
-                    </div>
-
-                    <div style="background:#0f1626; border:1px solid #23304a; border-radius:10px; padding:10px 12px; font-size:0.75rem; color:#cbd5e1;">
-                        💡 <b>ميزة حصرية لـ WebIntoApp:</b> يمكنك أيضاً حقن جميع موادك هنا على الكمبيوتر أو الجوال ثم الضغط على <b>"تصدير ملف التطبيق شاملاً الدروس المحقونة (index.html)"</b> من النافذة السفلية قبل رفعه لموقع <code>webintoapp.com</code> ليكون APK محملاً بجميع تحاضيرك مسبقاً!
+                    <!-- دليل الربط بدفتر التحضير مطوي افتراضياً -->
+                    <div>
+                        <button id="notebookGuideToggleBtn" onclick="toggleNotebookGuideBox()" class="modal-guide-toggle">
+                            <span>🔗 دليل الربط السريع بدفتر التحضير الإلكتروني</span>
+                            <span id="notebookGuideArrow">▾</span>
+                        </button>
+                        <div id="notebookGuideBox" class="modal-info-box hidden" style="margin-top:6px;">
+                            <ol style="padding-right:18px; line-height:1.7;">
+                                <li>افتح ملف دفتر التحضير لأي مادة واضغط زر <b>(📅 جدول الحصص)</b> لتوليد التواريخ وأرقام الحصص.</li>
+                                <li>اضغط زر <b>(📥 ملف JSON للمؤقت)</b> أو <b>(⏱️ نسخ للمؤقت الذكي)</b> في أعلى دفتر التحضير.</li>
+                                <li>ارفع الملف إلى مجلد <code>lessons/</code> على GitHub ثم اضغط <b>☁️ تحديث سحابي</b> في الآيباد، أو احقنه مباشرة من هذا التبويب.</li>
+                            </ol>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <div class="modal-footer" style="justify-content:space-between;">
                 <button onclick="matchAndActivateCurrentSlotLesson(false)" class="hdr-btn btn-emerald" style="padding:8px 12px; font-size:0.78rem;">
-                    🎯 تفعيل درس الحصة الحالية تلقائياً (حسب هذا الأسبوع والساعة)
+                    🎯 تفعيل درس الحصة الحالية تلقائياً
                 </button>
                 <button onclick="closePrepImportModal()" class="hdr-btn">إغلاق</button>
             </div>
@@ -3764,7 +4242,7 @@
             try {
                 if (navigator.storage && navigator.storage.persist) {
                     navigator.storage.persist().then(function(persistent) {
-                        updateDualProtectionBadge(persistent ? 'مؤمّن في ذاكرة APK الدائمة ✓' : 'محفوظ في الذاكرة المزدوجة ✓');
+                        updateDualProtectionBadge(persistent ? 'الذاكرة المحلية مؤمّنة ✓' : 'محفوظ محلياً ✓');
                     }).catch(function() {});
                 }
             } catch (e) {}
@@ -3840,6 +4318,13 @@
         }
 
         function wipeAllRepositoryLessons() {
+            var totalNow = importedPrepLessons ? importedPrepLessons.length : 0;
+            if (!confirm('⚠️ تحذير: هل أنت متأكد من مسح وتصفير جميع الدروس المحفوظة (' + totalNow + ' درس)؟')) {
+                return;
+            }
+            if (!confirm('تأكيد نهائي: سيتم حذف كافة الدروس والملاحظات من ذاكرة الجهاز، هل تريد المتابعة؟')) {
+                return;
+            }
             importedPrepLessons = [];
             activePrepLessonIndex = -1;
             activeSubjectFilter = 'ALL';
@@ -4141,7 +4626,8 @@
             var subjects = getDistinctSubjectsList();
             var containers = [
                 document.getElementById('assistantSubjectsBar'),
-                document.getElementById('matrixSubjectsFilterBar')
+                document.getElementById('matrixSubjectsFilterBar'),
+                document.getElementById('lessonsSubjectsFilterBar')
             ];
 
             for (var c = 0; c < containers.length; c++) {
@@ -4604,14 +5090,49 @@
             document.getElementById('lessonAssistantCard').classList.add('hidden');
         }
 
+        function switchInjectSubPanel(subKey) {
+            var keys = ['json', 'quick'];
+            for (var i = 0; i < keys.length; i++) {
+                var k = keys[i];
+                var btn = document.getElementById('injectSubBtn_' + k);
+                var pnl = document.getElementById('injectSubPanel_' + k);
+                if (btn) {
+                    if (k === subKey) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                }
+                if (pnl) {
+                    if (k === subKey) pnl.classList.remove('hidden');
+                    else pnl.classList.add('hidden');
+                }
+            }
+        }
+
+        function toggleNotebookGuideBox() {
+            var box = document.getElementById('notebookGuideBox');
+            var arrow = document.getElementById('notebookGuideArrow');
+            if (!box) return;
+            box.classList.toggle('hidden');
+            if (arrow) arrow.textContent = box.classList.contains('hidden') ? '▾' : '▴';
+        }
+
         function switchPrepModalTab(tabKey) {
-            var tabs = ['today_tomorrow', 'matrix', 'inject', 'quick', 'notebook'];
+            var targetMain = tabKey;
+            var targetSub = null;
+            if (tabKey === 'quick') {
+                targetMain = 'inject';
+                targetSub = 'quick';
+            } else if (tabKey === 'notebook') {
+                targetMain = 'inject';
+                targetSub = 'json';
+            }
+
+            var tabs = ['today_tomorrow', 'matrix', 'lessons', 'inject'];
             for (var i = 0; i < tabs.length; i++) {
                 var k = tabs[i];
                 var btn = document.getElementById('prepTabBtn_' + k);
                 var content = document.getElementById('prepTabContent_' + k);
                 if (btn && content) {
-                    if (k === tabKey) {
+                    if (k === targetMain) {
                         btn.classList.add('active');
                         content.classList.remove('hidden');
                     } else {
@@ -4620,10 +5141,14 @@
                     }
                 }
             }
-            if (tabKey === 'matrix') {
+
+            if (targetMain === 'inject' && targetSub) {
+                switchInjectSubPanel(targetSub);
+            }
+            if (targetMain === 'matrix' || targetMain === 'lessons') {
                 renderSubjectFilterBars();
                 renderWeekMatrixAndRepoList();
-            } else if (tabKey === 'today_tomorrow') {
+            } else if (targetMain === 'today_tomorrow') {
                 renderTodayTomorrowView();
             }
         }
@@ -4662,14 +5187,14 @@
             var weekEndISO = weekISOMap[4];
 
             if (weekBanner) {
-                weekBanner.innerHTML = '🗓️ برنامج هذا الأسبوع فقط: من <b>الأحد (' + weekStartISO + ')</b> إلى <b>الخميس (' + weekEndISO + ')</b>';
+                weekBanner.innerHTML = '🗓️ برنامج هذا الأسبوع: من <b>الأحد (' + weekStartISO + ')</b> إلى <b>الخميس (' + weekEndISO + ')</b>';
             }
 
             if (headerRow) {
                 var hHtml = '<th>اليوم / الحصة</th>';
                 for (var pIdx = 0; pIdx < 7; pIdx++) {
                     var bTime = getStartTimeForPeriodNumber(pIdx + 1);
-                    hHtml += '<th>' + PERIOD_NAMES_AR[pIdx] + '<br><span style="font-size:0.62rem; color:#6ee7b7;">' + (bTime || ('ح' + (pIdx + 1))) + '</span></th>';
+                    hHtml += '<th>' + PERIOD_NAMES_AR[pIdx] + '<br><span class="matrix-th-time tabular-nums">' + (bTime || ('ح' + (pIdx + 1))) + '</span></th>';
                 }
                 headerRow.innerHTML = hHtml;
             }
@@ -4681,7 +5206,7 @@
             }
 
             if (countBadge) {
-                countBadge.textContent = 'حصص هذا الأسبوع: ' + currentWeekCount + ' | إجمالي المستودع: ' + importedPrepLessons.length;
+                countBadge.textContent = 'هذا الأسبوع: ' + currentWeekCount + ' | المستودع: ' + importedPrepLessons.length;
             }
 
             var todayISO = getTodayISODate();
@@ -4696,8 +5221,8 @@
                 dayTd.className = 'matrix-day-cell' + (isTodayRow ? ' today-highlight' : '');
                 dayTd.innerHTML =
                     WEEK_DAYS_AR[d] +
-                    '<br><span style="font-size:0.58rem; color:#94a3b8;" class="tabular-nums">' + dayDateISO.substring(5) + '</span>' +
-                    (isTodayRow ? '<br><span style="font-size:0.58rem; color:#10b981;">(اليوم)</span>' : '');
+                    '<br><span class="matrix-day-date tabular-nums">' + dayDateISO.substring(5) + '</span>' +
+                    (isTodayRow ? '<br><span class="matrix-today-tag">(اليوم)</span>' : '');
                 tr.appendChild(dayTd);
 
                 for (var p = 1; p <= 7; p++) {
@@ -4715,7 +5240,7 @@
                         btn.innerHTML =
                             '<span class="slot-subj-tag">' + subj + (cls ? ' (' + cls + ')' : '') + '</span>' +
                             '<span class="slot-title-tag">' + title + '</span>' +
-                            (dtStr ? '<span style="font-size:0.56rem; color:#fcd34d;">' + dtStr + '</span>' : '');
+                            (dtStr ? '<span class="slot-date-tag tabular-nums">' + dtStr + '</span>' : '');
                         btn.setAttribute('data-idx', foundIdx);
                         btn.onclick = function() {
                             var idx = parseInt(this.getAttribute('data-idx'), 10);
@@ -4746,12 +5271,11 @@
                 tbody.appendChild(tr);
             }
 
+            /* بناء بطاقات الدروس في تبويب «إدارة الدروس» بسطرين واضحين بدون تداخل */
             var searchQuery = (document.getElementById('repoSearchInput') ? document.getElementById('repoSearchInput').value : '').trim();
             var scopeMode = document.getElementById('repoFilterScope') ? document.getElementById('repoFilterScope').value : 'current_week';
 
-            repoList.innerHTML = '';
-            var renderedCount = 0;
-
+            var filteredEntries = [];
             for (var i = 0; i < importedPrepLessons.length; i++) {
                 var item = importedPrepLessons[i];
                 var itemTerm = item.termId || 'term1';
@@ -4776,57 +5300,162 @@
                     if (combinedText.indexOf(searchQuery) === -1) continue;
                 }
 
-                var curDay = typeof item.dayIndex === 'number' ? item.dayIndex : 0;
-                var curPeriod = item.periodNum || normalizePeriodNumber(getVal(item.period, ''), 1);
-
-                var row = document.createElement('div');
-                row.className = 'phase-edit-row';
-                row.style.justifyContent = 'space-between';
-                row.style.flexWrap = 'wrap';
-
-                var dayOptionsHtml = '';
-                for (var dw = 0; dw <= 4; dw++) {
-                    dayOptionsHtml += '<option value="' + dw + '"' + (dw === curDay ? ' selected' : '') + '>' + WEEK_DAYS_AR[dw] + '</option>';
-                }
-
-                var periodOptionsHtml = '';
-                for (var pw = 1; pw <= 7; pw++) {
-                    periodOptionsHtml += '<option value="' + pw + '"' + (pw === curPeriod ? ' selected' : '') + '>ح ' + pw + '</option>';
-                }
-
-                var statusBadgeHtml = '';
-                if (item.completionStatus === 'done') {
-                    statusBadgeHtml = '<span class="status-badge-done">✅ أُنجز</span>';
-                } else if (item.completionStatus === 'partial') {
-                    statusBadgeHtml = '<span class="status-badge-partial">📌 ' + (item.stoppedAtPhase || 'توقف مرحلي') + '</span>';
-                }
-                var noteSubHtml = item.teacherNote ? ('<div style="font-size:0.66rem; color:#94a3b8; margin-top:2px;">📝 ' + cleanNotebookText(item.teacherNote) + '</div>') : '';
-
-                row.innerHTML =
-                    '<div style="flex:1; min-width:170px; font-size:0.75rem; font-weight:800;">' +
-                        '<span style="font-size:0.64rem; background:#1e293b; color:#fcd34d; padding:1px 5px; border-radius:4px; margin-left:4px;">' + (dateVal || (TERM_SHORT_LABELS[itemTerm] || 'ف1')) + '</span>' +
-                        '<span style="color:#38bdf8;">' + subjStr + (clsStr ? ' (' + clsStr + ')' : '') + ':</span> ' + titleStr +
-                        statusBadgeHtml +
-                        noteSubHtml +
-                    '</div>' +
-                    '<div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">' +
-                        '<input type="date" value="' + dateVal + '" onchange="updateLessonDateAssignment(' + i + ', this.value)" title="تاريخ الدرس" style="background:#1e293b; color:#cbd5e1; border:1px solid #334155; border-radius:6px; padding:3px 5px; font-size:0.68rem;">' +
-                        '<select onchange="updateLessonSlotAssignment(' + i + ', this.value, null)" style="background:#1e293b; color:#6ee7b7; border:1px solid #334155; border-radius:6px; padding:3px 5px; font-size:0.7rem; font-weight:700;">' +
-                            dayOptionsHtml +
-                        '</select>' +
-                        '<select onchange="updateLessonSlotAssignment(' + i + ', null, this.value)" style="background:#1e293b; color:#fcd34d; border:1px solid #334155; border-radius:6px; padding:3px 5px; font-size:0.7rem; font-weight:700;">' +
-                            periodOptionsHtml +
-                        '</select>' +
-                        '<button onclick="openLessonNoteModal(' + i + ')" class="icon-sm-btn" style="color:#fde68a;" title="توثيق أين توقفنا">📝</button>' +
-                        '<button onclick="applyImportedLessonByIndex(' + i + ', false, isRunning && autoScheduleEnabled); closePrepImportModal();" class="icon-sm-btn" style="background:rgba(16,185,129,0.2); color:#6ee7b7;">تفعيل</button>' +
-                        '<button onclick="deleteLessonFromRepo(' + i + ')" class="icon-sm-btn" style="color:#fda4af;">✕</button>' +
-                    '</div>';
-                repoList.appendChild(row);
-                renderedCount++;
+                filteredEntries.push({
+                    idx: i,
+                    item: item,
+                    dateVal: dateVal,
+                    periodNum: item.periodNum || normalizePeriodNumber(getVal(item.period, ''), 1)
+                });
             }
 
-            if (renderedCount === 0) {
-                repoList.innerHTML = '<div style="text-align:center; padding:12px; color:#94a3b8; font-size:0.76rem;">المستودع فارغ أو لا توجد دروس ضمن هذا الأسبوع؛ اضغط تبويب (📥 حقن JSON من الدفتر) لإضافة دروسك.</div>';
+            /* ترتيب زمني واضح حسب التاريخ ثم رقم الحصة */
+            filteredEntries.sort(function(a, b) {
+                if (a.dateVal !== b.dateVal) {
+                    if (!a.dateVal) return 1;
+                    if (!b.dateVal) return -1;
+                    return a.dateVal < b.dateVal ? -1 : 1;
+                }
+                return a.periodNum - b.periodNum;
+            });
+
+            repoList.innerHTML = '';
+
+            if (filteredEntries.length === 0) {
+                var emptyBox = document.createElement('div');
+                emptyBox.className = 'repo-lesson-card';
+                emptyBox.style.textAlign = 'center';
+                emptyBox.style.color = '#64748b';
+                emptyBox.style.fontSize = '0.8rem';
+                emptyBox.textContent = 'لا توجد دروس مطابقة للفلتر الحالي؛ يمكنك تغيير نطاق العرض أو إضافة دروس من تبويب «حقن وإضافة».';
+                repoList.appendChild(emptyBox);
+                return;
+            }
+
+            for (var m = 0; m < filteredEntries.length; m++) {
+                (function(entry) {
+                    var idx = entry.idx;
+                    var it = entry.item;
+                    var itemTerm = it.termId || 'term1';
+                    var subjText = getVal(it.subject, 'مادة');
+                    var titleText = getVal(it.title, 'درس ' + (idx + 1));
+                    var clsText = getVal(it.class, '');
+                    var secText = getVal(it.section, '');
+                    var dateStr = entry.dateVal;
+                    var curDay = typeof it.dayIndex === 'number' ? it.dayIndex : 0;
+                    var curPeriod = entry.periodNum;
+
+                    var card = document.createElement('div');
+                    card.className = 'repo-lesson-card';
+
+                    /* السطر الأول: التاريخ + المادة والصف + عنوان الدرس + شارة الإنجاز */
+                    var topLine = document.createElement('div');
+                    topLine.className = 'repo-card-top';
+
+                    var dtBadge = document.createElement('span');
+                    dtBadge.className = 'repo-date-badge tabular-nums';
+                    dtBadge.textContent = dateStr || (TERM_SHORT_LABELS[itemTerm] || 'ف1');
+                    topLine.appendChild(dtBadge);
+
+                    var subjSpan = document.createElement('span');
+                    subjSpan.className = 'repo-subj-lbl';
+                    subjSpan.textContent = subjText + (clsText ? (' (' + clsText + (secText ? '/' + secText : '') + ')') : '') + ': ';
+                    topLine.appendChild(subjSpan);
+
+                    var titleSpan = document.createElement('span');
+                    titleSpan.className = 'repo-title-lbl';
+                    titleSpan.textContent = titleText;
+                    topLine.appendChild(titleSpan);
+
+                    if (it.completionStatus === 'done') {
+                        var bDone = document.createElement('span');
+                        bDone.className = 'status-badge-done';
+                        bDone.textContent = '✓ أُنجز';
+                        topLine.appendChild(bDone);
+                    } else if (it.completionStatus === 'partial') {
+                        var bPart = document.createElement('span');
+                        bPart.className = 'status-badge-partial';
+                        bPart.textContent = 'توقف: ' + (it.stoppedAtPhase || 'مرحلي');
+                        topLine.appendChild(bPart);
+                    }
+
+                    if (it.teacherNote) {
+                        var noteDiv = document.createElement('div');
+                        noteDiv.className = 'repo-note-sub';
+                        noteDiv.textContent = '📝 ' + cleanNotebookText(it.teacherNote);
+                        topLine.appendChild(noteDiv);
+                    }
+
+                    /* السطر الثاني: حقول تعديل التاريخ/اليوم/الحصة + أزرار التوثيق والتفعيل والحذف */
+                    var ctrlRow = document.createElement('div');
+                    ctrlRow.className = 'repo-card-controls';
+
+                    var inputsGrp = document.createElement('div');
+                    inputsGrp.className = 'repo-card-inputs';
+
+                    var dtInput = document.createElement('input');
+                    dtInput.type = 'date';
+                    dtInput.value = dateStr;
+                    dtInput.title = 'تاريخ الدرس';
+                    dtInput.className = 'repo-inline-input tabular-nums';
+                    dtInput.onchange = function() { updateLessonDateAssignment(idx, this.value); };
+                    inputsGrp.appendChild(dtInput);
+
+                    var daySel = document.createElement('select');
+                    daySel.className = 'repo-inline-select day-sel';
+                    for (var dw = 0; dw <= 4; dw++) {
+                        var dOpt = document.createElement('option');
+                        dOpt.value = dw;
+                        dOpt.textContent = WEEK_DAYS_AR[dw];
+                        if (dw === curDay) dOpt.selected = true;
+                        daySel.appendChild(dOpt);
+                    }
+                    daySel.onchange = function() { updateLessonSlotAssignment(idx, this.value, null); };
+                    inputsGrp.appendChild(daySel);
+
+                    var perSel = document.createElement('select');
+                    perSel.className = 'repo-inline-select period-sel';
+                    for (var pw = 1; pw <= 7; pw++) {
+                        var pOpt = document.createElement('option');
+                        pOpt.value = pw;
+                        pOpt.textContent = 'الحصة ' + pw;
+                        if (pw === curPeriod) pOpt.selected = true;
+                        perSel.appendChild(pOpt);
+                    }
+                    perSel.onchange = function() { updateLessonSlotAssignment(idx, null, this.value); };
+                    inputsGrp.appendChild(perSel);
+
+                    var actionsGrp = document.createElement('div');
+                    actionsGrp.className = 'repo-card-actions';
+
+                    var noteBtn = document.createElement('button');
+                    noteBtn.className = 'icon-sm-btn btn-note-action';
+                    noteBtn.textContent = '📝 توثيق';
+                    noteBtn.onclick = function() { openLessonNoteModal(idx); };
+                    actionsGrp.appendChild(noteBtn);
+
+                    var actBtn = document.createElement('button');
+                    actBtn.className = 'icon-sm-btn repo-btn-activate';
+                    actBtn.textContent = 'تفعيل';
+                    actBtn.onclick = function() {
+                        applyImportedLessonByIndex(idx, false, isRunning && autoScheduleEnabled);
+                        closePrepImportModal();
+                    };
+                    actionsGrp.appendChild(actBtn);
+
+                    var delBtn = document.createElement('button');
+                    delBtn.className = 'icon-sm-btn repo-btn-delete';
+                    delBtn.textContent = '✕';
+                    delBtn.title = 'حذف هذا الدرس';
+                    delBtn.onclick = function() { deleteLessonFromRepo(idx); };
+                    actionsGrp.appendChild(delBtn);
+
+                    ctrlRow.appendChild(inputsGrp);
+                    ctrlRow.appendChild(actionsGrp);
+
+                    card.appendChild(topLine);
+                    card.appendChild(ctrlRow);
+                    repoList.appendChild(card);
+                })(filteredEntries[m]);
             }
         }
 
@@ -6645,7 +7274,7 @@
            11. توثيق أين توقفنا   12. الوضع النهاري وحجم الخط
            ========================================================= */
 
-        var APP_VERSION_LABEL = 'v8.7';
+        var APP_VERSION_LABEL = 'v8.8';
         var LAST_LESSONS_SYNC_KEY = 'lastLessonsUpdatedAt_v1';
         var GITHUB_SHA_MAP_KEY = 'githubLessonsShaMap_v1';
         var THEME_MODE_KEY = 'timerThemeMode_v1';
@@ -7067,7 +7696,7 @@
                 if ('caches' in window && verifiedFreshHtmlResponse) {
                     tasks.push(
                         caches.keys().then(function(names) {
-                            var targetCache = (names && names.length > 0) ? names[0] : 'smart-class-timer-ios12-v8-7';
+                            var targetCache = (names && names.length > 0) ? names[0] : 'smart-class-timer-ios12-v8-8';
                             return caches.open(targetCache).then(function(cache) {
                                 return Promise.all([
                                     cache.put('./index.html', verifiedFreshHtmlResponse.clone()),
