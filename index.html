@@ -1500,9 +1500,11 @@
 
     
         /* =========================================================
-           7. تحسينات الدفعة الأولى v8.1 (التنقل بين المراحل، شريط المرحلة القادمة،
-              وتلميح القفل التلقائي لـ iOS 12)
+           7. تحسينات الإصدار v8.0 (الوضع النهاري، أحجام الخط، التنبيه البصري،
+              التنقل بين المراحل، المؤقت الفرعي، اليوم والغد، وتوثيق الإنجاز)
            ========================================================= */
+
+        /* شريط المرحلة + أزرار التنقل الهادئة في وضع التركيز */
         .focus-phase-nav-row {
             display: flex;
             align-items: center;
@@ -1536,6 +1538,29 @@
             color: #ffffff;
         }
 
+        /* التنبيه البصري الصامت لمربع متبقي للمرحلة الحالية */
+        .focus-phase-timer-card {
+            transition: border-color 0.4s ease, background-color 0.4s ease;
+        }
+        .focus-phase-timer-card.phase-warn {
+            border-color: #f59e0b !important;
+            background-color: rgba(245, 158, 11, 0.11) !important;
+        }
+        .focus-phase-timer-card.phase-warn .focus-phase-timer-val,
+        .focus-phase-timer-card.phase-warn .focus-phase-timer-lbl {
+            color: #fbbf24 !important;
+        }
+        .focus-phase-timer-card.phase-urgent {
+            border-color: #f43f5e !important;
+            background-color: rgba(244, 63, 94, 0.14) !important;
+            animation: gentle-pulse 1.6s infinite ease-in-out;
+        }
+        .focus-phase-timer-card.phase-urgent .focus-phase-timer-val,
+        .focus-phase-timer-card.phase-urgent .focus-phase-timer-lbl {
+            color: #fb7185 !important;
+        }
+
+        /* سطر المرحلة القادمة الخافت أسفل بطاقة سير الدرس في وضع التركيز */
         .focus-next-phase-bar {
             margin-top: 10px;
             padding: 8px 14px;
@@ -1552,54 +1577,32 @@
             color: #cbd5e1;
         }
 
-        .ios-autolock-tip {
-            background-color: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            border-radius: 12px;
-            padding: 7px 11px;
-            font-size: 0.74rem;
-            color: #cbd5e1;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
+        /* أحجام الخط الثلاثة في وضع التركيز (متوسط / كبير / ضخم) */
+        body.focus-mode.focus-font-md .assistant-step-title { font-size: 1.85rem; }
+        body.focus-mode.focus-font-md .assistant-flow-box { font-size: 1.50rem; }
+        body.focus-mode.focus-font-md .assistant-eval-box { font-size: 1.28rem; }
+        body.focus-mode.focus-font-md .focus-next-phase-bar { font-size: 0.94rem; }
+
+        body.focus-mode.focus-font-lg .assistant-step-title { font-size: 2.35rem; }
+        body.focus-mode.focus-font-lg .assistant-flow-box { font-size: 1.92rem; }
+        body.focus-mode.focus-font-lg .assistant-eval-box { font-size: 1.60rem; }
+        body.focus-mode.focus-font-lg .focus-next-phase-bar { font-size: 1.06rem; }
+
+        body.focus-mode.focus-font-xl .assistant-step-title { font-size: 2.85rem; line-height: 1.32; }
+        body.focus-mode.focus-font-xl .assistant-flow-box { font-size: 2.30rem; line-height: 1.44; }
+        body.focus-mode.focus-font-xl .assistant-eval-box { font-size: 1.88rem; }
+        body.focus-mode.focus-font-xl .focus-next-phase-bar { font-size: 1.18rem; }
+
+        @media (max-width: 580px) {
+            body.focus-mode.focus-font-md .assistant-step-title,
+            body.focus-mode.focus-font-lg .assistant-step-title,
+            body.focus-mode.focus-font-xl .assistant-step-title { font-size: 1.45rem; }
+            body.focus-mode.focus-font-md .assistant-flow-box,
+            body.focus-mode.focus-font-lg .assistant-flow-box,
+            body.focus-mode.focus-font-xl .assistant-flow-box { font-size: 1.2rem; }
         }
 
-        @supports not (inset: 0) {
-            .focus-phase-nav-row > * + * { margin-right: 8px; }
-            .focus-phase-nav-btns > * + * { margin-right: 6px; }
-            .ios-autolock-tip > * + * { margin-right: 8px; }
-        }
-
-    
-        /* =========================================================
-           8. تحسينات الدفعة الثانية v8.2 (التنبيه البصري للمرحلة، المؤقت الفرعي،
-              تبويب اليوم والغد، شارات التوثيق، الوضع النهاري، وأحجام الخط)
-           ========================================================= */
-
-        /* 7. التنبيه البصري الصامت لمربع متبقي للمرحلة الحالية */
-        .focus-phase-timer-card {
-            transition: border-color 0.4s ease, background-color 0.4s ease;
-        }
-        .focus-phase-timer-card.phase-warn {
-            border-color: #f59e0b !important;
-            background-color: rgba(245, 158, 11, 0.12) !important;
-        }
-        .focus-phase-timer-card.phase-warn .focus-phase-timer-val,
-        .focus-phase-timer-card.phase-warn .focus-phase-timer-lbl {
-            color: #fbbf24 !important;
-        }
-        .focus-phase-timer-card.phase-urgent {
-            border-color: #f43f5e !important;
-            background-color: rgba(244, 63, 94, 0.14) !important;
-            animation: gentle-pulse 1.6s infinite ease-in-out;
-        }
-        .focus-phase-timer-card.phase-urgent .focus-phase-timer-val,
-        .focus-phase-timer-card.phase-urgent .focus-phase-timer-lbl {
-            color: #fb7185 !important;
-        }
-
-        /* 8. زر وبطاقة المؤقت الفرعي للأنشطة الصفية (Mini Activity Timer) */
+        /* زر وبطاقة المؤقت الفرعي للأنشطة الصفية (Mini Activity Timer) */
         .focus-hdr-mini-btn {
             font-size: 0.96rem;
             font-weight: 800;
@@ -1621,7 +1624,7 @@
             top: 66px;
             left: 16px;
             z-index: 95;
-            width: 274px;
+            width: 270px;
             background-color: #131b2e;
             border: 2px solid #38bdf8;
             border-radius: 16px;
@@ -1648,7 +1651,7 @@
             gap: 5px;
         }
 
-        /* 10. تبويبات حقيبة التحضير (5 تبويبات) وبطاقات اليوم والغد */
+        /* تبويبات حقيبة التحضير (5 تبويبات متجاوبة) */
         .prep-tabs-bar {
             grid-template-columns: repeat(5, 1fr);
         }
@@ -1657,6 +1660,8 @@
                 grid-template-columns: repeat(2, 1fr);
             }
         }
+
+        /* بطاقات عرض اليوم والغد (قراءة فقط مع توسيع) */
         .tt-section-hdr {
             font-size: 0.84rem;
             font-weight: 800;
@@ -1692,8 +1697,6 @@
             flex-direction: column;
             gap: 5px;
         }
-
-        /* 11. شارات توثيق الإنجاز في الأرشيف */
         .status-badge-done {
             display: inline-block;
             font-size: 0.66rem;
@@ -1717,34 +1720,25 @@
             margin-right: 4px;
         }
 
-        /* 12أ. أحجام الخط الثلاثة في وضع التركيز (متوسط / كبير / ضخم) */
-        body.focus-mode.focus-font-md .assistant-step-title { font-size: 1.85rem; }
-        body.focus-mode.focus-font-md .assistant-flow-box { font-size: 1.50rem; }
-        body.focus-mode.focus-font-md .assistant-eval-box { font-size: 1.28rem; }
-        body.focus-mode.focus-font-md .focus-next-phase-bar { font-size: 0.94rem; }
-
-        body.focus-mode.focus-font-lg .assistant-step-title { font-size: 2.35rem; }
-        body.focus-mode.focus-font-lg .assistant-flow-box { font-size: 1.92rem; }
-        body.focus-mode.focus-font-lg .assistant-eval-box { font-size: 1.60rem; }
-        body.focus-mode.focus-font-lg .focus-next-phase-bar { font-size: 1.06rem; }
-
-        body.focus-mode.focus-font-xl .assistant-step-title { font-size: 2.85rem; line-height: 1.32; }
-        body.focus-mode.focus-font-xl .assistant-flow-box { font-size: 2.30rem; line-height: 1.44; }
-        body.focus-mode.focus-font-xl .assistant-eval-box { font-size: 1.88rem; }
-        body.focus-mode.focus-font-xl .focus-next-phase-bar { font-size: 1.18rem; }
-
-        @media (max-width: 580px) {
-            body.focus-mode.focus-font-md .assistant-step-title,
-            body.focus-mode.focus-font-lg .assistant-step-title,
-            body.focus-mode.focus-font-xl .assistant-step-title { font-size: 1.45rem; }
-            body.focus-mode.focus-font-md .assistant-flow-box,
-            body.focus-mode.focus-font-lg .assistant-flow-box,
-            body.focus-mode.focus-font-xl .assistant-flow-box { font-size: 1.20rem; }
+        /* تلميح القفل التلقائي لآيباد iOS 12 داخل الإعدادات */
+        .ios-autolock-tip {
+            background-color: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 12px;
+            padding: 7px 11px;
+            font-size: 0.74rem;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
         }
 
-        /* 12ب. الوضع النهاري عالي التباين (High-Contrast Daylight Theme) */
-        html.day-theme,
-        body.day-theme {
+        /* =========================================================
+           8. الوضع النهاري عالي التباين (High-Contrast Daylight Mode)
+           ========================================================= */
+        body.day-theme,
+        html.day-theme {
             background-color: #f1f5f9 !important;
             color: #0f172a !important;
         }
@@ -1792,8 +1786,7 @@
             color: #065f46 !important;
         }
         body.day-theme .hdr-btn.btn-sky,
-        body.day-theme .strategy-chip.active,
-        body.day-theme .focus-hdr-mini-btn.mini-active {
+        body.day-theme .strategy-chip.active {
             background-color: #e0f2fe !important;
             border-color: #0284c7 !important;
             color: #075985 !important;
@@ -1832,22 +1825,6 @@
         body.day-theme .focus-phase-timer-val {
             color: #0369a1 !important;
         }
-        body.day-theme .focus-phase-timer-card.phase-warn {
-            background-color: #fffbeb !important;
-            border-color: #d97706 !important;
-        }
-        body.day-theme .focus-phase-timer-card.phase-warn .focus-phase-timer-val,
-        body.day-theme .focus-phase-timer-card.phase-warn .focus-phase-timer-lbl {
-            color: #b45309 !important;
-        }
-        body.day-theme .focus-phase-timer-card.phase-urgent {
-            background-color: #fff1f2 !important;
-            border-color: #e11d48 !important;
-        }
-        body.day-theme .focus-phase-timer-card.phase-urgent .focus-phase-timer-val,
-        body.day-theme .focus-phase-timer-card.phase-urgent .focus-phase-timer-lbl {
-            color: #be123c !important;
-        }
         body.day-theme .focus-phase-pill {
             background-color: #d1fae5 !important;
             border-color: #059669 !important;
@@ -1866,15 +1843,10 @@
         body.day-theme .tt-lesson-card,
         body.day-theme .tt-section-hdr,
         body.day-theme .phase-edit-row,
-        body.day-theme .legend-item,
-        body.day-theme .ios-autolock-tip {
+        body.day-theme .legend-item {
             background-color: #f8fafc !important;
             border-color: #cbd5e1 !important;
             color: #0f172a !important;
-        }
-        body.day-theme .tt-lesson-details {
-            border-top-color: #cbd5e1 !important;
-            color: #1e293b !important;
         }
         body.day-theme .focus-next-phase-bar {
             background-color: #f1f5f9 !important;
@@ -1917,182 +1889,166 @@
         }
         body.day-theme .slot-subj-tag { color: #065f46 !important; }
         body.day-theme .slot-title-tag { color: #1e293b !important; }
-        body.day-theme .status-badge-done {
-            background-color: #d1fae5 !important;
-            color: #065f46 !important;
-        }
-        body.day-theme .status-badge-partial {
-            background-color: #fef3c7 !important;
-            color: #92400e !important;
-        }
         body.day-theme #ringBgCircle { stroke: #cbd5e1 !important; }
-
-        @supports not (inset: 0) {
-            .mini-timer-popover > * + * { margin-top: 8px; }
-            .tt-lesson-card > * + * { margin-top: 6px; }
-            .tt-lesson-details > * + * { margin-top: 5px; }
-        }
 
     
         /* =========================================================
-           9. تحسينات الإصدار v8.3 (الانتقال الذكي للحصة التالية، شارة اليدوي،
-              تنبيه تفعيل صوت iOS 12، التمرير الداخلي والخط الذكي، الأدوات المطوية،
-              وفصل أزرار الشريط العلوي لمنع اللمس العرضي)
+           9. تحسينات الإصدار v8.3 (شريط العنوان الذكي المتحرك ببطء، منع تجاوز نص الدائرة،
+              رفع تباين الوضع النهاري، وتوضيح شريط التقدم)
            ========================================================= */
 
-        /* شارة تنبيه تفعيل الصوت ومنع القفل لـ iOS 12 Safari (تختفي بأول لمسة) */
-        .ios-audio-unlock-banner {
-            width: 100%;
-            padding: 7px 14px;
-            border-radius: 12px;
-            background-color: rgba(56, 189, 248, 0.16);
-            border: 1.5px dashed rgba(56, 189, 248, 0.55);
-            color: #bae6fd;
-            font-size: 0.86rem;
-            font-weight: 800;
-            text-align: center;
-            cursor: pointer;
-        }
-        body.day-theme .ios-audio-unlock-banner {
-            background-color: #e0f2fe !important;
-            border-color: #0284c7 !important;
-            color: #075985 !important;
-        }
-
-        /* شارة التجاوز اليدوي الواضحة مع زر العودة الفورية للتلقائي */
-        .manual-override-pill {
-            font-size: 0.84rem;
-            font-weight: 800;
-            color: #fde68a;
-            background-color: rgba(245, 158, 11, 0.2);
-            border: 1.5px solid #f59e0b;
-            padding: 5px 11px;
-            border-radius: 10px;
-            white-space: nowrap;
+        /* 1. العنوان العلوي مع دعم الحركة الذكية المشروطة (تعمل فقط عند تجاوز النص وتوقف المؤقت) */
+        body.focus-mode .focus-hdr-lesson {
+            display: inline-flex !important;
             align-items: center;
-        }
-        body.day-theme .manual-override-pill {
-            background-color: #fef3c7 !important;
-            border-color: #d97706 !important;
-            color: #92400e !important;
-        }
-
-        /* فاصل بصري ومسافة أمان بين أزرار التشغيل وزر الإعدادات في الشريط العلوي لوضع التركيز */
-        .focus-hdr-sep {
-            width: 1px;
-            height: 22px;
-            background-color: rgba(148, 163, 184, 0.32);
-            margin: 0 8px;
-            flex-shrink: 0;
-        }
-        body.focus-mode #focusHeaderPauseBtn {
-            margin-left: 6px;
-        }
-
-        /* تمرير داخلي سلس + تقليص ذكي تلقائي للخط للنصوص الطويلة في وضع التركيز لمنع القص */
-        body.focus-mode .lesson-assistant-card {
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-            max-height: calc(100vh - 335px);
-            min-height: 220px;
             justify-content: flex-start;
+            overflow: hidden;
+            text-overflow: clip;
+            white-space: nowrap;
+            flex: 1;
+            min-width: 0;
+            margin-left: 12px;
+            position: relative;
         }
-        body.focus-mode .lesson-assistant-card.long-text-compact .assistant-step-title {
-            font-size: 1.75rem !important;
-            line-height: 1.32 !important;
-            padding: 12px 16px !important;
-            margin-bottom: 10px !important;
-        }
-        body.focus-mode .lesson-assistant-card.long-text-compact .assistant-flow-box {
-            font-size: 1.45rem !important;
-            line-height: 1.42 !important;
-            padding: 12px 16px !important;
-            margin-bottom: 10px !important;
-        }
-        body.focus-mode .lesson-assistant-card.long-text-compact .assistant-eval-box {
-            font-size: 1.25rem !important;
-            padding: 10px 14px !important;
-        }
-        @media (max-width: 580px) {
-            body.focus-mode .lesson-assistant-card {
-                max-height: none;
-            }
-            body.focus-mode .lesson-assistant-card.long-text-compact .assistant-step-title {
-                font-size: 1.32rem !important;
-            }
-            body.focus-mode .lesson-assistant-card.long-text-compact .assistant-flow-box {
-                font-size: 1.12rem !important;
-            }
+        .focus-hdr-lesson-text {
+            display: inline-block;
+            white-space: nowrap;
+            -webkit-transform: translateX(0px);
+            transform: translateX(0px);
+            -webkit-transition: -webkit-transform 0.4s ease;
+            transition: transform 0.4s ease;
         }
 
-        /* قائمة الأدوات الإضافية المطوية لتنظيف شاشة الإعدادات */
-        .advanced-tools-card {
-            background-color: #131b2e;
-            border: 1px solid #23304a;
-            border-radius: 14px;
-            padding: 8px 11px;
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
+        /* 2. حماية نص الدائرة من تجاوز الحلقة الخضراء */
+        body.focus-mode .ring-inner-content {
+            padding: 18px 24px;
         }
-        .advanced-tools-toggle {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 0.8rem;
+        .timer-status-label {
+            max-width: 86%;
+            line-height: 1.3;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            text-align: center;
+        }
+        body.focus-mode .timer-status-label {
+            max-width: 82%;
+            font-size: 0.92rem;
+            line-height: 1.32;
+            margin-top: 2px;
+            margin-bottom: 6px;
+        }
+
+        /* 3. تنسيقات بطاقة الدرس القادم والهدف (تباين عالٍ وتقليل الإيموجي) */
+        .prep-card-subject {
+            font-size: 1.48rem;
+            font-weight: 900;
+            color: #7dd3fc;
+            line-height: 1.35;
+            margin-bottom: 6px;
+        }
+        .prep-card-title {
+            font-size: 1.72rem;
             font-weight: 800;
-            color: #94a3b8;
-            padding: 4px 2px;
+            color: #ffffff;
+            line-height: 1.4;
+            margin-bottom: 8px;
         }
-        .advanced-tools-body {
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-            border-top: 1px solid #1e293b;
-            padding-top: 9px;
+        .prep-card-resources {
+            font-size: 1.34rem;
+            font-weight: 800;
+            color: #6ee7b7;
+            line-height: 1.4;
+            margin-bottom: 8px;
         }
-        body.day-theme .advanced-tools-card {
-            background-color: #ffffff !important;
-            border-color: #cbd5e1 !important;
+        .prep-card-firstgoal {
+            font-size: 1.38rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            line-height: 1.45;
+            padding-top: 6px;
+            border-top: 1px solid rgba(148, 163, 184, 0.25);
         }
-        body.day-theme .advanced-tools-toggle {
+        .flow-section-label {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #7dd3fc;
+            margin-bottom: 4px;
+        }
+
+        /* أحجام الخط لبطاقة الدرس القادم المتناغمة مع اختيار الخط (متوسط / كبير / ضخم) */
+        body.focus-mode.focus-font-md .prep-card-subject { font-size: 1.25rem; }
+        body.focus-mode.focus-font-md .prep-card-title { font-size: 1.45rem; }
+        body.focus-mode.focus-font-md .prep-card-resources { font-size: 1.15rem; }
+        body.focus-mode.focus-font-md .prep-card-firstgoal { font-size: 1.18rem; }
+
+        body.focus-mode.focus-font-xl .prep-card-subject { font-size: 1.75rem; }
+        body.focus-mode.focus-font-xl .prep-card-title { font-size: 2.05rem; }
+        body.focus-mode.focus-font-xl .prep-card-resources { font-size: 1.56rem; }
+        body.focus-mode.focus-font-xl .prep-card-firstgoal { font-size: 1.62rem; }
+
+        @media (max-width: 580px) {
+            body.focus-mode .prep-card-subject { font-size: 1.1rem; }
+            body.focus-mode .prep-card-title { font-size: 1.22rem; }
+            body.focus-mode .prep-card-resources,
+            body.focus-mode .prep-card-firstgoal { font-size: 1.05rem; }
+        }
+
+        /* 4. تحسينات التباين القوي في الوضع النهاري (Daylight High-Contrast Polish) */
+        body.day-theme .prep-card-subject {
+            color: #0c4a6e !important;
+        }
+        body.day-theme .prep-card-title {
+            color: #0f172a !important;
+        }
+        body.day-theme .prep-card-resources {
+            color: #065f46 !important;
+        }
+        body.day-theme .prep-card-firstgoal {
+            color: #1e293b !important;
+            border-top-color: #cbd5e1 !important;
+        }
+        body.day-theme .flow-section-label {
+            color: #0369a1 !important;
+        }
+        body.day-theme .timer-status-label {
+            color: #1e293b !important;
+            font-weight: 800;
+        }
+        body.day-theme .percent-pill {
+            background-color: #e2e8f0 !important;
+            border: 1.5px solid #94a3b8 !important;
+            color: #1e293b !important;
+        }
+        body.day-theme .percent-pill span:first-child {
+            color: #334155 !important;
+            font-weight: 700;
+        }
+        body.day-theme #percentageDisplay {
+            color: #047857 !important;
+        }
+        body.day-theme .focus-nav-step-btn {
+            background-color: #e2e8f0 !important;
+            border: 1.5px solid #64748b !important;
+            color: #0f172a !important;
+        }
+        body.day-theme .focus-nav-step-btn:disabled {
+            opacity: 0.55 !important;
             color: #475569 !important;
+            border-color: #94a3b8 !important;
         }
-        body.day-theme .advanced-tools-body {
-            border-top-color: #e2e8f0 !important;
-        }
-
-        /* شريط تذكير النسخ الاحتياطي للملاحظات غير المنسوخة */
-        .notes-backup-reminder {
-            background-color: rgba(245, 158, 11, 0.14);
-            border: 1px solid rgba(245, 158, 11, 0.45);
-            border-radius: 12px;
-            padding: 7px 11px;
-            font-size: 0.76rem;
-            color: #fde68a;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        body.day-theme .notes-backup-reminder {
-            background-color: #fef3c7 !important;
-            border-color: #d97706 !important;
-            color: #92400e !important;
+        body.day-theme .focus-hdr-lesson {
+            color: #0c4a6e !important;
         }
 
-        body.focus-mode .advanced-tools-card,
-        body.focus-mode .notes-backup-reminder,
-        body.focus-mode .ios-autolock-tip {
-            display: none !important;
+        /* 5. توضيح شريط التقدم الأفقي في الوضع النهاري حتى عند 0% */
+        body.day-theme .focus-progress-track,
+        body.day-theme .phases-bar-track {
+            background-color: #e2e8f0 !important;
+            border: 1.5px solid #64748b !important;
         }
-
-        @supports not (inset: 0) {
-            .advanced-tools-card > * + *,
-            .advanced-tools-body > * + * { margin-top: 9px; }
-            .notes-backup-reminder > * + * { margin-right: 8px; }
+        body.day-theme .phase-segment {
+            background-color: rgba(100, 116, 139, 0.28) !important;
+            border: 1px solid rgba(71, 85, 105, 0.26) !important;
         }
 
     </style>
@@ -2112,19 +2068,14 @@
             </div>
 
             <!-- عنوان الدرس المختصر في الشريط العلوي أثناء وضع التركيز -->
-            <div id="focusHeaderLessonTitle" class="focus-only-el focus-hdr-lesson">مؤقت الحصة الذكي</div>
+            <div id="focusHeaderLessonTitle" class="focus-only-el focus-hdr-lesson"><span id="focusHeaderLessonText" class="focus-hdr-lesson-text">مؤقت الحصة الذكي</span></div>
 
             <div class="header-actions">
                 <span id="focusHeaderVerBadge" class="focus-only-el app-ver-pill tabular-nums">v8.3</span>
                 <span id="focusHeaderClock" class="focus-only-el focus-hdr-clock tabular-nums">08:00</span>
                 <button id="focusCloudSyncBtn" onclick="forceCloudSyncFromGitHub()" class="focus-only-el focus-hdr-sync" title="تحديث إجباري من GitHub وجلب جميع الدروس">☁️ تحديث</button>
-
-                <!-- شارة العودة السريعة للوضع التلقائي (تظهر فقط عند الإيقاف اليدوي المؤقت) -->
-                <button id="manualOverrideResumeBtn" onclick="resumeAutoScheduleFromManual()" class="manual-override-pill hidden" title="المؤقت في وضع يدوي حالياً؛ اضغط للعودة الفورية للجدول التلقائي">✋ يدوي • عودة للتلقائي</button>
-
-                <button id="focusHeaderPauseBtn" onclick="toggleTimer()" class="focus-only-el focus-hdr-pause" title="تشغيل أو إيقاف المؤقت">بدء</button>
-                <span class="focus-only-el focus-hdr-sep" aria-hidden="true"></span>
                 <button id="focusMiniTimerBtn" onclick="toggleMiniTimerPopover()" class="focus-only-el focus-hdr-mini-btn" title="مؤقت نشاط فرعي سريع (1-5 د)">⏱️</button>
+                <button id="focusHeaderPauseBtn" onclick="toggleTimer()" class="focus-only-el focus-hdr-pause" title="تشغيل أو إيقاف المؤقت">بدء</button>
 
                 <!-- أزرار شاشة الإعدادات المبسطة والمجمّعة بوضوح -->
                 <button id="headerCloudSyncBtn" onclick="forceCloudSyncFromGitHub()" class="hdr-btn btn-sky focus-hide-btn" title="تحديث إجباري من GitHub وسحب الدروس والتحديثات">
@@ -2144,11 +2095,6 @@
                 </button>
             </div>
         </header>
-
-        <!-- شارة لطيفة لتفعيل الجرس ومنع القفل بأول لمسة في Safari iOS 12 -->
-        <div id="iosAudioUnlockBanner" onclick="handleManualAudioUnlockClick()" class="ios-audio-unlock-banner hidden">
-            🔇 اضغط هنا (أو في أي مكان) لتفعيل صوت الجرس ومنع قفل الشاشة في الآيباد
-        </div>
 
         <!-- شريط التنبيهات الذكي -->
         <div id="toastBanner" class="toast-banner hidden">
@@ -2217,7 +2163,7 @@
                             </div>
                         </div>
                         <div id="focusPhaseTimerCard" class="focus-phase-timer-card">
-                            <div class="focus-phase-timer-lbl">متبقي للمرحلة الحالية</div>
+                            <div id="focusPhaseTimerLbl" class="focus-phase-timer-lbl">متبقي للمرحلة الحالية</div>
                             <div id="focusPhaseTimeLeft" class="focus-phase-timer-val tabular-nums">05:00</div>
                         </div>
                         <div id="focusScheduleStatusLine" class="focus-schedule-line">الوقت المتبقي للحصة</div>
@@ -2302,12 +2248,6 @@
                     <button onclick="dismissIosAutoLockTip()" class="icon-sm-btn" style="white-space:nowrap;">حسناً ✕</button>
                 </div>
 
-                <!-- تذكير لطيف بأخذ نسخة احتياطية للملاحظات غير المنسوخة -->
-                <div id="notesBackupReminderBanner" class="notes-backup-reminder focus-hide-btn hidden">
-                    <span id="notesBackupReminderText">💾 لديك ملاحظات توثيق جديدة لم تُنسخ احتياطياً بعد</span>
-                    <button onclick="copyWhatsAppBackupSnapshot()" class="hdr-btn btn-emerald" style="padding:4px 10px; font-size:0.74rem;">📲 نسخ للواتساب الآن</button>
-                </div>
-
                 <!-- ملخص الوقت السريع -->
                 <div class="stats-grid">
                     <div class="stat-card">
@@ -2339,6 +2279,7 @@
                             <button onclick="openCurrentLessonNoteModal()" class="icon-sm-btn" style="color:#fde68a;" title="توثيق أين توقفنا وملاحظة الحصة">📝 توثيق</button>
                             <button onclick="openPrepImportModal('today_tomorrow')" class="icon-sm-btn" style="color:#7dd3fc;" title="استعراض حصص اليوم والغد">📅 اليوم والغد</button>
                             <button onclick="openPrepImportModal('matrix')" class="icon-sm-btn" style="color:#6ee7b7;" title="فتح خريطة الأسبوع التفاعلية">🗓️ الجدول</button>
+                            <button onclick="openPrepImportModal('inject')" class="icon-sm-btn" style="color:#fcd34d;" title="حقن ملف JSON أو كود تحضير لمادة جديدة">+ حقن JSON</button>
                             <button onclick="clearImportedLessonMode()" class="icon-sm-btn" style="color:#fda4af;" title="إخفاء بطاقة التحضير">✕</button>
                         </div>
                     </div>
@@ -2357,7 +2298,7 @@
                     <div id="focusNextPhaseBar" class="focus-only-block focus-next-phase-bar hidden"></div>
                 </div>
 
-                <!-- مراحل الحصة والأهداف -->
+                <!-- مراحل الحصة والاستراتيجيات -->
                 <div id="phasesContainer" class="phases-card">
                     <div class="phases-header">
                         <div class="phases-title">
@@ -2365,9 +2306,43 @@
                             <span>مراحل الحصة والأهداف (اضغط على أي هدف لمعاينته):</span>
                         </div>
                         <div id="phasesActionBtnsGroup" style="display:flex; gap:5px; flex-wrap:wrap;">
-                            <button onclick="openPhasesModal()" class="hdr-btn btn-sky" style="padding:4px 9px; font-size:0.73rem;">
-                                <span>⚙️ تخصيص المراحل</span>
+                            <button onclick="triggerJsonFilePicker()" class="hdr-btn btn-emerald" style="padding:4px 9px; font-size:0.73rem;" title="استيراد ملف JSON مباشر من دفتر التحضير">
+                                <span>📂 ملف JSON</span>
                             </button>
+                            <button onclick="openPrepImportModal('inject')" class="hdr-btn btn-amber" style="padding:4px 9px; font-size:0.73rem;">
+                                <span>📋 لصق تحضير</span>
+                            </button>
+                            <button onclick="openPhasesModal()" class="hdr-btn btn-sky" style="padding:4px 9px; font-size:0.73rem;">
+                                <span>⚙️ تخصيص</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="strategies-quick-bar">
+                        <div class="strategies-header-row">
+                            <span class="strategies-label">⚡ الاستراتيجية / نمط التوزيع:</span>
+                            <select id="quickStrategySelect" onchange="selectQuickStrategy(this.value)" class="strategy-select">
+                                <option value="standard">الحصة القياسية (تلقين متفاعل)</option>
+                                <option value="cooperative">التعلم التعاوني (المجموعات)</option>
+                                <option value="brainstorm">العصف الذهني وحل المشكلات</option>
+                                <option value="think_pair">فكّر - زاوج - شارك</option>
+                                <option value="flipped">الصف المقلوب (Flipped)</option>
+                                <option value="inquiry">التعلم بالاكتشاف / الاستقصاء</option>
+                                <option value="practice">حصة حل تدريبات ومراجعة</option>
+                                <option value="quiz">حصة اختبار قصير وتغذية راجعة</option>
+                                <option value="custom">-- توزيع دفتر التحضير المحقون --</option>
+                            </select>
+                        </div>
+
+                        <div id="quickStrategyChips" class="strategies-chips-scroll">
+                            <button onclick="selectQuickStrategy('standard')" class="strategy-chip active" data-strat="standard">قياسية متفاعلة</button>
+                            <button onclick="selectQuickStrategy('cooperative')" class="strategy-chip" data-strat="cooperative">تعلم تعاوني</button>
+                            <button onclick="selectQuickStrategy('brainstorm')" class="strategy-chip" data-strat="brainstorm">عصف ذهني</button>
+                            <button onclick="selectQuickStrategy('think_pair')" class="strategy-chip" data-strat="think_pair">فكّر-زاوج-شارك</button>
+                            <button onclick="selectQuickStrategy('flipped')" class="strategy-chip" data-strat="flipped">الصف المقلوب</button>
+                            <button onclick="selectQuickStrategy('inquiry')" class="strategy-chip" data-strat="inquiry">اكتشاف واستقصاء</button>
+                            <button onclick="selectQuickStrategy('practice')" class="strategy-chip" data-strat="practice">تدريبات ومراجعة</button>
+                            <button onclick="selectQuickStrategy('quiz')" class="strategy-chip" data-strat="quiz">اختبار قصير</button>
                         </div>
                     </div>
 
@@ -2375,74 +2350,32 @@
                     <div id="dynamicPhasesLabels" class="phases-legend"></div>
                 </div>
 
-                <!-- أدوات إضافية مطوية افتراضياً لتخفيف ازدحام شاشة الإعدادات -->
-                <div class="advanced-tools-card focus-hide-btn">
-                    <button id="advancedToolsToggleBtn" onclick="toggleAdvancedToolsPanel()" class="advanced-tools-toggle">
-                        <span>🛠️ أدوات إضافية (الزمن المخصص، الاستراتيجيات، وتصدير APK)</span>
-                        <span id="advancedToolsArrow">▾</span>
-                    </button>
+                <!-- الأوقات السريعة والزمن المخصص -->
+                <div class="presets-card">
+                    <div class="presets-group">
+                        <span style="font-size:0.76rem; color:#94a3b8; margin-left:4px;">الزمن:</span>
+                        <button onclick="setPresetMinutes(30)" class="preset-chip" data-min="30">30 د</button>
+                        <button onclick="setPresetMinutes(35)" class="preset-chip" data-min="35">35 د</button>
+                        <button onclick="setPresetMinutes(40)" class="preset-chip active" data-min="40">40 د</button>
+                        <button onclick="setPresetMinutes(45)" class="preset-chip" data-min="45">45 د</button>
+                        <button onclick="setPresetMinutes(50)" class="preset-chip" data-min="50">50 د</button>
+                    </div>
 
-                    <div id="advancedToolsBody" class="advanced-tools-body hidden">
-                        <div class="strategies-quick-bar">
-                            <div class="strategies-header-row">
-                                <span class="strategies-label">⚡ الاستراتيجية / نمط التوزيع:</span>
-                                <select id="quickStrategySelect" onchange="selectQuickStrategy(this.value)" class="strategy-select">
-                                    <option value="standard">الحصة القياسية (تلقين متفاعل)</option>
-                                    <option value="cooperative">التعلم التعاوني (المجموعات)</option>
-                                    <option value="brainstorm">العصف الذهني وحل المشكلات</option>
-                                    <option value="think_pair">فكّر - زاوج - شارك</option>
-                                    <option value="flipped">الصف المقلوب (Flipped)</option>
-                                    <option value="inquiry">التعلم بالاكتشاف / الاستقصاء</option>
-                                    <option value="practice">حصة حل تدريبات ومراجعة</option>
-                                    <option value="quiz">حصة اختبار قصير وتغذية راجعة</option>
-                                    <option value="custom">-- توزيع دفتر التحضير المحقون --</option>
-                                </select>
-                            </div>
-
-                            <div id="quickStrategyChips" class="strategies-chips-scroll">
-                                <button onclick="selectQuickStrategy('standard')" class="strategy-chip active" data-strat="standard">قياسية متفاعلة</button>
-                                <button onclick="selectQuickStrategy('cooperative')" class="strategy-chip" data-strat="cooperative">تعلم تعاوني</button>
-                                <button onclick="selectQuickStrategy('brainstorm')" class="strategy-chip" data-strat="brainstorm">عصف ذهني</button>
-                                <button onclick="selectQuickStrategy('think_pair')" class="strategy-chip" data-strat="think_pair">فكّر-زاوج-شارك</button>
-                                <button onclick="selectQuickStrategy('flipped')" class="strategy-chip" data-strat="flipped">الصف المقلوب</button>
-                                <button onclick="selectQuickStrategy('inquiry')" class="strategy-chip" data-strat="inquiry">اكتشاف واستقصاء</button>
-                                <button onclick="selectQuickStrategy('practice')" class="strategy-chip" data-strat="practice">تدريبات ومراجعة</button>
-                                <button onclick="selectQuickStrategy('quiz')" class="strategy-chip" data-strat="quiz">اختبار قصير</button>
-                            </div>
-                        </div>
-
-                        <div class="presets-card" style="padding:8px 10px;">
-                            <div class="presets-group">
-                                <span style="font-size:0.76rem; color:#94a3b8; margin-left:4px;">الزمن:</span>
-                                <button onclick="setPresetMinutes(30)" class="preset-chip" data-min="30">30 د</button>
-                                <button onclick="setPresetMinutes(35)" class="preset-chip" data-min="35">35 د</button>
-                                <button onclick="setPresetMinutes(40)" class="preset-chip active" data-min="40">40 د</button>
-                                <button onclick="setPresetMinutes(45)" class="preset-chip" data-min="45">45 د</button>
-                                <button onclick="setPresetMinutes(50)" class="preset-chip" data-min="50">50 د</button>
-                            </div>
-
-                            <div class="custom-time-box">
-                                <label for="customMinutesInput" style="color:#94a3b8;">مخصص:</label>
-                                <input id="customMinutesInput" type="number" min="1" max="180" value="40" class="custom-input">
-                                <button onclick="applyCustomMinutes()" class="preset-chip" style="color:#6ee7b7; border-color:#059669;">تعيين</button>
-                            </div>
-                        </div>
-
-                        <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between; align-items:center;">
-                            <button onclick="openApkModal()" class="hdr-btn" style="font-size:0.74rem;">
-                                📱 تصدير HTML المدمج وتحويل APK
-                            </button>
-                            <button onclick="copyWhatsAppBackupSnapshot()" class="hdr-btn btn-emerald" style="font-size:0.74rem;">
-                                📲 نسخة احتياطية شاملة للواتساب
-                            </button>
-                        </div>
+                    <div class="custom-time-box">
+                        <label for="customMinutesInput" style="color:#94a3b8;">مخصص:</label>
+                        <input id="customMinutesInput" type="number" min="1" max="180" value="40" class="custom-input">
+                        <button onclick="applyCustomMinutes()" class="preset-chip" style="color:#6ee7b7; border-color:#059669;">تعيين</button>
                     </div>
                 </div>
             </section>
 
         </main>
 
-        <footer class="stealth-footer hidden"></footer>
+        <footer class="stealth-footer">
+            <button onclick="openApkModal()" class="stealth-apk-trigger" title="إعدادات تحويل WebIntoApp APK وتصدير HTML المدمج">
+                ⚙️ دليل تحويل WebIntoApp APK وتصدير النسخة المدمجة
+            </button>
+        </footer>
     </div>
 
     <!-- =========================================================
@@ -2490,7 +2423,7 @@
                     <span id="modalLastLessonsSyncBadge" style="color:#7dd3fc; font-weight:800;">📅 آخر تحديث للدروس: لم يُسحب بعد</span>
                 </div>
 
-                <!-- شريط التبويبات الخمسة -->
+                <!-- شريط التبويبات الأربعة -->
                 <div class="prep-tabs-bar">
                     <button id="prepTabBtn_today_tomorrow" onclick="switchPrepModalTab('today_tomorrow')" class="prep-tab-btn">
                         📅 اليوم والغد
@@ -2509,7 +2442,7 @@
                     </button>
                 </div>
 
-                <!-- تبويب اليوم والغد (قراءة فقط مع توسيع التفاصيل) -->
+                <!-- التبويب الجديد: 📅 اليوم والغد للمراجعة السريعة بدون تغيير الدرس النشط -->
                 <div id="prepTabContent_today_tomorrow" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
                     <div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); border-radius:10px; padding:7px 11px; font-size:0.74rem; color:#cbd5e1;">
                         📖 استعراض سريع للقراءة فقط (اضغط على أي حصة لتوسيع أهدافها وسير الدرس دون تغيير الدرس النشط حالياً).
@@ -2918,7 +2851,6 @@
     </div>
 
 
-
     <!-- بطاقة المؤقت الفرعي العائمة للأنشطة الصفية (Mini Activity Timer) -->
     <div id="miniTimerPopover" class="mini-timer-popover hidden">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
@@ -2935,6 +2867,20 @@
         <div style="display:flex; gap:6px;">
             <button id="miniTimerToggleBtn" onclick="toggleMiniTimerRun()" class="ctrl-btn-main" style="padding:7px 10px; font-size:0.8rem;">بدء</button>
             <button onclick="resetMiniTimer()" class="hdr-btn" style="padding:7px 10px; font-size:0.78rem;">تصفير</button>
+        </div>
+    </div>
+
+    <!-- نافذة كاشف تعارض المواعيد وعدم تطابق الدقائق -->
+    <div id="auditModal" class="modal-backdrop hidden">
+        <div class="modal-box" style="max-width:620px;">
+            <div class="modal-header">
+                <div class="modal-title">⚠️ فحص سلامة الجدول والدقائق للحصص القادمة</div>
+                <button onclick="closeAuditModal()" class="icon-sm-btn">✕ إغلاق</button>
+            </div>
+            <div class="modal-body" id="auditModalBody" style="gap:8px; font-size:0.8rem;"></div>
+            <div class="modal-footer" style="justify-content:flex-end;">
+                <button onclick="closeAuditModal()" class="hdr-btn">إغلاق</button>
+            </div>
         </div>
     </div>
 
@@ -2964,20 +2910,6 @@
             <div class="modal-footer" style="justify-content:space-between;">
                 <button onclick="saveLessonNoteModal()" class="ctrl-btn-main" style="flex:0; padding:8px 20px; font-size:0.84rem;">💾 حفظ التوثيق</button>
                 <button onclick="closeLessonNoteModal()" class="hdr-btn">إلغاء</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- نافذة كاشف تعارض المواعيد وعدم تطابق الدقائق -->
-    <div id="auditModal" class="modal-backdrop hidden">
-        <div class="modal-box" style="max-width:620px;">
-            <div class="modal-header">
-                <div class="modal-title">⚠️ فحص سلامة الجدول والدقائق للحصص القادمة</div>
-                <button onclick="closeAuditModal()" class="icon-sm-btn">✕ إغلاق</button>
-            </div>
-            <div class="modal-body" id="auditModalBody" style="gap:8px; font-size:0.8rem;"></div>
-            <div class="modal-footer" style="justify-content:flex-end;">
-                <button onclick="closeAuditModal()" class="hdr-btn">إغلاق</button>
             </div>
         </div>
     </div>
@@ -3756,7 +3688,6 @@
             }
 
             copyTextRobustForAPK(backupMessage, function() {
-                markNotesBackupCompleted();
                 showToast('📲 تم نسخ جميع دروسك وموادك للحافظة! الصقها في الواتساب أو الملاحظات');
                 if (navigator.share) {
                     navigator.share({
@@ -3917,7 +3848,6 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            markNotesBackupCompleted();
             showToast('💾 تم تنزيل ملف النسخة الاحتياطية الكاملة للمؤقت');
         }
 
@@ -3990,7 +3920,6 @@
             var generatedPhases = convertPrepObjectToPhases(prepObj);
             if (generatedPhases.length === 0) return;
 
-            currentBreakOrWaitNextInfo = null;
             lessonPhases = generatedPhases;
             runtimePhaseBounds = null;
             currentStrategyKey = 'custom';
@@ -4123,7 +4052,7 @@
 
         function updateLessonAssistantCard(activePhaseIdx) {
             var card = document.getElementById('lessonAssistantCard');
-            if (!card) return;
+            if (!card || !lessonPhases[activePhaseIdx]) return;
 
             var isFocusNow = document.getElementById('appBody').classList.contains('focus-mode');
             var goalEl = document.getElementById('assistantCurrentGoal');
@@ -4131,29 +4060,14 @@
             var evalEl = document.getElementById('assistantCurrentEval');
             var nextBarEl = document.getElementById('focusNextPhaseBar');
 
-            /* بطاقة الحصة الفعلية القادمة (أثناء الفرصة، حصة الفراغ، الانتظار، أو بعد انتهاء الدوام) */
+            /* 9. بطاقة الاستعداد للحصة القادمة أثناء الفرص أو الانتظار (بدون تكرار ثلاثي وبألوان واضحة وإيموجي أقل) */
             if (isFocusNow && currentBreakOrWaitNextInfo) {
                 card.classList.remove('hidden');
-                card.classList.remove('long-text-compact');
                 var nxt = currentBreakOrWaitNextInfo;
-
-                var prefixIcon = '📅';
-                var reasonPrefix = 'الحصة القادمة';
-                if (nxt.standbyReason === 'break') {
-                    prefixIcon = '☕';
-                    reasonPrefix = 'فرصة • الحصة القادمة';
-                } else if (nxt.standbyReason === 'free_period') {
-                    prefixIcon = '🛋️';
-                    reasonPrefix = 'حصة فراغ • الحصة القادمة';
-                } else if (!nxt.isToday) {
-                    prefixIcon = '🌅';
-                    reasonPrefix = 'الدرس القادم (' + nxt.dayLabel + ')';
-                }
-
                 if (goalEl) {
-                    goalEl.textContent = prefixIcon + ' ' + reasonPrefix + ': ' + nxt.periodName + ' (' + nxt.startTime + ')';
+                    var dateLine = nxt.dayLabel ? (nxt.dayLabel + (nxt.isoDate ? ' ' + nxt.isoDate : '')) : '';
+                    goalEl.textContent = 'الدرس القادم' + (dateLine ? ' (' + dateLine + ')' : '') + ': ' + nxt.periodName + ' (' + nxt.startTime + ')';
                 }
-
                 if (flowEl) {
                     flowEl.innerHTML = '';
                     if (nxt.lesson) {
@@ -4164,50 +4078,55 @@
                         var lMeta = extractNotebookStrategiesAndResources(nxt.lesson);
                         var lPhases = convertPrepObjectToPhases(nxt.lesson);
 
-                        var line1 = document.createElement('div');
-                        line1.style.fontWeight = '900';
-                        line1.style.color = '#38bdf8';
-                        line1.textContent = lSubj + (lCls ? (' — ' + lCls + (lSec ? '/' + lSec : '')) : '');
-                        flowEl.appendChild(line1);
+                        var subjDiv = document.createElement('div');
+                        subjDiv.className = 'prep-card-subject';
+                        subjDiv.textContent = lSubj + (lCls ? (' — ' + lCls + (lSec ? '/' + lSec : '')) : '');
+                        flowEl.appendChild(subjDiv);
 
-                        var line2 = document.createElement('div');
-                        line2.style.marginTop = '6px';
-                        line2.textContent = '📖 ' + lTitle;
-                        flowEl.appendChild(line2);
+                        var titleDiv = document.createElement('div');
+                        titleDiv.className = 'prep-card-title';
+                        titleDiv.textContent = lTitle;
+                        flowEl.appendChild(titleDiv);
 
                         if (lMeta.resourcesText) {
-                            var line3 = document.createElement('div');
-                            line3.style.marginTop = '8px';
-                            line3.style.color = '#10b981';
-                            line3.textContent = '🛠️ الوسائل المطلوبة: ' + lMeta.resourcesText;
-                            flowEl.appendChild(line3);
+                            var resDiv = document.createElement('div');
+                            resDiv.className = 'prep-card-resources';
+                            resDiv.textContent = 'الوسائل المطلوبة: ' + lMeta.resourcesText;
+                            flowEl.appendChild(resDiv);
                         }
 
-                        if (lPhases && lPhases.length > 0) {
-                            var previewGoal = lPhases.length > 1 ? lPhases[1] : lPhases[0];
-                            var line4 = document.createElement('div');
-                            line4.style.marginTop = '8px';
-                            line4.style.fontSize = '0.82em';
-                            line4.style.opacity = '0.85';
-                            line4.textContent = '🎯 أول هدف: ' + (previewGoal.fullGoal || previewGoal.title);
-                            flowEl.appendChild(line4);
+                        var firstGoalText = '';
+                        for (var fg = 0; fg < lPhases.length; fg++) {
+                            var cand = lPhases[fg].fullGoal || lPhases[fg].title || '';
+                            if (cand.indexOf('الهدف') !== -1) {
+                                firstGoalText = cand;
+                                break;
+                            }
+                        }
+                        if (!firstGoalText && lPhases.length > 0) {
+                            firstGoalText = lPhases[0].fullGoal || lPhases[0].title || '';
+                        }
+                        if (firstGoalText) {
+                            var fgDiv = document.createElement('div');
+                            fgDiv.className = 'prep-card-firstgoal';
+                            fgDiv.textContent = 'أول هدف: ' + firstGoalText;
+                            flowEl.appendChild(fgDiv);
                         }
                     } else {
-                        var emptyLine = document.createElement('div');
-                        emptyLine.textContent = 'لا توجد دروس قادمة مجدولة حالياً في المستودع.';
-                        flowEl.appendChild(emptyLine);
+                        var noLessonDiv = document.createElement('div');
+                        noLessonDiv.className = 'prep-card-firstgoal';
+                        noLessonDiv.style.borderTop = 'none';
+                        noLessonDiv.textContent = 'لا يوجد درس محقون لهذه الحصة؛ سيعمل المؤقت بالخطة القياسية.';
+                        flowEl.appendChild(noLessonDiv);
                     }
                     flowEl.classList.remove('hidden');
                 }
                 if (evalEl) evalEl.classList.add('hidden');
-                if (nextBarEl) {
-                    nextBarEl.innerHTML = '<strong>موعد البداية التلقائي:</strong> ' + (nxt.isToday ? 'اليوم' : nxt.dayLabel) + ' — الساعة ' + nxt.startTime;
-                    nextBarEl.classList.remove('hidden');
-                }
+                /* إخفاء الشريط الرمادي السفلي في وضع الاستعداد لمنع تكرار الموعد 3 مرات */
+                if (nextBarEl) nextBarEl.classList.add('hidden');
                 return;
             }
 
-            if (!lessonPhases || !lessonPhases[activePhaseIdx]) return;
             var phase = lessonPhases[activePhaseIdx];
 
             if (!isFocusNow && (activePrepLessonIndex < 0 || (!phase.fullGoal && !phase.flow && !phase.eval))) {
@@ -4217,39 +4136,40 @@
 
             card.classList.remove('hidden');
 
-            var goalStr = (isFocusNow ? '' : '🎯 ') + (phase.fullGoal || phase.title) + ' (' + phase.minutes + ' د)';
-            var flowStr = phase.flow || '';
-            var evalStr = phase.eval || '';
-
-            /* تقليص ذكي تلقائي للخط إذا كان محتوى المرحلة طويلاً لمنع القصّ في وضع الخط الضخم */
-            var totalChars = goalStr.length + flowStr.length + evalStr.length;
-            if (isFocusNow && totalChars > 220) {
-                card.classList.add('long-text-compact');
-            } else {
-                card.classList.remove('long-text-compact');
-            }
-
             if (goalEl) {
-                goalEl.textContent = goalStr;
+                goalEl.textContent = (phase.fullGoal || phase.title) + ' (' + phase.minutes + ' د)';
             }
             if (flowEl) {
-                if (flowStr) {
+                if (phase.flow) {
                     if (isFocusNow) {
-                        flowEl.innerHTML = '<div style="font-size:0.65em; font-weight:800; color:#7dd3fc; margin-bottom:4px;">سير الدرس والأنشطة:</div><div>' + flowStr + '</div>';
+                        flowEl.innerHTML = '';
+                        var lblDiv = document.createElement('div');
+                        lblDiv.className = 'flow-section-label';
+                        lblDiv.textContent = 'سير الدرس والأنشطة:';
+                        var bodyDiv = document.createElement('div');
+                        bodyDiv.textContent = phase.flow;
+                        flowEl.appendChild(lblDiv);
+                        flowEl.appendChild(bodyDiv);
                     } else {
-                        flowEl.textContent = '🛠️ سير الدرس والأنشطة: ' + flowStr;
+                        flowEl.textContent = 'سير الدرس والأنشطة: ' + phase.flow;
                     }
                     flowEl.classList.remove('hidden');
                 } else if (isFocusNow) {
-                    flowEl.innerHTML = '<div style="font-size:0.65em; font-weight:800; color:#7dd3fc; margin-bottom:4px;">سير الدرس والأنشطة:</div><div>اضغط زر «الإعدادات» في الأعلى لحقن ملف JSON من دفتر التحضير، أو اضغط «بدء» لتشغيل المؤقت مباشرة.</div>';
-                    flowEl.classList.remove('hidden');
+                    flowEl.innerHTML = '';
+                    var lblDiv2 = document.createElement('div');
+                    lblDiv2.className = 'flow-section-label';
+                    lblDiv2.textContent = 'سير الدرس والأنشطة:';
+                    var bodyDiv2 = document.createElement('div');
+                    bodyDiv2.textContent = 'اضغط «الإعدادات» لحقن ملف التحضير، أو اضغط «بدء» لتشغيل المؤقت مباشرة.';
+                    flowEl.appendChild(lblDiv2);
+                    flowEl.appendChild(bodyDiv2);
                 } else {
                     flowEl.classList.add('hidden');
                 }
             }
             if (evalEl) {
-                if (evalStr) {
-                    evalEl.textContent = (isFocusNow ? 'التقويم المرحلي: ' : '❓ التقويم المرحلي: ') + evalStr;
+                if (phase.eval) {
+                    evalEl.textContent = 'التقويم المرحلي: ' + phase.eval;
                     evalEl.classList.remove('hidden');
                 } else {
                     evalEl.classList.add('hidden');
@@ -4260,7 +4180,11 @@
                     if (activePhaseIdx + 1 < lessonPhases.length) {
                         var nextPh = lessonPhases[activePhaseIdx + 1];
                         var nextName = nextPh.fullGoal || nextPh.title;
-                        nextBarEl.innerHTML = '<strong>التالي:</strong> ' + nextName + ' (' + nextPh.minutes + ' د)';
+                        nextBarEl.innerHTML = '';
+                        var st = document.createElement('strong');
+                        st.textContent = 'التالي: ';
+                        nextBarEl.appendChild(st);
+                        nextBarEl.appendChild(document.createTextNode(nextName + ' (' + nextPh.minutes + ' د)'));
                     } else {
                         nextBarEl.innerHTML = '<strong>المرحلة الأخيرة في الحصة</strong>';
                     }
@@ -4270,7 +4194,6 @@
                 }
             }
         }
-
 
         function jumpToPhaseManual(phaseIdx) {
             if (!lessonPhases || phaseIdx < 0 || phaseIdx >= lessonPhases.length) return;
@@ -4488,7 +4411,7 @@
                 if (item.completionStatus === 'done') {
                     statusBadgeHtml = '<span class="status-badge-done">✅ أُنجز</span>';
                 } else if (item.completionStatus === 'partial') {
-                    statusBadgeHtml = '<span class="status-badge-partial">📌 ' + cleanNotebookText(item.stoppedAtPhase || 'توقف مرحلي') + '</span>';
+                    statusBadgeHtml = '<span class="status-badge-partial">📌 ' + (item.stoppedAtPhase || 'توقف مرحلي') + '</span>';
                 }
                 var noteSubHtml = item.teacherNote ? ('<div style="font-size:0.66rem; color:#94a3b8; margin-top:2px;">📝 ' + cleanNotebookText(item.teacherNote) + '</div>') : '';
 
@@ -4534,7 +4457,6 @@
             savePrepStateToStorage();
             syncAssistantDropdownUI();
             renderWeekMatrixAndRepoList();
-            runScheduleAudit();
         }
 
         function updateLessonSlotAssignment(lessonIdx, newDayVal, newPeriodVal) {
@@ -4550,7 +4472,6 @@
             savePrepStateToStorage();
             syncAssistantDropdownUI();
             renderWeekMatrixAndRepoList();
-            runScheduleAudit();
         }
 
         function deleteLessonFromRepo(idx) {
@@ -4582,14 +4503,12 @@
             }
         }
 
-
-        /* =========================================================
-           دالة موحّدة لتنظيف وقراءة حزم JSON (بدلاً من تكرار الكود)
-           ========================================================= */
-        function extractCleanJsonPayload(rawStr) {
+        function processRawJsonStringForInjection(rawStr, mode, inferredSubjectFromFilename) {
             if (!rawStr || !rawStr.trim()) {
-                return { ok: false, error: 'empty' };
+                showToast('⚠️ الكود فارغ! الصق كود التحضير JSON أو اختر ملفاً أولاً');
+                return;
             }
+
             var raw = rawStr.trim();
             var firstBrace = raw.indexOf('{');
             var firstBracket = raw.indexOf('[');
@@ -4605,51 +4524,9 @@
 
             try {
                 var parsed = JSON.parse(cleanJson);
-                var isSnapshot = !!(parsed && typeof parsed === 'object' && !Array.isArray(parsed) && parsed.importedPrepLessons_v1);
-                if (isSnapshot) {
-                    return { ok: true, isSnapshot: true, parsed: parsed, incomingList: [], fileLevelSubject: '' };
-                }
 
-                var incomingList = [];
-                var fileLevelSubject = '';
-                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-                    fileLevelSubject = getVal(parsed.sourceFileName, '') || getVal(parsed.notebookTitle, '') || getVal(parsed.subject, '');
-                    if (Array.isArray(parsed.lessons)) incomingList = parsed.lessons;
-                    else if (Array.isArray(parsed.sheets)) incomingList = parsed.sheets;
-                    else if (Array.isArray(parsed.data)) incomingList = parsed.data;
-                    else incomingList = [parsed];
-                } else if (Array.isArray(parsed)) {
-                    incomingList = parsed;
-                }
-
-                if (incomingList.length === 0 || (!incomingList[0].goals && !incomingList[0].title && !incomingList[0].w_detail)) {
-                    return { ok: false, error: 'invalid_format' };
-                }
-
-                return {
-                    ok: true,
-                    isSnapshot: false,
-                    parsed: parsed,
-                    incomingList: incomingList,
-                    fileLevelSubject: fileLevelSubject
-                };
-            } catch (e) {
-                return { ok: false, error: 'parse_error' };
-            }
-        }
-
-        function processRawJsonStringForInjection(rawStr, mode, inferredSubjectFromFilename) {
-            var ext = extractCleanJsonPayload(rawStr);
-            if (!ext.ok) {
-                if (ext.error === 'empty') showToast('⚠️ الكود فارغ! الصق كود التحضير JSON أو اختر ملفاً أولاً');
-                else if (ext.error === 'invalid_format') showToast('⚠️ تنسيق ملف JSON غير مطابق لدفتر التحضير');
-                else showToast('❌ خطأ في قراءة كود JSON، تأكد من نسخ الكود كاملاً من دفتر التحضير');
-                return;
-            }
-
-            try {
-                if (ext.isSnapshot) {
-                    if (applyFullSnapshotToApp(ext.parsed, true)) {
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && parsed.importedPrepLessons_v1) {
+                    if (applyFullSnapshotToApp(parsed, true)) {
                         var box = document.getElementById('prepJsonTextarea');
                         if (box) box.value = '';
                         switchPrepModalTab('matrix');
@@ -4657,8 +4534,27 @@
                     }
                 }
 
-                var incomingList = ext.incomingList;
-                var fileLevelSubject = ext.fileLevelSubject;
+                var incomingList = [];
+                var fileLevelSubject = '';
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                    fileLevelSubject = getVal(parsed.sourceFileName, '') || getVal(parsed.notebookTitle, '') || getVal(parsed.subject, '');
+                    if (Array.isArray(parsed.lessons)) {
+                        incomingList = parsed.lessons;
+                    } else if (Array.isArray(parsed.sheets)) {
+                        incomingList = parsed.sheets;
+                    } else if (Array.isArray(parsed.data)) {
+                        incomingList = parsed.data;
+                    } else {
+                        incomingList = [parsed];
+                    }
+                } else if (Array.isArray(parsed)) {
+                    incomingList = parsed;
+                }
+
+                if (incomingList.length === 0 || (!incomingList[0].goals && !incomingList[0].title && !incomingList[0].w_detail)) {
+                    showToast('⚠️ تنسيق ملف JSON غير مطابق لدفتر التحضير');
+                    return;
+                }
 
                 var defDaySelect = document.getElementById('injectDefaultDaySelect') ? document.getElementById('injectDefaultDaySelect').value : 'auto';
                 var explicitDay = defDaySelect !== 'auto' ? parseInt(defDaySelect, 10) : null;
@@ -4839,38 +4735,12 @@
         /* =========================================================
            التحكم في المؤقت
            ========================================================= */
-        var manualOverridePeriodIdx = -2;
-        var lastFinishedLessonIndex = -1;
-
-        function syncManualOverridePillUI() {
-            var btn = document.getElementById('manualOverrideResumeBtn');
-            if (!btn) return;
-            if (autoScheduleEnabled && manualOverrideActive) {
-                btn.classList.remove('hidden');
-                btn.style.display = 'inline-flex';
-            } else {
-                btn.classList.add('hidden');
-                btn.style.display = '';
-            }
-        }
-
-        function resumeAutoScheduleFromManual() {
-            manualOverrideActive = false;
-            manualOverridePeriodIdx = -2;
-            currentAutoPeriodIndex = -1;
-            syncManualOverridePillUI();
-            checkRealTimeScheduleTick();
-            showToast('🟢 تمت العودة للمزامنة التلقائية مع جدول الحصص');
-        }
-
         function toggleTimer() {
             initAudioContext();
             enableKeepAwakeSystem();
 
             if (autoScheduleEnabled) {
                 manualOverrideActive = true;
-                manualOverridePeriodIdx = currentAutoPeriodIndex;
-                syncManualOverridePillUI();
             }
 
             if (isRunning) {
@@ -4925,8 +4795,6 @@
         function resetTimer() {
             pauseTimer();
             manualOverrideActive = false;
-            manualOverridePeriodIdx = -2;
-            syncManualOverridePillUI();
             runtimePhaseBounds = null;
             remainingSeconds = totalSeconds;
             warned5Min = false;
@@ -5084,8 +4952,7 @@
             var modalClockEl = document.getElementById('modalLiveClock');
             if (modalClockEl) modalClockEl.textContent = clockStr;
 
-            syncManualOverridePillUI();
-            if (!autoScheduleEnabled) return;
+            if (!autoScheduleEnabled || manualOverrideActive) return;
 
             var nowSec = getNowSecondsOfDay();
             var matchedPeriodIdx = -1;
@@ -5113,18 +4980,6 @@
                 }
             }
 
-            /* استعادة الوضع التلقائي تلقائياً عند دخول وقت حصة جديدة بعد إيقاف يدوي مؤقت */
-            if (manualOverrideActive) {
-                if (matchedPeriodIdx !== -1 && matchedPeriodIdx !== manualOverridePeriodIdx) {
-                    manualOverrideActive = false;
-                    manualOverridePeriodIdx = -2;
-                    currentAutoPeriodIndex = -1;
-                    syncManualOverridePillUI();
-                } else {
-                    return;
-                }
-            }
-
             var modalStatusEl = document.getElementById('modalScheduleStatusText');
 
             if (matchedPeriodIdx !== -1) {
@@ -5143,41 +4998,34 @@
                         var breakMins = Math.max(1, Math.round(periodDurationSec / 60));
                         lessonPhases = [{ title: activePeriod.name, fullGoal: activePeriod.name, minutes: breakMins }];
                         runtimePhaseBounds = null;
-                        activePrepLessonIndex = -1;
-                        currentBreakOrWaitNextInfo = findNextUpcomingClassInfo(matchedPeriodIdx, nowSec);
-                        if (currentBreakOrWaitNextInfo) currentBreakOrWaitNextInfo.standbyReason = 'break';
+                        currentBreakOrWaitNextInfo = findNextUpcomingClassInfo(matchedPeriodIdx, true);
                         renderPhasesStructure();
-                        syncAssistantDropdownUI();
                         playGentleChime('phase');
                         showToast('☕ بدأت الآن: ' + activePeriod.name + ' (' + activePeriod.start + ' - ' + activePeriod.end + ')');
                     } else {
+                        currentBreakOrWaitNextInfo = null;
                         var todayDayIdx = new Date().getDay();
                         var todayISO = getTodayISODate();
                         var autoMatchedLessonIdx = findLessonIndexByDayAndPeriod(todayDayIdx, actualPeriodNum, todayISO, activeTermId, 'ALL');
 
                         if (autoMatchedLessonIdx !== -1 && importedPrepLessons[autoMatchedLessonIdx]) {
-                            currentBreakOrWaitNextInfo = null;
                             activePrepLessonIndex = autoMatchedLessonIdx;
                             var generatedPhases = convertPrepObjectToPhases(importedPrepLessons[autoMatchedLessonIdx]);
                             if (generatedPhases.length > 0) {
                                 lessonPhases = generatedPhases;
-                                runtimePhaseBounds = null;
                                 renderPhasesStructure();
                                 syncAssistantDropdownUI();
                             }
-                            playGentleChime('phase');
-                            showToast('🔔 بدأت تلقائياً: ' + activePeriod.name + ' (' + activePeriod.start + ' - ' + activePeriod.end + ')');
                         } else {
-                            /* حصة فراغ للمعلم: لا نعرض درساً قديماً منتهياً، بل نعرض الحصة الفعلية القادمة مباشرة! */
                             var targetMins = Math.max(5, Math.round(periodDurationSec / 60));
-                            lessonPhases = [{ title: activePeriod.name + ' (فراغ)', fullGoal: activePeriod.name + ' (حصة فراغ)', minutes: targetMins }];
-                            runtimePhaseBounds = null;
-                            activePrepLessonIndex = -1;
-                            currentBreakOrWaitNextInfo = findNextUpcomingClassInfo(matchedPeriodIdx, nowSec);
-                            if (currentBreakOrWaitNextInfo) currentBreakOrWaitNextInfo.standbyReason = 'free_period';
+                            var stratKey = (currentStrategyKey && PHASE_TEMPLATES[currentStrategyKey]) ? currentStrategyKey : 'standard';
+                            lessonPhases = scaleTemplateToTotalMinutes(PHASE_TEMPLATES[stratKey], targetMins);
                             renderPhasesStructure();
-                            syncAssistantDropdownUI();
+                            document.getElementById('lessonAssistantCard').classList.add('hidden');
                         }
+
+                        playGentleChime('phase');
+                        showToast('🔔 بدأت تلقائياً: ' + activePeriod.name + ' (' + activePeriod.start + ' - ' + activePeriod.end + ')');
                     }
                 }
 
@@ -5190,19 +5038,16 @@
                 document.getElementById('playIcon').classList.add('hidden');
                 document.getElementById('pauseIcon').classList.remove('hidden');
                 document.getElementById('startPauseText').textContent = 'إيقاف مؤقت';
-
-                var isFreeSlotNow = (!isBreakSlot && currentBreakOrWaitNextInfo && currentBreakOrWaitNextInfo.standbyReason === 'free_period');
-                if (isBreakSlot) {
-                    document.getElementById('statusLabel').textContent = '☕ ' + activePeriod.name + ' (' + activePeriod.start + ' - ' + activePeriod.end + ')';
-                } else if (isFreeSlotNow) {
-                    document.getElementById('statusLabel').textContent = '🛋️ ' + activePeriod.name + ' (حصة فراغ • ' + activePeriod.start + ' - ' + activePeriod.end + ')';
-                } else {
-                    document.getElementById('statusLabel').textContent = '🟢 ' + activePeriod.name + ' جارية تلقائياً (' + activePeriod.start + ' - ' + activePeriod.end + ')';
+                var statusLblNode = document.getElementById('statusLabel');
+                if (statusLblNode) {
+                    statusLblNode.innerHTML = isBreakSlot
+                        ? (activePeriod.name + '<br><span class="tabular-nums">' + activePeriod.start + ' - ' + activePeriod.end + '</span>')
+                        : (activePeriod.name + '<br><span class="tabular-nums">' + activePeriod.start + ' - ' + activePeriod.end + '</span>');
                 }
 
                 if (modalStatusEl) {
-                    modalStatusEl.textContent = 'جارية الآن: ' + activePeriod.name + (isFreeSlotNow ? ' (فراغ)' : '');
-                    modalStatusEl.style.color = (isBreakSlot || isFreeSlotNow) ? '#fcd34d' : '#10b981';
+                    modalStatusEl.textContent = 'جارية الآن: ' + activePeriod.name;
+                    modalStatusEl.style.color = isBreakSlot ? '#fcd34d' : '#10b981';
                 }
 
                 updateUI();
@@ -5210,12 +5055,8 @@
 
                 if (periodRemainingSec <= 1 && !finishedAlerted) {
                     finishedAlerted = true;
-                    var hasDocLesson = (!isBreakSlot && !isFreeSlotNow && activePrepLessonIndex >= 0);
-                    if (hasDocLesson) {
-                        lastFinishedLessonIndex = activePrepLessonIndex;
-                    }
                     playGentleChime('finish');
-                    showToast('🏁 انتهى زمن ' + activePeriod.name + ' (' + activePeriod.end + ')', hasDocLesson);
+                    showToast('انتهى زمن ' + activePeriod.name + ' (' + activePeriod.end + ')', activePrepLessonIndex >= 0);
                 }
             } else {
                 if (currentAutoPeriodIndex !== -1) {
@@ -5223,61 +5064,54 @@
                     pauseTimer();
                 }
 
-                /* خارج أوقات الحصص (قبل الدوام، بين حصتين، بعد انتهاء الدوام، أو عطلة نهاية الأسبوع):
-                   تُخفى الحصص المنتهية تلقائياً وتظهر الحصة الفعلية القادمة مباشرة بحالة الاستعداد! */
-                var nextActual = findNextUpcomingClassInfo(-1, nowSec);
-                if (nextActual) {
-                    nextActual.standbyReason = (nextPeriodIdx !== -1) ? 'waiting' : 'after_school';
-                    currentBreakOrWaitNextInfo = nextActual;
-
-                    if (activePrepLessonIndex >= 0 && importedPrepLessons[activePrepLessonIndex] && isPastArchiveLesson(importedPrepLessons[activePrepLessonIndex], getTodayISODate())) {
-                        activePrepLessonIndex = -1;
+                if (!isRunning && !manualOverrideActive) {
+                    var nextInfoObj = null;
+                    if (nextPeriodIdx !== -1 && (new Date().getDay() >= 0 && new Date().getDay() <= 4)) {
+                        nextInfoObj = findNextUpcomingClassInfo(nextPeriodIdx - 1, true);
+                    } else {
+                        nextInfoObj = findNextUpcomingClassInfo(null, true);
                     }
 
-                    if (!isRunning) {
-                        if (nextActual.lesson) {
-                            var nxtPhases = convertPrepObjectToPhases(nextActual.lesson);
-                            if (nxtPhases.length > 0 && (!lessonPhases || lessonPhases.length === 0 || (lessonPhases[0] && lessonPhases[0].title !== nxtPhases[0].title))) {
-                                lessonPhases = nxtPhases;
+                    currentBreakOrWaitNextInfo = nextInfoObj;
+
+                    var statusNode2 = document.getElementById('statusLabel');
+                    if (nextInfoObj) {
+                        /* نص مختصر وأنيق داخل الدائرة الخضراء (لا يتجاوز حدودها ولا يكرر التاريخ الكامل) */
+                        if (statusNode2) {
+                            statusNode2.innerHTML = 'الحصة القادمة<br><span class="tabular-nums" style="font-weight:900;">' + nextInfoObj.startTime + '</span>';
+                        }
+                        if (modalStatusEl) {
+                            modalStatusEl.textContent = 'القادمة: ' + nextInfoObj.periodName + ' (' + nextInfoObj.startTime + ')';
+                            modalStatusEl.style.color = '#fcd34d';
+                        }
+                        /* تهيئة مراحل الدرس القادم تلقائياً للمعاينة إذا تغير الدرس القادم */
+                        if (nextInfoObj.lesson && nextInfoObj.lessonIdx >= 0 && activePrepLessonIndex !== nextInfoObj.lessonIdx) {
+                            activePrepLessonIndex = nextInfoObj.lessonIdx;
+                            var previewPhases = convertPrepObjectToPhases(nextInfoObj.lesson);
+                            if (previewPhases.length > 0) {
+                                lessonPhases = previewPhases;
                                 runtimePhaseBounds = null;
                                 var sumM = 0;
-                                for (var sm = 0; sm < nxtPhases.length; sm++) sumM += (parseInt(nxtPhases[sm].minutes, 10) || 0);
-                                totalSeconds = (sumM > 0 ? sumM : 40) * 60;
-                                remainingSeconds = totalSeconds;
+                                for (var sm = 0; sm < lessonPhases.length; sm++) sumM += lessonPhases[sm].minutes;
+                                if (sumM > 0) {
+                                    totalSeconds = sumM * 60;
+                                    remainingSeconds = totalSeconds;
+                                }
                                 renderPhasesStructure();
+                                syncAssistantDropdownUI();
                             }
                         }
-
-                        var waitLabel = nextActual.isToday
-                            ? ('⏳ الحصة القادمة اليوم: ' + nextActual.periodName + ' الساعة ' + nextActual.startTime)
-                            : ('📅 الحصة القادمة (' + nextActual.dayLabel + '): ' + nextActual.periodName + ' الساعة ' + nextActual.startTime);
-                        document.getElementById('statusLabel').textContent = waitLabel;
+                    } else {
+                        if (statusNode2) statusNode2.textContent = 'الوقت المتبقي للحصة';
                         if (modalStatusEl) {
-                            modalStatusEl.textContent = waitLabel;
-                            modalStatusEl.style.color = '#fcd34d';
+                            modalStatusEl.textContent = 'خارج أوقات الدوام المجدولة';
+                            modalStatusEl.style.color = '#94a3b8';
                         }
-                        updateUI();
-                    }
-                } else if (!isRunning) {
-                    currentBreakOrWaitNextInfo = null;
-                    if (nextPeriodIdx !== -1) {
-                        var nextP = bellSchedule[nextPeriodIdx];
-                        var waitMins = Math.ceil(minWaitSec / 60);
-                        document.getElementById('statusLabel').textContent = '⏳ في انتظار ' + nextP.name + ' عند الساعة ' + nextP.start + ' (بعد ' + waitMins + ' د)';
-                        if (modalStatusEl) {
-                            modalStatusEl.textContent = 'الفترة القادمة: ' + nextP.name + ' (' + nextP.start + ')';
-                            modalStatusEl.style.color = '#fcd34d';
-                        }
-                    } else if (modalStatusEl) {
-                        document.getElementById('statusLabel').textContent = 'خارج أوقات الدوام المجدولة';
-                        modalStatusEl.textContent = 'خارج أوقات الدوام المجدولة';
-                        modalStatusEl.style.color = '#94a3b8';
                     }
                     updateUI();
                 }
             }
         }
-
 
         function openScheduleModal() {
             tempEditingSchedule = JSON.parse(JSON.stringify(bellSchedule));
@@ -5540,6 +5374,9 @@
                         playOscillatorNote('square', seq[k], now + (k * 0.13), 0.12, 0.2 * vol);
                     }
                 }
+            } else if (eventType === 'mini_done') {
+                playOscillatorNote('sine', 880, now, 0.16, 0.45 * vol);
+                playOscillatorNote('sine', 1318.5, now + 0.14, 0.28, 0.5 * vol);
             } else {
                 if (eventType === 'phase') {
                     playOscillatorNote('sine', 587.33, now, 0.45, 0.18 * vol);
@@ -5669,7 +5506,6 @@
             document.getElementById('appBody').classList.add('alarm-glow');
             if (!finishedAlerted) {
                 finishedAlerted = true;
-                if (activePrepLessonIndex >= 0) lastFinishedLessonIndex = activePrepLessonIndex;
                 playGentleChime('finish');
                 showToast('🏁 انتهى وقت الحصة الدراسية! يعطيك العافية', activePrepLessonIndex >= 0);
             }
@@ -5918,7 +5754,6 @@
 
         function savePhasesAndSyncTimer() {
             lessonPhases = JSON.parse(JSON.stringify(tempEditingPhases));
-            runtimePhaseBounds = null;
             var sum = 0;
             for (var i = 0; i < lessonPhases.length; i++) {
                 sum += (parseInt(lessonPhases[i].minutes, 10) || 1);
@@ -5933,7 +5768,6 @@
 
         function savePhasesKeepTimer() {
             lessonPhases = JSON.parse(JSON.stringify(tempEditingPhases));
-            runtimePhaseBounds = null;
             savePhasesToStorage();
             syncStrategySelectorUI();
             renderPhasesStructure();
@@ -6176,6 +6010,7 @@
                 if (focusPhaseTimeEl) {
                     focusPhaseTimeEl.textContent = formatMMSS(phaseLeftSec);
                 }
+
                 var focusTimerCard = document.getElementById('focusPhaseTimerCard');
                 if (focusTimerCard) {
                     focusTimerCard.classList.remove('phase-warn');
@@ -6186,6 +6021,7 @@
                         focusTimerCard.classList.add('phase-warn');
                     }
                 }
+
                 var prevPhaseBtn = document.getElementById('focusPrevPhaseBtn');
                 var nextPhaseBtn = document.getElementById('focusNextPhaseBtn');
                 if (prevPhaseBtn) prevPhaseBtn.disabled = (activeIdx <= 0);
@@ -6202,22 +6038,40 @@
                     focusStatusLine.textContent = statusLblEl.textContent;
                 }
 
-                var focusHdrTitle = document.getElementById('focusHeaderLessonTitle');
-                if (focusHdrTitle) {
+                /* 5. تمييز واضح بين وقت الاستعداد ووقت الحصة الفعلي */
+                var phaseTimerLblEl = document.getElementById('focusPhaseTimerLbl');
+                if (phaseTimerLblEl) {
+                    var activeSlotIsBreak = (currentAutoPeriodIndex !== -1 && bellSchedule[currentAutoPeriodIndex] && resolveScheduleItemPeriodNum(bellSchedule[currentAutoPeriodIndex], currentAutoPeriodIndex) === 0);
+                    if (isRunning && activeSlotIsBreak) {
+                        phaseTimerLblEl.textContent = 'متبقي للفرصة';
+                    } else if (isRunning) {
+                        phaseTimerLblEl.textContent = 'متبقي للمرحلة الحالية';
+                    } else if (currentBreakOrWaitNextInfo || remainingSeconds === totalSeconds) {
+                        phaseTimerLblEl.textContent = (activeIdx === 0) ? 'مدة المرحلة الأولى' : 'مدة المرحلة المعروضة';
+                    } else {
+                        phaseTimerLblEl.textContent = 'متبقي للمرحلة الحالية';
+                    }
+                }
+
+                var focusHdrTextEl = document.getElementById('focusHeaderLessonText');
+                if (focusHdrTextEl) {
+                    var newHdrText = 'مؤقت الحصة الدراسية الذكي';
                     if (currentBreakOrWaitNextInfo && currentBreakOrWaitNextInfo.lesson) {
-                        var nxtL = currentBreakOrWaitNextInfo.lesson;
-                        var nSubj = getVal(nxtL.subject, '');
-                        var nTitle = getVal(nxtL.title, '');
-                        focusHdrTitle.textContent = 'القادم: ' + (nSubj ? nSubj + ' • ' : '') + nTitle + ' (ح' + currentBreakOrWaitNextInfo.periodNum + ')';
+                        var nL = currentBreakOrWaitNextInfo.lesson;
+                        var nS = getVal(nL.subject, '');
+                        var nT = getVal(nL.title, '');
+                        newHdrText = 'القادم: ' + (nS ? nS + ' • ' : '') + nT;
                     } else if (activePrepLessonIndex >= 0 && importedPrepLessons && importedPrepLessons[activePrepLessonIndex]) {
                         var cp = importedPrepLessons[activePrepLessonIndex];
                         var sT = getVal(cp.subject, '');
                         var tT = getVal(cp.title, '');
                         var pN = cp.periodNum || getVal(cp.period, '');
-                        focusHdrTitle.textContent = (sT ? sT + ' • ' : '') + tT + (pN ? ' (ح' + pN + ')' : '');
-                    } else {
-                        focusHdrTitle.textContent = 'مؤقت الحصة الدراسية الذكي';
+                        newHdrText = (sT ? sT + ' • ' : '') + tT + (pN ? ' (ح' + pN + ')' : '');
                     }
+                    if (focusHdrTextEl.textContent !== newHdrText) {
+                        focusHdrTextEl.textContent = newHdrText;
+                    }
+                    syncFocusHeaderMarquee();
                 }
 
                 var focusPauseBtn = document.getElementById('focusHeaderPauseBtn');
@@ -6275,21 +6129,10 @@
                 activePrepLessonIndex = Math.max(0, importedPrepLessons.length - 1);
             }
 
-            /* تخطي أي حصة منتهية تلقائياً عند فتح التطبيق لكي تظهر الحصة الفعلية القادمة مباشرة */
-            if (activePrepLessonIndex >= 0 && importedPrepLessons && importedPrepLessons[activePrepLessonIndex]) {
-                if (isPastArchiveLesson(importedPrepLessons[activePrepLessonIndex], getTodayISODate())) {
-                    activePrepLessonIndex = -1;
-                }
-            }
-
             if (activePrepLessonIndex >= 0 && importedPrepLessons && importedPrepLessons[activePrepLessonIndex]) {
                 applyImportedLessonByIndex(activePrepLessonIndex, true, false);
             } else {
-                var upcomingOnBoot = findNextUpcomingClassInfo(-1, getNowSecondsOfDay());
-                if (upcomingOnBoot) {
-                    upcomingOnBoot.standbyReason = 'waiting';
-                    currentBreakOrWaitNextInfo = upcomingOnBoot;
-                }
+                document.getElementById('lessonAssistantCard').classList.add('hidden');
                 syncStrategySelectorUI();
                 renderPhasesStructure();
                 updateUI();
@@ -6301,8 +6144,6 @@
             applyThemeMode(getSavedThemeMode(), true);
             applyFocusFontScale(getSavedFocusFontScale(), true);
             initIosAutoLockTipUI();
-            renderNotesBackupReminderUI();
-            syncManualOverridePillUI();
             initFocusSwipeNavigation();
             runScheduleAudit();
             syncSoundModalUI();
@@ -6349,47 +6190,32 @@
 
         
         /* =========================================================
-           محرك الدفعة الأولى v8.1 (الميزات 1 إلى 6 — ES5 متوافق 100% مع iOS 12 Safari)
-           1. مطابقة تعدد الشعب   2. المزامنة التفاضلية بـ SHA   3. كاشف التعارض والدقائق
-           4. NoSleep لـ iOS 12   5. شريط المرحلة القادمة      6. التنقل والسحب وترحيل الوقت
+           حزمة محركات الإصدار v8.0 (متوافق 100% مع iOS 12 Safari - ES5)
+           1. مطابقة متعددة الشعب   2. مزامنة تفاضلية بـ SHA   3. كاشف التعارض والدقائق
+           4. NoSleep MP4 لـ iOS 12  5-6. تنقل المراحل والسحب وترحيل الوقت
+           8. المؤقت الفرعي   9. بطاقة الحصة القادمة   10. اليوم والغد
+           11. توثيق أين توقفنا   12. الوضع النهاري وحجم الخط
            ========================================================= */
 
         var APP_VERSION_LABEL = 'v8.3';
         var LAST_LESSONS_SYNC_KEY = 'lastLessonsUpdatedAt_v1';
         var GITHUB_SHA_MAP_KEY = 'githubLessonsShaMap_v1';
+        var THEME_MODE_KEY = 'timerThemeMode_v1';
+        var FONT_SCALE_KEY = 'timerFocusFontScale_v1';
         var AUTOLOCK_TIP_KEY = 'noSleepTipDismissed_v1';
 
         var runtimePhaseBounds = null;
         var currentActivePhaseIdxGlobal = 0;
+        var currentBreakOrWaitNextInfo = null;
         var lastAuditIssuesList = [];
 
-        /* --- 1. حماية الأرشيف (الأيام السابقة + حصص اليوم المنتهي وقتها فعلياً) --- */
-        function getPeriodEndSecondsFromSchedule(periodNum) {
-            if (bellSchedule && Array.isArray(bellSchedule)) {
-                for (var i = 0; i < bellSchedule.length; i++) {
-                    if (resolveScheduleItemPeriodNum(bellSchedule[i], i) === periodNum) {
-                        var endS = parseTimeStrToSeconds(bellSchedule[i].end);
-                        if (endS > 0) return endS;
-                    }
-                }
-            }
-            return 0;
-        }
-
+        /* --- 1. حماية الأرشيف ومطابقة تعدد الشعب (المادة + العنوان + الصف + الشعبة / التاريخ + الحصة) --- */
         function isPastArchiveLesson(lessonObj, todayISO) {
             if (!lessonObj) return false;
             var refToday = todayISO || getTodayISODate();
             var dtStr = lessonObj.isoDate || extractISODateString(getVal(lessonObj.date, ''));
-            if (!dtStr) return false;
-            if (dtStr < refToday) {
+            if (dtStr && dtStr < refToday) {
                 return true;
-            }
-            if (dtStr === refToday) {
-                var pNum = lessonObj.periodNum || normalizePeriodNumber(getVal(lessonObj.period, ''), 1);
-                var endSec = getPeriodEndSecondsFromSchedule(pNum);
-                if (endSec > 0 && getNowSecondsOfDay() >= endSec) {
-                    return true;
-                }
             }
             return false;
         }
@@ -6432,9 +6258,10 @@
                 cleanIncoming.push(inc);
             }
 
-            var oldKeysMap = {};
+            /* حفظ الملاحظات وحالة الإنجاز السابقة قبل التحديث حتى لا تضيع مع المزامنة */
             var preservedNotesByExact = {};
             var preservedNotesBySec = {};
+            var oldFutureScopeCount = 0;
             var remaining = [];
 
             for (var r = 0; r < importedPrepLessons.length; r++) {
@@ -6452,33 +6279,32 @@
                 }
 
                 if (belongsToScope) {
-                    var eKey = buildLessonIdentityKey(existing);
-                    var sKey = buildLessonSectionKey(existing);
-                    oldKeysMap[eKey] = true;
-                    oldKeysMap[sKey] = true;
+                    oldFutureScopeCount++;
                     if (existing.completionStatus || existing.teacherNote || existing.stoppedAtPhase) {
-                        var noteObj = {
+                        var notePayload = {
                             completionStatus: existing.completionStatus || '',
                             stoppedAtPhase: existing.stoppedAtPhase || '',
                             teacherNote: existing.teacherNote || ''
                         };
-                        preservedNotesByExact[eKey] = noteObj;
-                        preservedNotesBySec[sKey] = noteObj;
+                        preservedNotesByExact[buildLessonIdentityKey(existing)] = notePayload;
+                        preservedNotesBySec[buildLessonSectionKey(existing)] = notePayload;
                     }
                     continue;
                 }
                 remaining.push(existing);
             }
 
+            /* دمج الدروس القادمة الجديدة مع التمييز الدقيق بين الشعب والمواعيد */
             for (var i = 0; i < cleanIncoming.length; i++) {
                 var newLesson = cleanIncoming[i];
                 var exactKey = buildLessonIdentityKey(newLesson);
                 var secKey = buildLessonSectionKey(newLesson);
-                var savedNote = preservedNotesByExact[exactKey] || preservedNotesBySec[secKey];
-                if (savedNote) {
-                    newLesson.completionStatus = savedNote.completionStatus;
-                    newLesson.stoppedAtPhase = savedNote.stoppedAtPhase;
-                    newLesson.teacherNote = savedNote.teacherNote;
+
+                var savedMeta = preservedNotesByExact[exactKey] || preservedNotesBySec[secKey];
+                if (savedMeta) {
+                    newLesson.completionStatus = savedMeta.completionStatus;
+                    newLesson.stoppedAtPhase = savedMeta.stoppedAtPhase;
+                    newLesson.teacherNote = savedMeta.teacherNote;
                 }
 
                 var matchedIdx = -1;
@@ -6509,7 +6335,7 @@
                     updated++;
                 } else {
                     remaining.push(newLesson);
-                    if (oldKeysMap[exactKey] || oldKeysMap[secKey]) {
+                    if (oldFutureScopeCount > 0 && preservedNotesBySec[secKey]) {
                         updated++;
                     } else {
                         added++;
@@ -6559,12 +6385,25 @@
 
         function mergeCloudJsonSilently(rawStr, fileNameHint) {
             var result = { ok: false, added: 0, updated: 0, isSnapshot: false };
-            var ext = extractCleanJsonPayload(rawStr);
-            if (!ext.ok) return result;
+            if (!rawStr || !rawStr.trim()) return result;
+
+            var raw = rawStr.trim();
+            var firstBrace = raw.indexOf('{');
+            var firstBracket = raw.indexOf('[');
+            var cleanJson = raw;
+
+            if (firstBrace !== -1 && (firstBracket === -1 || firstBrace < firstBracket)) {
+                var lastBrace = raw.lastIndexOf('}');
+                if (lastBrace > firstBrace) cleanJson = raw.substring(firstBrace, lastBrace + 1);
+            } else if (firstBracket !== -1) {
+                var lastBracket = raw.lastIndexOf(']');
+                if (lastBracket > firstBracket) cleanJson = raw.substring(firstBracket, lastBracket + 1);
+            }
 
             try {
-                if (ext.isSnapshot) {
-                    if (applyFullSnapshotToApp(ext.parsed, false)) {
+                var parsed = JSON.parse(cleanJson);
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && parsed.importedPrepLessons_v1) {
+                    if (applyFullSnapshotToApp(parsed, false)) {
                         result.ok = true;
                         result.isSnapshot = true;
                         result.added = importedPrepLessons.length;
@@ -6572,8 +6411,21 @@
                     }
                 }
 
-                var incomingList = ext.incomingList;
-                var fileLevelSubject = ext.fileLevelSubject;
+                var incomingList = [];
+                var fileLevelSubject = '';
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                    fileLevelSubject = getVal(parsed.sourceFileName, '') || getVal(parsed.notebookTitle, '') || getVal(parsed.subject, '');
+                    if (Array.isArray(parsed.lessons)) incomingList = parsed.lessons;
+                    else if (Array.isArray(parsed.sheets)) incomingList = parsed.sheets;
+                    else if (Array.isArray(parsed.data)) incomingList = parsed.data;
+                    else incomingList = [parsed];
+                } else if (Array.isArray(parsed)) {
+                    incomingList = parsed;
+                }
+
+                if (incomingList.length === 0 || (!incomingList[0].goals && !incomingList[0].title && !incomingList[0].w_detail)) {
+                    return result;
+                }
 
                 var inferredSubj = '';
                 if (fileNameHint) {
@@ -6750,6 +6602,7 @@
                         });
                     });
 
+                    /* التحقق من الملفات المحذوفة من مجلد lessons/ وتنظيف حصصها القادمة فقط */
                     for (var oldFile in savedShaMap) {
                         if (savedShaMap.hasOwnProperty(oldFile) && oldFile !== '__root_lessons_json__' && !currentNames[oldFile]) {
                             var rem = removeFutureLessonsBySourceFile(oldFile);
@@ -6870,17 +6723,12 @@
                 if (iso && pNum >= 1) {
                     var slotKey = iso + '_p' + pNum;
                     if (!slotMap[slotKey]) slotMap[slotKey] = [];
-                    slotMap[slotKey].push({
-                        idx: i,
-                        label: subj + (cls ? ' (' + cls + (sec ? '/' + sec : '') + ')' : '') + ': ' + title
-                    });
+                    slotMap[slotKey].push({ idx: i, label: subj + (cls ? ' (' + cls + (sec ? '/' + sec : '') + ')' : '') + ': ' + title });
                 }
 
                 var phases = convertPrepObjectToPhases(item);
                 var sumMins = 0;
-                for (var k = 0; k < phases.length; k++) {
-                    sumMins += (parseInt(phases[k].minutes, 10) || 0);
-                }
+                for (var k = 0; k < phases.length; k++) sumMins += (parseInt(phases[k].minutes, 10) || 0);
                 var expectedMins = getExpectedPeriodMinutes(pNum);
                 if (sumMins > 0 && sumMins !== expectedMins) {
                     issues.push({
@@ -6938,7 +6786,7 @@
                     rowDiv.style.padding = '9px 11px';
                     rowDiv.style.borderRadius = '10px';
                     rowDiv.style.borderRight = '4px solid ' + (iss.type === 'conflict' ? '#f43f5e' : '#f59e0b');
-                    rowDiv.style.background = 'rgba(15, 23, 42, 0.5)';
+                    rowDiv.style.background = 'rgba(15, 23, 42, 0.14)';
                     rowDiv.style.display = 'flex';
                     rowDiv.style.alignItems = 'center';
                     rowDiv.style.justifyContent = 'space-between';
@@ -6951,7 +6799,7 @@
 
                     var goBtn = document.createElement('button');
                     goBtn.className = 'icon-sm-btn';
-                    goBtn.style.color = '#7dd3fc';
+                    goBtn.style.color = '#0284c7';
                     goBtn.textContent = 'فتح الجدول';
                     goBtn.onclick = function() {
                         closeAuditModal();
@@ -7037,6 +6885,10 @@
 
         function navigateFocusPhase(direction) {
             if (!lessonPhases || lessonPhases.length <= 1) return;
+            if (currentBreakOrWaitNextInfo) {
+                currentBreakOrWaitNextInfo = null;
+                manualOverrideActive = true;
+            }
             var curIdx = currentActivePhaseIdxGlobal;
             var targetIdx = curIdx + direction;
             if (targetIdx < 0 || targetIdx >= lessonPhases.length) return;
@@ -7045,11 +6897,13 @@
             var baseBounds = getEffectivePhaseBounds();
 
             if (isRunning) {
+                /* ترحيل ذكي للوقت الفائض دون تغيير الوقت المتبقي الكلي للحصة */
                 var cloned = [];
                 for (var i = 0; i < baseBounds.length; i++) {
                     cloned.push({ start: baseBounds[i].start, end: baseBounds[i].end });
                 }
                 if (direction > 0) {
+                    /* إنهاء المرحلة الحالية مبكراً وترحيل الدقائق الفائضة للمرحلة التالية */
                     cloned[curIdx].end = elapsed;
                     cloned[targetIdx].start = elapsed;
                     if (cloned[targetIdx].end <= elapsed + 10) {
@@ -7059,6 +6913,7 @@
                     lastNotifiedPhaseIdx = targetIdx;
                     showToast('⏭️ الانتقال مبكراً إلى: ' + (lessonPhases[targetIdx].fullGoal || lessonPhases[targetIdx].title) + ' (تم ترحيل الوقت الفائض)');
                 } else {
+                    /* الرجوع للمرحلة السابقة */
                     cloned[targetIdx].start = Math.min(cloned[targetIdx].start, elapsed);
                     cloned[targetIdx].end = Math.max(elapsed + 60, cloned[curIdx].end);
                     if (cloned[curIdx]) cloned[curIdx].start = cloned[targetIdx].end;
@@ -7095,22 +6950,12 @@
                 var dx = e.changedTouches[0].clientX - startX;
                 var dy = e.changedTouches[0].clientY - startY;
                 if (Math.abs(dx) >= 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+                    /* في الواجهة العربية: السحب لليمين يقدّم للمرحلة التالية، ولليسار يرجع للسابقة */
                     if (dx > 0) navigateFocusPhase(1);
                     else navigateFocusPhase(-1);
                 }
             }, false);
         }
-
-
-
-        /* =========================================================
-           محرك الدفعة الثانية v8.2 (الميزات 7 إلى 12 — ES5 متوافق 100% مع iOS 12 Safari)
-           8. المؤقت الفرعي   9. بطاقة الحصة القادمة   10. اليوم والغد
-           11. توثيق الإنجاز والملاحظات   12. الوضع النهاري وحجم الخط
-           ========================================================= */
-        var THEME_MODE_KEY = 'timerThemeMode_v1';
-        var FONT_SCALE_KEY = 'timerFocusFontScale_v1';
-        var currentBreakOrWaitNextInfo = null;
 
         /* --- 8. مؤقت النشاط الفرعي السريع (Mini Activity Timer) --- */
         var miniTimerSeconds = 120;
@@ -7144,10 +6989,7 @@
             initAudioContext();
             if (miniTimerRunning) {
                 miniTimerRunning = false;
-                if (miniTimerInterval) {
-                    clearInterval(miniTimerInterval);
-                    miniTimerInterval = null;
-                }
+                if (miniTimerInterval) { clearInterval(miniTimerInterval); miniTimerInterval = null; }
             } else {
                 if (miniTimerSeconds <= 0) miniTimerSeconds = 120;
                 miniTimerRunning = true;
@@ -7160,10 +7002,7 @@
 
         function resetMiniTimer() {
             miniTimerRunning = false;
-            if (miniTimerInterval) {
-                clearInterval(miniTimerInterval);
-                miniTimerInterval = null;
-            }
+            if (miniTimerInterval) { clearInterval(miniTimerInterval); miniTimerInterval = null; }
             miniTimerSeconds = 120;
             updateMiniTimerUI();
         }
@@ -7208,88 +7047,95 @@
             }
         }
 
-        /* --- 9. البحث الذكي عن الحصة الفعلية القادمة (يتخطى الحصص المنتهية وحصص الفراغ وينتقل للغد/الأحد تلقائياً) --- */
-        function findNextUpcomingClassInfo(afterScheduleIdx, currentNowSec) {
+        /* --- 9. بطاقة الاستعداد للحصة القادمة أثناء الفرص والانتظار وخارج الدوام --- */
+        function findNextUpcomingClassInfo(afterScheduleIdx, allowNextDayFallback) {
             if (!bellSchedule || bellSchedule.length === 0) return null;
-            var nowSec = (typeof currentNowSec === 'number') ? currentNowSec : getNowSecondsOfDay();
-            var now = new Date();
-            var todayDayIdx = now.getDay();
+            var todayDayIdx = new Date().getDay();
             var todayISO = getTodayISODate();
+            var isSchoolDayToday = (todayDayIdx >= 0 && todayDayIdx <= 4);
 
-            /* أولاً: البحث في الحصص المتبقية من اليوم نفسه عن أول حصة فيها درس فعلي محقون */
-            var startSearch = (typeof afterScheduleIdx === 'number' && afterScheduleIdx >= 0) ? (afterScheduleIdx + 1) : 0;
-            for (var i = startSearch; i < bellSchedule.length; i++) {
-                var slot = bellSchedule[i];
-                var pNum = resolveScheduleItemPeriodNum(slot, i);
-                if (pNum <= 0) continue;
-                var slotStartSec = parseTimeStrToSeconds(slot.start);
-                if (afterScheduleIdx < 0 && slotStartSec <= nowSec) continue;
-
-                var lIdx = findLessonIndexByDayAndPeriod(todayDayIdx, pNum, todayISO, activeTermId, 'ALL');
-                if (lIdx !== -1 && importedPrepLessons[lIdx]) {
-                    return {
-                        periodName: slot.name,
-                        periodNum: pNum,
-                        startTime: slot.start,
-                        endTime: slot.end,
-                        dayLabel: 'اليوم — ' + WEEK_DAYS_AR[todayDayIdx],
-                        dateISO: todayISO,
-                        isToday: true,
-                        lessonIdx: lIdx,
-                        lesson: importedPrepLessons[lIdx]
-                    };
-                }
-            }
-
-            /* ثانياً: إذا انتهى دوام اليوم أو لم تبقَ دروس اليوم، ابحث في الأيام القادمة (حتى 14 يوماً) عن أول حصة فعلية */
-            if (importedPrepLessons && importedPrepLessons.length > 0) {
-                for (var dayOff = 1; dayOff <= 14; dayOff++) {
-                    var fut = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dayOff);
-                    var fDayIdx = fut.getDay();
-                    if (fDayIdx === 5 || fDayIdx === 6) continue;
-                    var fISO = fut.getFullYear() + '-' + pad2(fut.getMonth() + 1) + '-' + pad2(fut.getDate());
-
-                    for (var s = 0; s < bellSchedule.length; s++) {
-                        var fSlot = bellSchedule[s];
-                        var fPNum = resolveScheduleItemPeriodNum(fSlot, s);
-                        if (fPNum <= 0) continue;
-
-                        var flIdx = findLessonIndexByDayAndPeriod(fDayIdx, fPNum, fISO, activeTermId, 'ALL');
-                        if (flIdx !== -1 && importedPrepLessons[flIdx]) {
-                            var dLbl = (dayOff === 1 ? 'غداً — ' : '') + WEEK_DAYS_AR[fDayIdx] + ' ' + fISO;
-                            return {
-                                periodName: fSlot.name,
-                                periodNum: fPNum,
-                                startTime: fSlot.start,
-                                endTime: fSlot.end,
-                                dayLabel: dLbl,
-                                dateISO: fISO,
-                                isToday: false,
-                                lessonIdx: flIdx,
-                                lesson: importedPrepLessons[flIdx]
-                            };
-                        }
+            if (isSchoolDayToday && afterScheduleIdx !== null && afterScheduleIdx !== undefined) {
+                var startSearch = (afterScheduleIdx >= -1) ? (afterScheduleIdx + 1) : 0;
+                for (var i = startSearch; i < bellSchedule.length; i++) {
+                    var slot = bellSchedule[i];
+                    var pNum = resolveScheduleItemPeriodNum(slot, i);
+                    if (pNum > 0) {
+                        var lIdx = findLessonIndexByDayAndPeriod(todayDayIdx, pNum, todayISO, activeTermId, 'ALL');
+                        return {
+                            periodName: slot.name,
+                            periodNum: pNum,
+                            startTime: slot.start,
+                            dayLabel: 'اليوم — ' + WEEK_DAYS_AR[todayDayIdx],
+                            isoDate: todayISO,
+                            isNextDay: false,
+                            lessonIdx: lIdx,
+                            lesson: (lIdx !== -1 && importedPrepLessons[lIdx]) ? importedPrepLessons[lIdx] : null
+                        };
                     }
                 }
             }
 
+            if (allowNextDayFallback) {
+                var nextDay = getNextSchoolDayInfo();
+                for (var j = 0; j < bellSchedule.length; j++) {
+                    var nSlot = bellSchedule[j];
+                    var npNum = resolveScheduleItemPeriodNum(nSlot, j);
+                    if (npNum > 0) {
+                        var nlIdx = findLessonIndexByDayAndPeriod(nextDay.dayIdx, npNum, nextDay.iso, activeTermId, 'ALL');
+                        if (nlIdx !== -1 && importedPrepLessons[nlIdx]) {
+                            return {
+                                periodName: nSlot.name,
+                                periodNum: npNum,
+                                startTime: nSlot.start,
+                                dayLabel: nextDay.label,
+                                isoDate: nextDay.iso,
+                                isNextDay: true,
+                                lessonIdx: nlIdx,
+                                lesson: importedPrepLessons[nlIdx]
+                            };
+                        }
+                    }
+                }
+                /* إن لم تكن هناك دروس محقونة لليوم القادم، نعيد أول حصة من جدول الجرس */
+                for (var f = 0; f < bellSchedule.length; f++) {
+                    var fSlot = bellSchedule[f];
+                    var fpNum = resolveScheduleItemPeriodNum(fSlot, f);
+                    if (fpNum > 0) {
+                        return {
+                            periodName: fSlot.name,
+                            periodNum: fpNum,
+                            startTime: fSlot.start,
+                            dayLabel: nextDay.label,
+                            isoDate: nextDay.iso,
+                            isNextDay: true,
+                            lessonIdx: -1,
+                            lesson: null
+                        };
+                    }
+                }
+            }
             return null;
         }
 
-        /* --- 10. تبويب «اليوم والغد» للمراجعة السريعة (بناء DOM آمن بالكامل) --- */
+        /* --- 10. تبويب «اليوم والغد» للمراجعة السريعة (قراءة فقط مع توسيع) --- */
         function getNextSchoolDayInfo() {
             var now = new Date();
             var d = now.getDay();
             var addDays = 1;
-            if (d === 4) addDays = 3;
-            else if (d === 5) addDays = 2;
-            else if (d === 6) addDays = 1;
+            if (d === 4) addDays = 3;      /* الخميس -> الأحد */
+            else if (d === 5) addDays = 2; /* الجمعة -> الأحد */
+            else if (d === 6) addDays = 1; /* السبت -> الأحد */
             var nxt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + addDays);
             return {
                 iso: nxt.getFullYear() + '-' + pad2(nxt.getMonth() + 1) + '-' + pad2(nxt.getDate()),
                 dayIdx: nxt.getDay(),
                 label: (addDays === 1 ? 'غداً — ' : 'يوم الدوام القادم — ') + WEEK_DAYS_AR[nxt.getDay()]
             };
+        }
+
+        function toggleTodayTomorrowCard(cardId) {
+            var el = document.getElementById(cardId);
+            if (el) el.classList.toggle('hidden');
         }
 
         function renderTodayTomorrowView() {
@@ -7319,11 +7165,11 @@
                 return res;
             }
 
-            function appendDaySection(titleText, isoStr, list) {
-                var secHdr = document.createElement('div');
-                secHdr.className = 'tt-section-hdr';
-                secHdr.textContent = titleText + ' (' + isoStr + ') — ' + list.length + ' حصص';
-                container.appendChild(secHdr);
+            function appendSectionDOM(title, isoStr, list, prefix) {
+                var hdr = document.createElement('div');
+                hdr.className = 'tt-section-hdr';
+                hdr.textContent = title + ' (' + isoStr + ') — ' + list.length + ' حصص';
+                container.appendChild(hdr);
 
                 if (list.length === 0) {
                     var emptyDiv = document.createElement('div');
@@ -7337,7 +7183,7 @@
                 }
 
                 for (var k = 0; k < list.length; k++) {
-                    (function(entry) {
+                    (function(entry, idxLocal) {
                         var it = entry.item;
                         var subj = getVal(it.subject, 'مادة');
                         var ttl = getVal(it.title, 'درس');
@@ -7346,125 +7192,126 @@
                         var pStart = getStartTimeForPeriodNumber(entry.pNum);
                         var phases = convertPrepObjectToPhases(it);
                         var meta = extractNotebookStrategiesAndResources(it);
+                        var detailId = 'ttDet_' + prefix + '_' + idxLocal;
 
                         var card = document.createElement('div');
                         card.className = 'tt-lesson-card';
 
                         var head = document.createElement('div');
                         head.className = 'tt-lesson-head';
+                        head.onclick = function() { toggleTodayTomorrowCard(detailId); };
 
-                        var titleWrap = document.createElement('div');
-                        titleWrap.style.fontSize = '0.8rem';
-                        titleWrap.style.fontWeight = '800';
+                        var infoDiv = document.createElement('div');
+                        infoDiv.style.fontSize = '0.8rem';
+                        infoDiv.style.fontWeight = '800';
+                        infoDiv.style.flex = '1';
 
                         var pSpan = document.createElement('span');
                         pSpan.style.color = '#10b981';
-                        pSpan.textContent = 'ح' + entry.pNum + (pStart ? (' (' + pStart + ')') : '') + ' • ';
-                        titleWrap.appendChild(pSpan);
+                        pSpan.textContent = 'ح' + entry.pNum + (pStart ? ' (' + pStart + ')' : '') + ' • ';
+                        infoDiv.appendChild(pSpan);
 
                         var sSpan = document.createElement('span');
-                        sSpan.style.color = '#38bdf8';
-                        sSpan.textContent = subj + (cls ? (' (' + cls + (sec ? '/' + sec : '') + ')') : '') + ': ';
-                        titleWrap.appendChild(sSpan);
+                        sSpan.style.color = '#0284c7';
+                        sSpan.textContent = subj + (cls ? ' (' + cls + (sec ? '/' + sec : '') + ')' : '') + ': ';
+                        infoDiv.appendChild(sSpan);
 
-                        titleWrap.appendChild(document.createTextNode(ttl));
+                        var tSpan = document.createElement('span');
+                        tSpan.textContent = ttl;
+                        infoDiv.appendChild(tSpan);
 
                         if (it.completionStatus === 'done') {
                             var bDone = document.createElement('span');
                             bDone.className = 'status-badge-done';
-                            bDone.textContent = '✅ أُنجز';
-                            titleWrap.appendChild(bDone);
+                            bDone.textContent = '✓ أُنجز';
+                            infoDiv.appendChild(bDone);
                         } else if (it.completionStatus === 'partial') {
                             var bPart = document.createElement('span');
                             bPart.className = 'status-badge-partial';
-                            bPart.textContent = '📌 ' + cleanNotebookText(it.stoppedAtPhase || 'متوقف');
-                            titleWrap.appendChild(bPart);
+                            bPart.textContent = 'توقف: ' + (it.stoppedAtPhase || 'مرحلي');
+                            infoDiv.appendChild(bPart);
                         }
 
-                        var btnsWrap = document.createElement('div');
-                        btnsWrap.style.display = 'flex';
-                        btnsWrap.style.alignItems = 'center';
+                        var btnsDiv = document.createElement('div');
+                        btnsDiv.style.display = 'flex';
+                        btnsDiv.style.gap = '5px';
+                        btnsDiv.onclick = function(e) { if (e && e.stopPropagation) e.stopPropagation(); };
 
                         var noteBtn = document.createElement('button');
                         noteBtn.className = 'icon-sm-btn';
-                        noteBtn.style.color = '#fde68a';
-                        noteBtn.style.marginLeft = '5px';
                         noteBtn.textContent = '📝 توثيق';
-                        noteBtn.onclick = function(ev) {
-                            if (ev && ev.stopPropagation) ev.stopPropagation();
-                            openLessonNoteModal(entry.idx);
-                        };
+                        noteBtn.onclick = function() { openLessonNoteModal(entry.idx); };
 
-                        var toggleBtn = document.createElement('button');
-                        toggleBtn.className = 'icon-sm-btn';
-                        toggleBtn.textContent = '▼ التفاصيل';
+                        var detBtn = document.createElement('button');
+                        detBtn.className = 'icon-sm-btn';
+                        detBtn.textContent = '▼ التفاصيل';
+                        detBtn.onclick = function() { toggleTodayTomorrowCard(detailId); };
 
-                        btnsWrap.appendChild(noteBtn);
-                        btnsWrap.appendChild(toggleBtn);
-                        head.appendChild(titleWrap);
-                        head.appendChild(btnsWrap);
+                        btnsDiv.appendChild(noteBtn);
+                        btnsDiv.appendChild(detBtn);
 
-                        var details = document.createElement('div');
-                        details.className = 'tt-lesson-details hidden';
+                        head.appendChild(infoDiv);
+                        head.appendChild(btnsDiv);
 
-                        function flipDetails(ev) {
-                            if (ev && ev.stopPropagation) ev.stopPropagation();
-                            details.classList.toggle('hidden');
-                            toggleBtn.textContent = details.classList.contains('hidden') ? '▼ التفاصيل' : '▲ إخفاء';
-                        }
-                        head.onclick = flipDetails;
-                        toggleBtn.onclick = flipDetails;
+                        var detBox = document.createElement('div');
+                        detBox.id = detailId;
+                        detBox.className = 'tt-lesson-details hidden';
 
                         if (meta.resourcesText) {
                             var resLine = document.createElement('div');
-                            resLine.textContent = '🛠️ الوسائل: ' + meta.resourcesText;
-                            details.appendChild(resLine);
+                            resLine.style.fontWeight = '700';
+                            resLine.textContent = 'الوسائل: ' + meta.resourcesText;
+                            detBox.appendChild(resLine);
                         }
                         if (it.teacherNote) {
-                            var nLine = document.createElement('div');
-                            nLine.style.color = '#f59e0b';
-                            nLine.style.fontWeight = '700';
-                            nLine.textContent = '📝 ملاحظتك: ' + cleanNotebookText(it.teacherNote);
-                            details.appendChild(nLine);
+                            var noteLine = document.createElement('div');
+                            noteLine.style.fontWeight = '700';
+                            noteLine.style.color = '#d97706';
+                            noteLine.textContent = 'ملاحظتك: ' + cleanNotebookText(it.teacherNote);
+                            detBox.appendChild(noteLine);
                         }
 
                         for (var g = 0; g < phases.length; g++) {
-                            var gBox = document.createElement('div');
-                            gBox.style.padding = '5px 8px';
-                            gBox.style.borderRight = '3px solid #10b981';
-                            gBox.style.background = 'rgba(15, 23, 42, 0.25)';
-                            gBox.style.borderRadius = '6px';
+                            var phDiv = document.createElement('div');
+                            phDiv.style.padding = '5px 8px';
+                            phDiv.style.borderRight = '3px solid #10b981';
+                            phDiv.style.background = 'rgba(148, 163, 184, 0.1)';
+                            phDiv.style.borderRadius = '6px';
 
-                            var gTitle = document.createElement('div');
-                            gTitle.style.fontWeight = '800';
-                            gTitle.textContent = (phases[g].fullGoal || phases[g].title) + ' (' + phases[g].minutes + ' د)';
-                            gBox.appendChild(gTitle);
+                            var phTitle = document.createElement('div');
+                            phTitle.style.fontWeight = '800';
+                            phTitle.textContent = (phases[g].fullGoal || phases[g].title) + ' (' + phases[g].minutes + ' د)';
+                            phDiv.appendChild(phTitle);
 
                             if (phases[g].flow) {
-                                var gFlow = document.createElement('div');
-                                gFlow.style.marginTop = '2px';
-                                gFlow.textContent = '• ' + phases[g].flow;
-                                gBox.appendChild(gFlow);
+                                var phFlow = document.createElement('div');
+                                phFlow.style.marginTop = '2px';
+                                phFlow.textContent = '• ' + phases[g].flow;
+                                phDiv.appendChild(phFlow);
                             }
                             if (phases[g].eval) {
-                                var gEval = document.createElement('div');
-                                gEval.style.marginTop = '2px';
-                                gEval.style.color = '#f59e0b';
-                                gEval.textContent = '❓ ' + phases[g].eval;
-                                gBox.appendChild(gEval);
+                                var phEval = document.createElement('div');
+                                phEval.style.marginTop = '2px';
+                                phEval.style.fontWeight = '700';
+                                phEval.style.color = '#d97706';
+                                phEval.textContent = 'التقويم: ' + phases[g].eval;
+                                phDiv.appendChild(phEval);
                             }
-                            details.appendChild(gBox);
+                            detBox.appendChild(phDiv);
                         }
 
                         card.appendChild(head);
-                        card.appendChild(details);
+                        card.appendChild(detBox);
                         container.appendChild(card);
-                    })(list[k]);
+                    })(list[k], k);
                 }
             }
 
-            appendDaySection('📌 حصص اليوم (' + WEEK_DAYS_AR[todayDayIdx] + ')', todayISO, collectLessonsForDay(todayISO, todayDayIdx));
-            appendDaySection('📅 ' + nextDay.label, nextDay.iso, collectLessonsForDay(nextDay.iso, nextDay.dayIdx));
+            var todayList = collectLessonsForDay(todayISO, todayDayIdx);
+            var tomorrowList = collectLessonsForDay(nextDay.iso, nextDay.dayIdx);
+
+            appendSectionDOM('حصص اليوم (' + WEEK_DAYS_AR[todayDayIdx] + ')', todayISO, todayList, 'td');
+            appendSectionDOM(nextDay.label, nextDay.iso, tomorrowList, 'tm');
         }
 
         /* --- 11. توثيق «أين توقفنا؟» وملاحظة سريعة لكل حصة --- */
@@ -7474,10 +7321,8 @@
         function openCurrentLessonNoteModal() {
             if (activePrepLessonIndex >= 0 && importedPrepLessons[activePrepLessonIndex]) {
                 openLessonNoteModal(activePrepLessonIndex);
-            } else if (lastFinishedLessonIndex >= 0 && importedPrepLessons[lastFinishedLessonIndex]) {
-                openLessonNoteModal(lastFinishedLessonIndex);
             } else {
-                showToast('لا يوجد درس نشط أو منتهٍ لتوثيقه حالياً');
+                showToast('لا يوجد درس نشط لتوثيقه حالياً');
             }
         }
 
@@ -7492,7 +7337,7 @@
                 var ttl = getVal(item.title, 'درس');
                 var cls = getVal(item.class, '');
                 var sec = getVal(item.section, '');
-                hdr.textContent = subj + (cls ? (' (' + cls + (sec ? '/' + sec : '') + ')') : '') + ' • ' + ttl;
+                hdr.textContent = subj + (cls ? ' (' + cls + (sec ? '/' + sec : '') + ')' : '') + ' • ' + ttl;
             }
 
             var sel = document.getElementById('noteStoppedPhaseSelect');
@@ -7544,7 +7389,6 @@
             item.stoppedAtPhase = (editingNoteStatusVal === 'partial' && sel) ? sel.value : '';
             item.teacherNote = noteInput ? noteInput.value.trim() : '';
 
-            incrementUnsavedNotesCounter();
             savePrepStateToStorage();
             renderWeekMatrixAndRepoList();
             renderTodayTomorrowView();
@@ -7552,7 +7396,7 @@
             showToast('💾 تم حفظ توثيق الحصة وملاحظتك في الأرشيف ✓');
         }
 
-        /* --- 12. الوضع النهاري عالي التباين + 3 مستويات لحجم الخط في وضع التركيز --- */
+        /* --- 12. الوضع النهاري عالي التباين + أحجام الخط الثلاثة في وضع التركيز --- */
         function getSavedThemeMode() {
             try { return localStorage.getItem(THEME_MODE_KEY) || 'dark'; } catch (e) { return 'dark'; }
         }
@@ -7618,88 +7462,105 @@
 
 
 
-        /* =========================================================
-           أدوات الإصدار v8.3 (الأدوات المطوية، تذكير النسخ الاحتياطي،
-           وشارة تفعيل الصوت لـ iOS 12 Safari)
-           ========================================================= */
-        var UNSAVED_NOTES_COUNT_KEY = 'unsavedNotesCount_v1';
-        var LAST_BACKUP_TS_KEY = 'lastBackupTimestamp_v1';
+        /* --- 13. الحركة الذكية المشروطة للعنوان العلوي (v8.3) ---
+           تعمل فقط عندما يكون النص أطول من الشريط والمؤقت متوقف؛
+           تثبت 4 ثوانٍ في البداية، تنزلق ببطء لكشف النهاية، تثبت 3 ثوانٍ، ثم تعود بهدوء،
+           وتتوقف وتعود فوراً للبداية بمجرد بدء الحصة */
+        var headerMarqueeState = {
+            active: false,
+            textSignature: '',
+            timeoutId: null
+        };
 
-        function toggleAdvancedToolsPanel() {
-            var body = document.getElementById('advancedToolsBody');
-            var arrow = document.getElementById('advancedToolsArrow');
-            if (!body) return;
-            body.classList.toggle('hidden');
-            if (arrow) {
-                arrow.textContent = body.classList.contains('hidden') ? '▾' : '▴';
+        function stopFocusHeaderMarquee(resetPos) {
+            if (headerMarqueeState.timeoutId) {
+                clearTimeout(headerMarqueeState.timeoutId);
+                headerMarqueeState.timeoutId = null;
             }
-        }
-
-        function incrementUnsavedNotesCounter() {
-            var cur = 0;
-            try { cur = parseInt(localStorage.getItem(UNSAVED_NOTES_COUNT_KEY) || '0', 10) || 0; } catch (e) {}
-            cur++;
-            try { localStorage.setItem(UNSAVED_NOTES_COUNT_KEY, '' + cur); } catch (e) {}
-            renderNotesBackupReminderUI();
-        }
-
-        function markNotesBackupCompleted() {
-            try {
-                localStorage.setItem(UNSAVED_NOTES_COUNT_KEY, '0');
-                localStorage.setItem(LAST_BACKUP_TS_KEY, '' + Date.now());
-            } catch (e) {}
-            renderNotesBackupReminderUI();
-        }
-
-        function renderNotesBackupReminderUI() {
-            var banner = document.getElementById('notesBackupReminderBanner');
-            var txt = document.getElementById('notesBackupReminderText');
-            if (!banner || !txt) return;
-
-            var unsaved = 0;
-            var lastTs = 0;
-            try {
-                unsaved = parseInt(localStorage.getItem(UNSAVED_NOTES_COUNT_KEY) || '0', 10) || 0;
-                lastTs = parseInt(localStorage.getItem(LAST_BACKUP_TS_KEY) || '0', 10) || 0;
-            } catch (e) {}
-
-            var hasAnyNotes = false;
-            if (importedPrepLessons) {
-                for (var i = 0; i < importedPrepLessons.length; i++) {
-                    if (importedPrepLessons[i].completionStatus || importedPrepLessons[i].teacherNote) {
-                        hasAnyNotes = true;
-                        break;
-                    }
+            headerMarqueeState.active = false;
+            if (resetPos) {
+                var txtEl = document.getElementById('focusHeaderLessonText');
+                if (txtEl) {
+                    txtEl.style.webkitTransition = '-webkit-transform 0.35s ease';
+                    txtEl.style.transition = 'transform 0.35s ease';
+                    txtEl.style.webkitTransform = 'translateX(0px)';
+                    txtEl.style.transform = 'translateX(0px)';
                 }
             }
+        }
 
-            var weekMs = 7 * 24 * 3600 * 1000;
-            var overdue = (hasAnyNotes && lastTs > 0 && (Date.now() - lastTs) > weekMs);
+        function syncFocusHeaderMarquee() {
+            var body = document.getElementById('appBody');
+            var box = document.getElementById('focusHeaderLessonTitle');
+            var txtEl = document.getElementById('focusHeaderLessonText');
+            if (!body || !box || !txtEl) return;
 
-            if (unsaved > 0) {
-                txt.textContent = '💾 لديك (' + unsaved + ') ملاحظة توثيق جديدة لم تُنسخ احتياطياً بعد';
-                banner.classList.remove('hidden');
-            } else if (overdue) {
-                txt.textContent = '💾 مضى أكثر من أسبوع على آخر نسخة احتياطية لملاحظاتك';
-                banner.classList.remove('hidden');
-            } else {
-                banner.classList.add('hidden');
+            var isFocus = body.classList.contains('focus-mode');
+            if (!isFocus || isRunning) {
+                headerMarqueeState.textSignature = '';
+                stopFocusHeaderMarquee(true);
+                return;
             }
+
+            var overflowPx = txtEl.scrollWidth - box.clientWidth;
+            var sig = txtEl.textContent + '||' + box.clientWidth + '||' + txtEl.scrollWidth;
+
+            if (overflowPx <= 6) {
+                headerMarqueeState.textSignature = sig;
+                stopFocusHeaderMarquee(true);
+                return;
+            }
+
+            if (headerMarqueeState.active && headerMarqueeState.textSignature === sig) {
+                return;
+            }
+
+            stopFocusHeaderMarquee(true);
+            headerMarqueeState.active = true;
+            headerMarqueeState.textSignature = sig;
+
+            var shiftPx = overflowPx + 14;
+            var glideSec = Math.max(3.0, Math.min(7.5, shiftPx / 34));
+            var glideMs = Math.round(glideSec * 1000);
+
+            function runCycleStep() {
+                if (!headerMarqueeState.active || isRunning) {
+                    stopFocusHeaderMarquee(true);
+                    return;
+                }
+                /* ثبات 4 ثوانٍ في البداية */
+                headerMarqueeState.timeoutId = setTimeout(function() {
+                    if (!headerMarqueeState.active || isRunning) { stopFocusHeaderMarquee(true); return; }
+                    /* في RTL تحريك موجب لليمين يكشف الطرف الأيسر المخفي من العنوان */
+                    txtEl.style.webkitTransition = '-webkit-transform ' + glideSec.toFixed(2) + 's ease-in-out';
+                    txtEl.style.transition = 'transform ' + glideSec.toFixed(2) + 's ease-in-out';
+                    txtEl.style.webkitTransform = 'translateX(' + shiftPx + 'px)';
+                    txtEl.style.transform = 'translateX(' + shiftPx + 'px)';
+
+                    /* انتظار انتهاء الانزلاق + ثبات 3 ثوانٍ عند النهاية */
+                    headerMarqueeState.timeoutId = setTimeout(function() {
+                        if (!headerMarqueeState.active || isRunning) { stopFocusHeaderMarquee(true); return; }
+                        txtEl.style.webkitTransition = '-webkit-transform 1.1s ease-in-out';
+                        txtEl.style.transition = 'transform 1.1s ease-in-out';
+                        txtEl.style.webkitTransform = 'translateX(0px)';
+                        txtEl.style.transform = 'translateX(0px)';
+
+                        headerMarqueeState.timeoutId = setTimeout(function() {
+                            if (headerMarqueeState.active && !isRunning) {
+                                runCycleStep();
+                            }
+                        }, 1200);
+                    }, glideMs + 3000);
+                }, 4000);
+            }
+
+            runCycleStep();
         }
 
-        function hideIosAudioUnlockBanner() {
-            var b = document.getElementById('iosAudioUnlockBanner');
-            if (b) b.classList.add('hidden');
-        }
-
-        function handleManualAudioUnlockClick() {
-            initAudioContext();
-            if (isKeepAwakeActive) startNoSleepVideoFallback();
-            hideIosAudioUnlockBanner();
-            playGentleChime('phase');
-            showToast('🔊 تم تفعيل صوت الجرس ومنع قفل الشاشة بنجاح ✓');
-        }
-
+        window.addEventListener('resize', function() {
+            headerMarqueeState.textSignature = '';
+            syncFocusHeaderMarquee();
+        });
 
         /* =========================================================
            توافق iOS 12 Safari: فتح الصوت بأول لمسة + تسجيل Service Worker للعمل أوفلاين
@@ -7711,18 +7572,11 @@
                 audioUnlocked = true;
                 initAudioContext();
                 if (isKeepAwakeActive) startNoSleepVideoFallback();
-                hideIosAudioUnlockBanner();
                 document.removeEventListener('touchstart', unlockIosAudioOnce, false);
                 document.removeEventListener('click', unlockIosAudioOnce, false);
             }
             document.addEventListener('touchstart', unlockIosAudioOnce, false);
             document.addEventListener('click', unlockIosAudioOnce, false);
-            window.addEventListener('load', function() {
-                if (!audioUnlocked && (soundEnabled || isKeepAwakeActive)) {
-                    var b = document.getElementById('iosAudioUnlockBanner');
-                    if (b) b.classList.remove('hidden');
-                }
-            });
 
             if ('serviceWorker' in navigator) {
                 window.addEventListener('load', function() {
