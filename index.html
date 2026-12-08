@@ -2064,14 +2064,14 @@
             <div class="brand-box">
                 <div class="status-dot" id="statusDot"></div>
                 <h1 class="app-title">مؤقت الحصة الذكي</h1>
-                <span class="app-ver-pill tabular-nums" style="display:inline-flex;">v8.3</span>
+                <span class="app-ver-pill tabular-nums" style="display:inline-flex;">v8.4</span>
             </div>
 
             <!-- عنوان الدرس المختصر في الشريط العلوي أثناء وضع التركيز -->
             <div id="focusHeaderLessonTitle" class="focus-only-el focus-hdr-lesson"><span id="focusHeaderLessonText" class="focus-hdr-lesson-text">مؤقت الحصة الذكي</span></div>
 
             <div class="header-actions">
-                <span id="focusHeaderVerBadge" class="focus-only-el app-ver-pill tabular-nums">v8.3</span>
+                <span id="focusHeaderVerBadge" class="focus-only-el app-ver-pill tabular-nums">v8.4</span>
                 <span id="focusHeaderClock" class="focus-only-el focus-hdr-clock tabular-nums">08:00</span>
                 <button id="focusCloudSyncBtn" onclick="forceCloudSyncFromGitHub()" class="focus-only-el focus-hdr-sync" title="تحديث إجباري من GitHub وجلب جميع الدروس">☁️ تحديث</button>
                 <button id="focusMiniTimerBtn" onclick="toggleMiniTimerPopover()" class="focus-only-el focus-hdr-mini-btn" title="مؤقت نشاط فرعي سريع (1-5 د)">⏱️</button>
@@ -2203,8 +2203,8 @@
             <section class="details-column">
                 <!-- لوحة تحكم سريعة ومرتبة في مكان واحد (للإعدادات فقط) -->
                 <div class="settings-quick-panel focus-hide-btn">
-                    <button id="wakeLockBtn" onclick="toggleWakeLockManual()" class="hdr-btn btn-emerald" title="إبقاء الشاشة مضيئة دائماً">
-                        <span id="wakeLockText">الشاشة: مضيئة</span>
+                    <button id="wakeLockBtn" onclick="toggleWakeLockManual()" class="hdr-btn btn-sky" title="منع قفل الشاشة تلقائياً أثناء جريان الحصة فقط لتوفير الطاقة">
+                        <span id="wakeLockText">الشاشة: ذكي (أثناء الحصة)</span>
                     </button>
 
                     <button id="autoScheduleHeaderBtn" onclick="openScheduleModal()" class="hdr-btn btn-sky" title="مواقيت الحصص والفرص والبدء التلقائي">
@@ -2244,7 +2244,7 @@
 
                 <!-- تلميح لمرة واحدة لضبط القفل التلقائي في آيباد iOS 12 -->
                 <div id="iosAutoLockTipBanner" class="ios-autolock-tip focus-hide-btn hidden">
-                    <span>💡 لضمان بقاء شاشة الآيباد مضيئة طوال 40 دقيقة في iOS 12، يُنصح بضبط (الإعدادات ← شاشة العرض ← القفل التلقائي ← مطلقاً).</span>
+                    <span>🔋 وضع توفير الطاقة مفعّل: اترك «القفل التلقائي» للآيباد على 2–5 دقائق؛ ستبقى الشاشة مضيئة أثناء جريان الحصة فقط (بأول لمسة أو زر بدء) وتقفل تلقائياً فور انتهاء الحصة أو إيقافها.</span>
                     <button onclick="dismissIosAutoLockTip()" class="icon-sm-btn" style="white-space:nowrap;">حسناً ✕</button>
                 </div>
 
@@ -4737,7 +4737,6 @@
            ========================================================= */
         function toggleTimer() {
             initAudioContext();
-            enableKeepAwakeSystem();
 
             if (autoScheduleEnabled) {
                 manualOverrideActive = true;
@@ -4773,6 +4772,7 @@
 
             if (timerInterval) clearInterval(timerInterval);
             timerInterval = setInterval(tick, 250);
+            syncKeepAwakeHardwareState();
         }
 
         function pauseTimer() {
@@ -4790,6 +4790,7 @@
             var fpBtn2 = document.getElementById('focusHeaderPauseBtn');
             if (fpBtn2) { fpBtn2.classList.remove('running'); fpBtn2.textContent = 'بدء'; }
             document.getElementById('statusLabel').textContent = 'المؤقت متوقف مؤقتاً';
+            syncKeepAwakeHardwareState();
         }
 
         function resetTimer() {
@@ -5032,6 +5033,7 @@
                 totalSeconds = periodDurationSec;
                 remainingSeconds = periodRemainingSec;
                 isRunning = true;
+                syncKeepAwakeHardwareState();
 
                 var btn = document.getElementById('startPauseBtn');
                 if (btn) btn.classList.add('running');
@@ -5534,30 +5536,55 @@
             if (banner) banner.classList.add('hidden');
         }
 
-        function enableKeepAwakeSystem() {
-            isKeepAwakeActive = true;
+        /* =========================================================
+           نظام إبقاء الشاشة الذكي الموفر للطاقة (v8.4 - الخيار الأول):
+           يعمل منع القفل فقط أثناء جريان الحصة الدراسية (أو المؤقت الفرعي)،
+           ويتوقف فوراً عند الإيقاف المؤقت أو انتهاء الحصة أو خلال الفرص ليقفل الآيباد تلقائياً
+           ========================================================= */
+        var keepAwakeEngagedNow = false;
+
+        function isCurrentAutoSlotBreak() {
+            if (currentAutoPeriodIndex !== -1 && bellSchedule && bellSchedule[currentAutoPeriodIndex]) {
+                return resolveScheduleItemPeriodNum(bellSchedule[currentAutoPeriodIndex], currentAutoPeriodIndex) === 0;
+            }
+            return false;
+        }
+
+        function shouldKeepAwakeBeEngaged() {
+            if (!isKeepAwakeActive) return false;
+            var classTimerRunning = (isRunning && !isCurrentAutoSlotBreak());
+            var miniRunning = (typeof miniTimerRunning !== 'undefined' && miniTimerRunning);
+            return (classTimerRunning || miniRunning);
+        }
+
+        function engageKeepAwakeHardware() {
+            keepAwakeEngagedNow = true;
             requestNativeWakeLock();
             startNoSleepVideoFallback();
-            if (keepAwakeInterval) clearInterval(keepAwakeInterval);
-            keepAwakeInterval = setInterval(function() {
-                if (!isKeepAwakeActive) return;
-                if (audioCtx && audioCtx.state === 'running') {
-                    try {
-                        var osc = audioCtx.createOscillator();
-                        var gain = audioCtx.createGain();
-                        gain.gain.value = 0.00001;
-                        osc.connect(gain);
-                        gain.connect(audioCtx.destination);
-                        osc.start();
-                        osc.stop(audioCtx.currentTime + 0.01);
-                    } catch (e) {}
-                }
-            }, 25000);
+            if (!keepAwakeInterval) {
+                keepAwakeInterval = setInterval(function() {
+                    if (!shouldKeepAwakeBeEngaged()) {
+                        releaseKeepAwakeHardware();
+                        return;
+                    }
+                    if (audioCtx && audioCtx.state === 'running') {
+                        try {
+                            var osc = audioCtx.createOscillator();
+                            var gain = audioCtx.createGain();
+                            gain.gain.value = 0.00001;
+                            osc.connect(gain);
+                            gain.connect(audioCtx.destination);
+                            osc.start();
+                            osc.stop(audioCtx.currentTime + 0.01);
+                        } catch (e) {}
+                    }
+                }, 25000);
+            }
             updateWakeLockUI();
         }
 
-        function disableKeepAwakeSystem() {
-            isKeepAwakeActive = false;
+        function releaseKeepAwakeHardware() {
+            keepAwakeEngagedNow = false;
             stopNoSleepVideoFallback();
             if (keepAwakeInterval) {
                 clearInterval(keepAwakeInterval);
@@ -5570,10 +5597,36 @@
             updateWakeLockUI();
         }
 
+        function syncKeepAwakeHardwareState() {
+            if (shouldKeepAwakeBeEngaged()) {
+                engageKeepAwakeHardware();
+            } else {
+                releaseKeepAwakeHardware();
+            }
+        }
+
+        function enableKeepAwakeSystem() {
+            isKeepAwakeActive = true;
+            syncKeepAwakeHardwareState();
+        }
+
+        function disableKeepAwakeSystem() {
+            isKeepAwakeActive = false;
+            releaseKeepAwakeHardware();
+        }
+
         function requestNativeWakeLock() {
-            if ('wakeLock' in navigator && isKeepAwakeActive) {
+            if ('wakeLock' in navigator && shouldKeepAwakeBeEngaged() && !wakeLockSentinel) {
                 navigator.wakeLock.request('screen').then(function(sentinel) {
+                    if (!shouldKeepAwakeBeEngaged()) {
+                        try { sentinel.release(); } catch (e) {}
+                        return;
+                    }
                     wakeLockSentinel = sentinel;
+                    sentinel.onrelease = function() {
+                        wakeLockSentinel = null;
+                        updateWakeLockUI();
+                    };
                     updateWakeLockUI();
                 }).catch(function() {
                     updateWakeLockUI();
@@ -5585,10 +5638,14 @@
             initAudioContext();
             if (isKeepAwakeActive) {
                 disableKeepAwakeSystem();
-                showToast('تم إيقاف ميزة إبقاء الشاشة مضيئة');
+                showToast('تم إيقاف منع القفل الذكي (سيعتمد الآيباد على قفله العادي دائماً)');
             } else {
                 enableKeepAwakeSystem();
-                showToast('تم تفعيل إبقاء الشاشة مضيئة دائماً');
+                if (shouldKeepAwakeBeEngaged()) {
+                    showToast('🔋 تم تفعيل منع القفل الذكي: الشاشة مضيئة الآن طوال الحصة');
+                } else {
+                    showToast('🔋 تم تفعيل منع القفل الذكي: سيعمل تلقائياً عند بدء الحصة فقط');
+                }
             }
         }
 
@@ -5597,26 +5654,35 @@
             var txt = document.getElementById('wakeLockText');
             var dot = document.getElementById('statusDot');
             if (!btn || !txt) return;
-            if (isKeepAwakeActive) {
-                btn.className = 'hdr-btn btn-emerald focus-hide-btn';
-                txt.textContent = 'الشاشة: مضيئة';
-                if (dot) {
-                    dot.style.backgroundColor = '#10b981';
-                    dot.style.boxShadow = '0 0 8px #10b981';
-                }
-            } else {
+            if (!isKeepAwakeActive) {
                 btn.className = 'hdr-btn focus-hide-btn';
                 txt.textContent = 'الشاشة: عادي';
                 if (dot) {
                     dot.style.backgroundColor = '#64748b';
                     dot.style.boxShadow = 'none';
                 }
+            } else if (keepAwakeEngagedNow) {
+                btn.className = 'hdr-btn btn-emerald focus-hide-btn';
+                txt.textContent = 'الشاشة: مضيئة الآن';
+                if (dot) {
+                    dot.style.backgroundColor = '#10b981';
+                    dot.style.boxShadow = '0 0 8px #10b981';
+                }
+            } else {
+                btn.className = 'hdr-btn btn-sky focus-hide-btn';
+                txt.textContent = 'الشاشة: ذكي (أثناء الحصة)';
+                if (dot) {
+                    dot.style.backgroundColor = '#38bdf8';
+                    dot.style.boxShadow = 'none';
+                }
             }
         }
 
         document.addEventListener('visibilitychange', function() {
-            if (document.visibilityState === 'visible' && isKeepAwakeActive) {
-                requestNativeWakeLock();
+            if (document.visibilityState === 'visible') {
+                syncKeepAwakeHardwareState();
+            } else {
+                releaseKeepAwakeHardware();
             }
         });
 
@@ -6197,12 +6263,12 @@
            11. توثيق أين توقفنا   12. الوضع النهاري وحجم الخط
            ========================================================= */
 
-        var APP_VERSION_LABEL = 'v8.3';
+        var APP_VERSION_LABEL = 'v8.4';
         var LAST_LESSONS_SYNC_KEY = 'lastLessonsUpdatedAt_v1';
         var GITHUB_SHA_MAP_KEY = 'githubLessonsShaMap_v1';
         var THEME_MODE_KEY = 'timerThemeMode_v1';
         var FONT_SCALE_KEY = 'timerFocusFontScale_v1';
-        var AUTOLOCK_TIP_KEY = 'noSleepTipDismissed_v1';
+        var AUTOLOCK_TIP_KEY = 'noSleepTipDismissed_v2';
 
         var runtimePhaseBounds = null;
         var currentActivePhaseIdxGlobal = 0;
@@ -6619,7 +6685,7 @@
                 if ('caches' in window && verifiedFreshHtmlResponse) {
                     tasks.push(
                         caches.keys().then(function(names) {
-                            var targetCache = (names && names.length > 0) ? names[0] : 'smart-class-timer-ios12-v8-3';
+                            var targetCache = (names && names.length > 0) ? names[0] : 'smart-class-timer-ios12-v8-4';
                             return caches.open(targetCache).then(function(cache) {
                                 return Promise.all([
                                     cache.put('./index.html', verifiedFreshHtmlResponse.clone()),
@@ -6982,6 +7048,7 @@
             miniLastTick = Date.now();
             if (miniTimerInterval) clearInterval(miniTimerInterval);
             miniTimerInterval = setInterval(tickMiniTimer, 250);
+            syncKeepAwakeHardwareState();
             updateMiniTimerUI();
         }
 
@@ -6997,6 +7064,7 @@
                 if (miniTimerInterval) clearInterval(miniTimerInterval);
                 miniTimerInterval = setInterval(tickMiniTimer, 250);
             }
+            syncKeepAwakeHardwareState();
             updateMiniTimerUI();
         }
 
@@ -7004,6 +7072,7 @@
             miniTimerRunning = false;
             if (miniTimerInterval) { clearInterval(miniTimerInterval); miniTimerInterval = null; }
             miniTimerSeconds = 120;
+            syncKeepAwakeHardwareState();
             updateMiniTimerUI();
         }
 
@@ -7021,6 +7090,7 @@
                     miniTimerInterval = null;
                     playGentleChime('mini_done');
                     showToast('⏱️ انتهى وقت النشاط الفرعي!');
+                    syncKeepAwakeHardwareState();
                     updateMiniTimerUI();
                 }
             }
@@ -7567,16 +7637,20 @@
            ========================================================= */
         (function initIos12OfflineSupport() {
             var audioUnlocked = false;
-            function unlockIosAudioOnce() {
-                if (audioUnlocked) return;
-                audioUnlocked = true;
-                initAudioContext();
-                if (isKeepAwakeActive) startNoSleepVideoFallback();
-                document.removeEventListener('touchstart', unlockIosAudioOnce, false);
-                document.removeEventListener('click', unlockIosAudioOnce, false);
+            function handleIosUserGestureForMedia() {
+                if (!audioUnlocked) {
+                    audioUnlocked = true;
+                    initAudioContext();
+                }
+                if (shouldKeepAwakeBeEngaged()) {
+                    var vid = document.getElementById('noSleepVideo');
+                    if (vid && vid.paused) {
+                        startNoSleepVideoFallback();
+                    }
+                }
             }
-            document.addEventListener('touchstart', unlockIosAudioOnce, false);
-            document.addEventListener('click', unlockIosAudioOnce, false);
+            document.addEventListener('touchstart', handleIosUserGestureForMedia, false);
+            document.addEventListener('click', handleIosUserGestureForMedia, false);
 
             if ('serviceWorker' in navigator) {
                 window.addEventListener('load', function() {
