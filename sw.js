@@ -1,5 +1,5 @@
-/* Service Worker - Smart Class Timer (iOS 12 Safari Offline Support - Network-First v8-8) */
-var CACHE_NAME = 'smart-class-timer-ios12-v8-8';
+/* Service Worker - Smart Class Timer (iOS 12 Safari Offline Support - Network-First v8-9) */
+var CACHE_NAME = 'smart-class-timer-ios12-v8-9';
 var ASSETS_TO_CACHE = [
     './',
     './index.html',
@@ -34,15 +34,14 @@ self.addEventListener('activate', function(event) {
     );
 });
 
-/* Network-First: أي طلب تحديث سحابي (?t= أو GitHub API) يمر مباشرة للشبكة دون كاش، والباقي يتحدث تلقائياً عند توفر الإنترنت */
+/* Network-First: عدم اعتراض الطلبات الخارجية (GitHub API / Raw) ولا طلبات ?t= في Safari iOS 12 */
 self.addEventListener('fetch', function(event) {
     if (event.request.method !== 'GET') {
         return;
     }
 
     var reqUrl = event.request.url || '';
-    if (reqUrl.indexOf('api.github.com') !== -1 || reqUrl.indexOf('raw.githubusercontent.com') !== -1 || reqUrl.indexOf('?t=') !== -1) {
-        event.respondWith(fetch(event.request));
+    if (reqUrl.indexOf(self.location.origin) !== 0 || reqUrl.indexOf('?t=') !== -1) {
         return;
     }
 
