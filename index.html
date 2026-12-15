@@ -2913,14 +2913,14 @@
             <div class="brand-box">
                 <div class="status-dot" id="statusDot"></div>
                 <h1 class="app-title">مؤقت الحصة الذكي</h1>
-                <span class="app-ver-pill tabular-nums" style="display:inline-flex;">v8.9</span>
+                <span class="app-ver-pill tabular-nums" style="display:inline-flex;">v8.10</span>
             </div>
 
             <!-- عنوان الدرس المختصر في الشريط العلوي أثناء وضع التركيز -->
             <div id="focusHeaderLessonTitle" class="focus-only-el focus-hdr-lesson"><span id="focusHeaderLessonText" class="focus-hdr-lesson-text">مؤقت الحصة الذكي</span></div>
 
             <div class="header-actions">
-                <span id="focusHeaderVerBadge" class="focus-only-el app-ver-pill tabular-nums">v8.9</span>
+                <span id="focusHeaderVerBadge" class="focus-only-el app-ver-pill tabular-nums">v8.10</span>
                 <span id="focusHeaderClock" class="focus-only-el focus-hdr-clock tabular-nums">08:00</span>
                 <button id="focusCloudSyncBtn" onclick="forceCloudSyncFromGitHub()" class="focus-only-el focus-hdr-sync" title="تحديث إجباري من GitHub وجلب جميع الدروس">☁️ تحديث</button>
                 <button id="focusMiniTimerBtn" onclick="toggleMiniTimerPopover()" class="focus-only-el focus-hdr-mini-btn" title="مؤقت نشاط فرعي سريع (1-5 د)">⏱️</button>
@@ -5744,8 +5744,37 @@
         /* =========================================================
            التحكم في المؤقت
            ========================================================= */
+        function findActiveBellSlotIndexNow() {
+            if (!bellSchedule || !Array.isArray(bellSchedule)) return -1;
+            var nowSec = getNowSecondsOfDay();
+            for (var i = 0; i < bellSchedule.length; i++) {
+                var s = parseTimeStrToSeconds(bellSchedule[i].start);
+                var e = parseTimeStrToSeconds(bellSchedule[i].end);
+                if (e > s && nowSec >= s && nowSec < e) return i;
+            }
+            return -1;
+        }
+
         function toggleTimer() {
             initAudioContext();
+
+            var activeSlotNow = findActiveBellSlotIndexNow();
+
+            if (autoScheduleEnabled && activeSlotNow !== -1) {
+                if (isRunning) {
+                    /* إيقاف مؤقت للحصة الحالية فقط دون تعطيل بدء الحصص القادمة تلقائياً */
+                    manualPausedPeriodIdx = activeSlotNow;
+                    manualOverrideActive = true;
+                    pauseTimer();
+                } else {
+                    /* استئناف مع مزامنة فورية وإلزامية مع ساعة الآيباد الرسمية */
+                    manualPausedPeriodIdx = -1;
+                    manualOverrideActive = false;
+                    currentAutoPeriodIndex = -1;
+                    checkRealTimeScheduleTick();
+                }
+                return;
+            }
 
             if (autoScheduleEnabled) {
                 manualOverrideActive = true;
@@ -5805,6 +5834,7 @@
         function resetTimer() {
             pauseTimer();
             manualOverrideActive = false;
+            manualPausedPeriodIdx = -1;
             runtimePhaseBounds = null;
             remainingSeconds = totalSeconds;
             warned5Min = false;
@@ -5884,6 +5914,12 @@
            ========================================================= */
         function loadSavedAutoScheduleFlag() {
             try {
+                /* تفعيل إلزامي لمرة واحدة عند الترقية إلى v8.10 لضمان عدم بقاء التلقائي معطلاً في ذاكرة الآيباد */
+                if (localStorage.getItem('autoScheduleMandatory_v810') !== '1') {
+                    localStorage.setItem('autoScheduleEnabled_v1', 'true');
+                    localStorage.setItem('autoScheduleMandatory_v810', '1');
+                    return true;
+                }
                 var saved = localStorage.getItem('autoScheduleEnabled_v1');
                 if (saved !== null) {
                     return saved === 'true';
@@ -5898,7 +5934,14 @@
                 if (saved) {
                     var parsed = JSON.parse(saved);
                     if (Array.isArray(parsed) && parsed.length > 0) {
-                        return parsed;
+                        var hasValidSlot = false;
+                        for (var i = 0; i < parsed.length; i++) {
+                            if (parsed[i] && parsed[i].start && parsed[i].end && parseTimeStrToSeconds(parsed[i].end) > parseTimeStrToSeconds(parsed[i].start)) {
+                                hasValidSlot = true;
+                                break;
+                            }
+                        }
+                        if (hasValidSlot) return parsed;
                     }
                 }
             } catch (e) {}
@@ -5965,7 +6008,7 @@
             var modalClockEl = document.getElementById('modalLiveClock');
             if (modalClockEl) modalClockEl.textContent = clockStr;
 
-            if (!autoScheduleEnabled || manualOverrideActive) return;
+            if (!autoScheduleEnabled) return;
 
             var nowSec = getNowSecondsOfDay();
             var matchedPeriodIdx = -1;
@@ -5993,6 +6036,19 @@
                 }
             }
 
+            /* بدء الحصة إلزامي مع ساعة الآيباد:
+               إذا تغيرت الحصة أو دخل وقت حصة جديدة نلغي أي إيقاف/تحكم يدوي سابق تلقائياً */
+            if (matchedPeriodIdx !== -1) {
+                if (manualPausedPeriodIdx === matchedPeriodIdx) {
+                    return;
+                }
+                manualOverrideActive = false;
+                manualPausedPeriodIdx = -1;
+            } else {
+                manualPausedPeriodIdx = -1;
+                if (manualOverrideActive) return;
+            }
+
             var modalStatusEl = document.getElementById('modalScheduleStatusText');
 
             if (matchedPeriodIdx !== -1) {
@@ -6002,18 +6058,24 @@
                 var actualPeriodNum = resolveScheduleItemPeriodNum(activePeriod, matchedPeriodIdx);
                 var isBreakSlot = (actualPeriodNum === 0);
 
+                /* إيقاف أي مؤقت يدوي قديم حتى لا يتعارض مع عداد الساعة الرسمية */
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                }
+
                 if (currentAutoPeriodIndex !== matchedPeriodIdx) {
                     currentAutoPeriodIndex = matchedPeriodIdx;
+                    runtimePhaseBounds = null;
                     warned5Min = false;
                     finishedAlerted = false;
 
                     if (isBreakSlot) {
                         var breakMins = Math.max(1, Math.round(periodDurationSec / 60));
                         lessonPhases = [{ title: activePeriod.name, fullGoal: activePeriod.name, minutes: breakMins }];
-                        runtimePhaseBounds = null;
                         currentBreakOrWaitNextInfo = findNextUpcomingClassInfo(matchedPeriodIdx, true);
                         renderPhasesStructure();
-                        playGentleChime('phase');
+                        try { playGentleChime('phase'); } catch (e) {}
                         showToast('☕ بدأت الآن: ' + activePeriod.name + ' (' + activePeriod.start + ' - ' + activePeriod.end + ')');
                     } else {
                         currentBreakOrWaitNextInfo = null;
@@ -6034,10 +6096,11 @@
                             var stratKey = (currentStrategyKey && PHASE_TEMPLATES[currentStrategyKey]) ? currentStrategyKey : 'standard';
                             lessonPhases = scaleTemplateToTotalMinutes(PHASE_TEMPLATES[stratKey], targetMins);
                             renderPhasesStructure();
-                            document.getElementById('lessonAssistantCard').classList.add('hidden');
+                            var lac = document.getElementById('lessonAssistantCard');
+                            if (lac) lac.classList.add('hidden');
                         }
 
-                        playGentleChime('phase');
+                        try { playGentleChime('phase'); } catch (e) {}
                         showToast('🔔 بدأت تلقائياً: ' + activePeriod.name + ' (' + activePeriod.start + ' - ' + activePeriod.end + ')');
                     }
                 }
@@ -6045,7 +6108,7 @@
                 totalSeconds = periodDurationSec;
                 remainingSeconds = periodRemainingSec;
                 isRunning = true;
-                syncKeepAwakeHardwareState();
+                try { syncKeepAwakeHardwareState(); } catch (e) {}
 
                 var btn = document.getElementById('startPauseBtn');
                 if (btn) btn.classList.add('running');
@@ -6141,6 +6204,7 @@
         function toggleAutoScheduleMode() {
             autoScheduleEnabled = !autoScheduleEnabled;
             manualOverrideActive = false;
+            manualPausedPeriodIdx = -1;
             currentAutoPeriodIndex = -1;
             saveBellScheduleToStorage();
             syncAutoScheduleHeaderUI();
@@ -6235,6 +6299,7 @@
             bellSchedule = JSON.parse(JSON.stringify(tempEditingSchedule));
             autoScheduleEnabled = true;
             manualOverrideActive = false;
+            manualPausedPeriodIdx = -1;
             currentAutoPeriodIndex = -1;
             saveBellScheduleToStorage();
             syncAutoScheduleHeaderUI();
@@ -6690,12 +6755,27 @@
             }
         }
 
+        function ensureAutoScheduleSyncedNow() {
+            try {
+                checkRealTimeScheduleTick();
+                if (autoWatcherInterval) clearInterval(autoWatcherInterval);
+                autoWatcherInterval = setInterval(checkRealTimeScheduleTick, 1000);
+            } catch (e) {}
+            try { syncKeepAwakeHardwareState(); } catch (e) {}
+        }
+
         document.addEventListener('visibilitychange', function() {
             if (document.visibilityState === 'visible') {
-                syncKeepAwakeHardwareState();
+                ensureAutoScheduleSyncedNow();
             } else {
                 releaseKeepAwakeHardware();
             }
+        });
+        window.addEventListener('pageshow', function() {
+            ensureAutoScheduleSyncedNow();
+        });
+        window.addEventListener('focus', function() {
+            ensureAutoScheduleSyncedNow();
         });
 
         /* وضع التركيز الخالي من المشتتات + زر ملء الشاشة */
@@ -7178,12 +7258,16 @@
         var tempEditingSchedule = [];
         var currentAutoPeriodIndex = -1;
         var manualOverrideActive = false;
+        var manualPausedPeriodIdx = -1;
         var autoWatcherInterval = null;
 
         var importedPrepLessons = loadSavedPrepLessons();
         var activePrepLessonIndex = loadSavedActivePrepIndex();
 
-        window.onload = function() {
+        var appBootedOnce = false;
+        function bootSmartClassTimerApp() {
+            if (appBootedOnce) return;
+            appBootedOnce = true;
             closePhasesModal();
             closeSoundModal();
             closePrepImportModal();
@@ -7229,10 +7313,10 @@
             enableKeepAwakeSystem();
             verifyAndHealDualStorageOnBoot();
 
-            checkRealTimeScheduleTick();
-            if (autoWatcherInterval) clearInterval(autoWatcherInterval);
-            autoWatcherInterval = setInterval(checkRealTimeScheduleTick, 1000);
-        };
+            ensureAutoScheduleSyncedNow();
+        }
+        document.addEventListener('DOMContentLoaded', bootSmartClassTimerApp, false);
+        window.addEventListener('load', bootSmartClassTimerApp, false);
     
 
         /* =========================================================
@@ -7274,7 +7358,7 @@
            11. توثيق أين توقفنا   12. الوضع النهاري وحجم الخط
            ========================================================= */
 
-        var APP_VERSION_LABEL = 'v8.9';
+        var APP_VERSION_LABEL = 'v8.10';
         var LAST_LESSONS_SYNC_KEY = 'lastLessonsUpdatedAt_v1';
         var GITHUB_SHA_MAP_KEY = 'githubLessonsShaMap_v1';
         var THEME_MODE_KEY = 'timerThemeMode_v1';
@@ -7782,7 +7866,7 @@
                 if ('caches' in window && verifiedFreshHtmlResponse) {
                     tasks.push(
                         caches.keys().then(function(names) {
-                            var targetCache = (names && names.length > 0) ? names[0] : 'smart-class-timer-ios12-v8-9';
+                            var targetCache = (names && names.length > 0) ? names[0] : 'smart-class-timer-ios12-v8-10';
                             return caches.open(targetCache).then(function(cache) {
                                 return Promise.all([
                                     cache.put('./index.html', verifiedFreshHtmlResponse.clone()),
@@ -8053,7 +8137,6 @@
             if (!lessonPhases || lessonPhases.length <= 1) return;
             if (currentBreakOrWaitNextInfo) {
                 currentBreakOrWaitNextInfo = null;
-                manualOverrideActive = true;
             }
             var curIdx = currentActivePhaseIdxGlobal;
             var targetIdx = curIdx + direction;
