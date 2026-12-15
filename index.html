@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="مؤقت الحصة">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=8.15">
-<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=8.15">
-<link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png?v=8.15">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=8.16">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=8.16">
+<link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png?v=8.16">
 <title>مؤقت الحصة الدراسية الذكي</title>
 <style>
 /* 1. المتغيرات والأساسيات (توافق Safari iOS 12 والعمل أوفلاين) */
@@ -893,19 +893,6 @@ flex: 1;
 margin-left: 12px;
 text-align: right;
 align-items: center;
-}
-.focus-hdr-pause {
-font-size: 1.02rem;
-font-weight: 800;
-color: #ffffff;
-background-color: #059669;
-padding: 6px 16px;
-border-radius: 10px;
-white-space: nowrap;
-align-items: center;
-}
-.focus-hdr-pause.running {
-background-color: #d97706;
 }
 body.focus-mode #focusModeBtn {
 font-size: 0.98rem;
@@ -2920,14 +2907,13 @@ color: #0f172a !important;
 <div class="brand-box">
 <div class="status-dot" id="statusDot"></div>
 <h1 class="app-title">مؤقت الحصة الذكي</h1>
-<span class="app-ver-pill tabular-nums" style="display:inline-flex;">v8.15</span>
+<span class="app-ver-pill tabular-nums" style="display:inline-flex;">v8.16</span>
 </div>
 <!-- عنوان الدرس المختصر في الشريط العلوي أثناء وضع التركيز -->
 <div id="focusHeaderLessonTitle" class="focus-only-el focus-hdr-lesson"><span id="focusHeaderLessonText" class="focus-hdr-lesson-text">مؤقت الحصة الذكي</span></div>
 <div class="header-actions">
 <button id="focusExceptionalReturnBtn" onclick="exitExceptionalInspectionMode()" class="focus-only-el focus-hdr-mini-btn hidden" title="العودة للحصة الحالية">↩️</button>
 <button id="focusMiniTimerBtn" onclick="toggleMiniTimerPopover()" class="focus-only-el focus-hdr-mini-btn" title="مؤقت نشاط فرعي سريع (1-5 د)">⏱️</button>
-<button id="focusHeaderPauseBtn" onclick="toggleTimer()" class="focus-only-el focus-hdr-pause" title="تشغيل أو إيقاف المؤقت">بدء</button>
 <!-- أزرار شاشة الإعدادات المختصرة والنظيفة (v8.7) -->
 <button id="auditWarningBtn" onclick="openAuditModal()" class="hdr-btn btn-amber focus-hide-btn hidden" title="فحص تعارضات المواعيد وعدم تطابق الدقائق">
 <span id="auditWarningText">⚠️ تنبيهات الجدول (0)</span>
@@ -3165,7 +3151,7 @@ stroke-dashoffset="0"
 </div>
 <!-- تلميح لمرة واحدة لوضع توفير الطاقة في آيباد iOS 12 -->
 <div id="iosAutoLockTipBanner" class="ios-autolock-tip focus-hide-btn hidden">
-<span>🔋 وضع توفير الطاقة مفعّل: اترك «القفل التلقائي» للآيباد على 2–5 دقائق؛ ستبقى الشاشة مضيئة أثناء جريان الحصة فقط (بأول لمسة أو زر بدء) وتقفل تلقائياً فور انتهاء الحصة أو إيقافها.</span>
+<span>🔋 وضع توفير الطاقة مفعّل: اترك «القفل التلقائي» للآيباد على 2–5 دقائق؛ ستبقى الشاشة مضيئة أثناء جريان الحصة فقط (بأول لمسة على الشاشة) وتقفل تلقائياً فور انتهاء الحصة أو إيقافها.</span>
 <button onclick="dismissIosAutoLockTip()" class="icon-sm-btn" style="white-space:nowrap;">حسناً ✕</button>
 </div>
 </div>
@@ -5001,7 +4987,7 @@ var lblDiv2 = document.createElement('div');
 lblDiv2.className = 'flow-section-label';
 lblDiv2.textContent = 'سير الدرس والأنشطة:';
 var bodyDiv2 = document.createElement('div');
-bodyDiv2.textContent = 'اضغط «الإعدادات» لحقن ملف التحضير، أو اضغط «بدء» لتشغيل المؤقت مباشرة.';
+bodyDiv2.textContent = 'اضغط «الإعدادات» لحقن ملف التحضير أو لتشغيل المؤقت يدوياً خارج أوقات الدوام.';
 flowEl.appendChild(lblDiv2);
 flowEl.appendChild(bodyDiv2);
 } else {
@@ -5850,8 +5836,6 @@ btn.classList.add('running');
 document.getElementById('playIcon').classList.add('hidden');
 document.getElementById('pauseIcon').classList.remove('hidden');
 document.getElementById('startPauseText').textContent = 'إيقاف مؤقت';
-var fpBtn1 = document.getElementById('focusHeaderPauseBtn');
-if (fpBtn1) { fpBtn1.classList.add('running'); fpBtn1.textContent = 'إيقاف'; }
 document.getElementById('statusLabel').textContent = 'الحصة جارية الآن...';
 if (timerInterval) clearInterval(timerInterval);
 timerInterval = setInterval(tick, 250);
@@ -5868,8 +5852,6 @@ btn.classList.remove('running');
 document.getElementById('playIcon').classList.remove('hidden');
 document.getElementById('pauseIcon').classList.add('hidden');
 document.getElementById('startPauseText').textContent = 'استئناف الحصة';
-var fpBtn2 = document.getElementById('focusHeaderPauseBtn');
-if (fpBtn2) { fpBtn2.classList.remove('running'); fpBtn2.textContent = 'بدء'; }
 document.getElementById('statusLabel').textContent = 'المؤقت متوقف مؤقتاً';
 syncKeepAwakeHardwareState();
 }
@@ -7169,16 +7151,6 @@ focusHdrTextEl.textContent = newHdrText;
 }
 syncFocusHeaderMarquee();
 }
-var focusPauseBtn = document.getElementById('focusHeaderPauseBtn');
-if (focusPauseBtn) {
-if (isRunning) {
-focusPauseBtn.classList.add('running');
-focusPauseBtn.textContent = 'إيقاف';
-} else {
-focusPauseBtn.classList.remove('running');
-focusPauseBtn.textContent = 'بدء';
-}
-}
 updateLessonAssistantCard(activeIdx);
 }
 syncIosGestureBannerVisibility();
@@ -7276,7 +7248,7 @@ return { owner: owner, repo: repo };
 8. المؤقت الفرعي   9. بطاقة الحصة القادمة   10. اليوم والغد
 11. توثيق أين توقفنا   12. الوضع النهاري وحجم الخط
 ========================================================= */
-var APP_VERSION_LABEL = 'v8.15';
+var APP_VERSION_LABEL = 'v8.16';
 var LAST_LESSONS_SYNC_KEY = 'lastLessonsUpdatedAt_v1';
 var GITHUB_SHA_MAP_KEY = 'githubLessonsShaMap_v1';
 var THEME_MODE_KEY = 'timerThemeMode_v1';
@@ -7727,7 +7699,7 @@ var tasks = [];
 if ('caches' in window && verifiedFreshHtmlResponse) {
 tasks.push(
 caches.keys().then(function(names) {
-var targetCache = (names && names.length > 0) ? names[0] : 'smart-class-timer-ios12-v8-15';
+var targetCache = (names && names.length > 0) ? names[0] : 'smart-class-timer-ios12-v8-16';
 return caches.open(targetCache).then(function(cache) {
 return Promise.all([
 cache.put('./index.html', verifiedFreshHtmlResponse.clone()),
